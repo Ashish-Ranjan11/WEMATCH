@@ -277,6 +277,4 @@ Production authentication, tenant authorization, retention and deletion controls
 
 ## Project status and attribution
 
-Developed by [Ashish Ranjan](https://github.com/Ashish-Ranjan11), an independent engineering prototype exploring reliable, auditable AI-assisted career recommendations. Product observations informed the research questions; no affiliation, private API access or completed integration with Elip or any other career platform is claimed.
-
-Public source visibility does not by itself grant an open-source license. Refer to any license included in the repository and the notices accompanying third-party assets.
+Developed by [Ashish Ranjan](https://github.com/Ashish-Ranjan11), an independent engineering prototype exploring reliable, auditable AI-assisted career recommendations. 
