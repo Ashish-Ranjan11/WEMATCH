@@ -35,6 +35,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;l
 @media(max-width:740px){h1{font-size:31px}.message p{font-size:12px}.jobrow strong,.rank-card strong{font-size:11px}.brand{font-size:22px}.output-header h2{font-size:19px}}
 
 </style>
+<link rel="stylesheet" href="/assistant-assets/assistant.css">
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to results</a>
@@ -262,5 +263,6 @@ if(!reduce){
 const requestedCase=Number(new URLSearchParams(location.search).get("case"));
 execute(Number.isInteger(requestedCase)&&requestedCase>=1&&requestedCase<=7?requestedCase-1:0);
 </script>
+<script defer src="/assistant-assets/assistant.js"></script>
 </body>
 </html>

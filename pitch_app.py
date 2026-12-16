@@ -23,3 +23,11 @@ def home():
 @app.get("/presentation", include_in_schema=False)
 def presentation():
     return FileResponse(Path(__file__).resolve().parent / "static" / "delivery.html")
+
+
+from assistant_api import router as assistant_router
+app.include_router(assistant_router)
+
+
+from conversation_assistant import router as conversation_router
+app.include_router(conversation_router)

@@ -142,3 +142,20 @@ def case_asset(asset_name: str):
         media_type="font/woff2" if asset_name.endswith(".woff2") else "application/javascript",
         headers={"Cache-Control": "public, max-age=86400"},
     )
+
+
+@router.get("/assistant-assets/{asset_name}", include_in_schema=False)
+def assistant_asset(asset_name: str):
+    allowed = {
+        "assistant.js": "application/javascript",
+        "assistant.css": "text/css"
+    }
+
+    if asset_name not in allowed:
+        raise HTTPException(status_code=404)
+
+    return FileResponse(
+        Path(__file__).resolve().parent
+        / "static" / "case_assets" / asset_name,
+        media_type=allowed[asset_name]
+    )
