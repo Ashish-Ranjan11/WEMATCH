@@ -1,0 +1,200 @@
+{
+  "observed": [
+    {
+      "id": "evnek",
+      "title": "Evnek Technologies",
+      "mode": "remote",
+      "remote_countries": null,
+      "role_type": "industry",
+      "pay": "unpaid",
+      "pay_text": "Internship is Non Paid",
+      "source": "",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+    },
+    {
+      "id": "quasys",
+      "title": "QUASYSAI",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "INR₹ 10,000 - 15,000 /month",
+      "source": "https://elip-web-v2.onrender.com/i/VMf8hOPv",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+    },
+    {
+      "id": "ums",
+      "title": "UMS Associates",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "INR₹ 10,000 - 50,000 /month",
+      "source": "https://elip-web-v2.onrender.com/i/AD4SA56n",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+    },
+    {
+      "id": "fortune",
+      "title": "Fortune Analytics",
+      "mode": "remote",
+      "remote_countries": null,
+      "role_type": "industry",
+      "pay": "unknown",
+      "pay_text": "Compensation not stated",
+      "source": "",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+    },
+    {
+      "id": "monday",
+      "title": "Monday Marketing Company",
+      "mode": "remote",
+      "remote_countries": null,
+      "role_type": "industry",
+      "pay": "paid_unspecified",
+      "pay_text": "Stipend subject to interview",
+      "source": "",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+    },
+    {
+      "id": "navi",
+      "title": "NAVIGLOBAL Healthcare",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "INR₹ 10,000 - 12,000 /month",
+      "source": "https://elip-web-v2.onrender.com/i/GNFRtACW",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+    },
+    {
+      "id": "vaiu",
+      "title": "vaiu.ai",
+      "mode": "remote",
+      "remote_countries": null,
+      "role_type": "industry",
+      "pay": "paid_unspecified",
+      "pay_text": "as per industry standards",
+      "source": "https://elip-web-v2.onrender.com/i/y3K0zsAF",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+    },
+    {
+      "id": "pradrix",
+      "title": "Pradrix",
+      "mode": "remote",
+      "remote_countries": null,
+      "role_type": "industry",
+      "pay": "unknown",
+      "pay_text": "Compensation not stated",
+      "source": "",
+      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+    }
+  ],
+  "synthetic": [
+    {
+      "mode": "onsite",
+      "onsite_country": "DE",
+      "start_date": "2027-06-01",
+      "duration_months": 12,
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "work_authorized": true,
+      "evidence_note": "Constructed test fixture; not a real vacancy.",
+      "id": "onsite-ok",
+      "title": "12-month overseas placement"
+    },
+    {
+      "mode": "onsite",
+      "onsite_country": "DE",
+      "start_date": "2027-01-01",
+      "duration_months": 12,
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "work_authorized": true,
+      "evidence_note": "Constructed test fixture; not a real vacancy.",
+      "id": "onsite-wrong-month",
+      "title": "Overseas placement, January"
+    },
+    {
+      "mode": "onsite",
+      "onsite_country": "DE",
+      "start_date": "2027-06-01",
+      "duration_months": 3,
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "work_authorized": true,
+      "evidence_note": "Constructed test fixture; not a real vacancy.",
+      "id": "onsite-short",
+      "title": "Overseas placement, 3 months"
+    },
+    {
+      "mode": "onsite",
+      "onsite_country": "DE",
+      "start_date": "2027-06-01",
+      "duration_months": 12,
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "work_authorized": null,
+      "evidence_note": "Constructed test fixture; not a real vacancy.",
+      "id": "onsite-visa-unknown",
+      "title": "Overseas placement, authorization unknown"
+    },
+    {
+      "id": "remote-now",
+      "title": "Remote internship, immediate",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "start_date": "2026-12-16",
+      "duration_months": 3,
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "evidence_note": "Constructed test fixture."
+    },
+    {
+      "id": "remote-unpaid-research",
+      "title": "Remote unpaid research fellowship",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "role_type": "research_fellowship",
+      "pay": "unpaid",
+      "evidence_note": "Constructed test fixture."
+    },
+    {
+      "id": "remote-unpaid-industry",
+      "title": "Remote unpaid industry internship",
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "role_type": "industry",
+      "pay": "unpaid",
+      "evidence_note": "Constructed test fixture."
+    },
+    {
+      "id": "remote-us",
+      "title": "US-only remote internship",
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "role_type": "industry",
+      "pay": "explicit_amount",
+      "pay_text": "Synthetic paid stipend",
+      "evidence_note": "Constructed test fixture."
+    }
+  ]
+}

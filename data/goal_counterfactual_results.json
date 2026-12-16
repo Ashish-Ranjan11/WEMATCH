@@ -1,0 +1,45 @@
+{
+  "scope": "Independent one-at-a-time what-if simulations in disposable SQLite databases with identical six synthetic host picks. No market counts or real policy edits. Role relevance and all other configured rules remain unchanged.",
+  "baseline": {
+    "send": 2,
+    "verify": 1,
+    "exclude": 1,
+    "suppress": 2
+  },
+  "alternatives": [
+    {
+      "changed_field": "research_floor",
+      "from": 10000,
+      "to": 8000,
+      "counts": {
+        "send": 2,
+        "verify": 1,
+        "exclude": 1,
+        "suppress": 2
+      },
+      "newly_sendable": [],
+      "changes": []
+    },
+    {
+      "changed_field": "software_floor",
+      "from": 20000,
+      "to": 15000,
+      "counts": {
+        "send": 3,
+        "verify": 1,
+        "exclude": 0,
+        "suppress": 2
+      },
+      "newly_sendable": [
+        "s202"
+      ],
+      "changes": [
+        {
+          "id": "s202",
+          "before": "exclude",
+          "after": "send"
+        }
+      ]
+    }
+  ]
+}

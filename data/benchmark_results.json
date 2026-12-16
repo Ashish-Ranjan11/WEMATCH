@@ -1,0 +1,33 @@
+{
+  "dataset": "15 constructed synthetic jobs; regression only",
+  "decision_accuracy": 1.0,
+  "lexical_baseline": {
+    "top5_conflicts": 4,
+    "top5_unknown": 1,
+    "top5_eligible": 0,
+    "top5_ids": [
+      "early",
+      "grad",
+      "pay-unknown",
+      "ml-unpaid",
+      "fintech"
+    ]
+  },
+  "constraint_aware_order": {
+    "top5_conflicts": 0,
+    "top5_unknown": 1,
+    "top5_eligible": 4,
+    "top5_ids": [
+      "backend",
+      "ml-in",
+      "voice",
+      "sales",
+      "pay-unknown"
+    ]
+  },
+  "auto_recommendation_ids": [
+    "backend",
+    "ml-in",
+    "voice"
+  ]
+}

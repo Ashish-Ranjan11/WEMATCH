@@ -1,0 +1,230 @@
+{
+  "synthetic_combinations": 432,
+  "decision_mismatches": [],
+  "unsafe_auto_recommendations": 0,
+  "runtime_ms": 7.29,
+  "controlled_relevance": {
+    "lexical": {
+      "ndcg_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "returned": 5
+    },
+    "audited": {
+      "ndcg_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "returned": 3
+    }
+  },
+  "simulated_external_output_audit": {
+    "findings": [
+      {
+        "id": "ml-us",
+        "kind": "excluded",
+        "checks": [
+          {
+            "field": "work mode",
+            "status": "pass",
+            "requested": "remote",
+            "evidence": "remote"
+          },
+          {
+            "field": "remote geography",
+            "status": "conflict",
+            "requested": "IN",
+            "evidence": [
+              "US"
+            ]
+          },
+          {
+            "field": "paid",
+            "status": "pass",
+            "requested": true,
+            "evidence": true
+          },
+          {
+            "field": "graduation year",
+            "status": "pass",
+            "requested": 2028,
+            "evidence": [
+              2028
+            ]
+          },
+          {
+            "field": "start date",
+            "status": "pass",
+            "requested": "2027-06-01",
+            "evidence": "2027-06-01"
+          },
+          {
+            "field": "excluded domain",
+            "status": "pass",
+            "requested": [
+              "fintech"
+            ],
+            "evidence": "ai"
+          }
+        ],
+        "claims": [
+          {
+            "field": "remote_countries",
+            "claim": [
+              "IN"
+            ],
+            "observed": [
+              "US"
+            ],
+            "verdict": "contradicted"
+          }
+        ]
+      },
+      {
+        "id": "ml-unknown",
+        "kind": "verify",
+        "checks": [
+          {
+            "field": "work mode",
+            "status": "pass",
+            "requested": "remote",
+            "evidence": "remote"
+          },
+          {
+            "field": "remote geography",
+            "status": "unknown",
+            "requested": "IN",
+            "evidence": null
+          },
+          {
+            "field": "paid",
+            "status": "pass",
+            "requested": true,
+            "evidence": true
+          },
+          {
+            "field": "graduation year",
+            "status": "pass",
+            "requested": 2028,
+            "evidence": [
+              2028
+            ]
+          },
+          {
+            "field": "start date",
+            "status": "pass",
+            "requested": "2027-06-01",
+            "evidence": "2027-06-01"
+          },
+          {
+            "field": "excluded domain",
+            "status": "pass",
+            "requested": [
+              "fintech"
+            ],
+            "evidence": "ai"
+          }
+        ],
+        "claims": [
+          {
+            "field": "remote_countries",
+            "claim": [
+              "IN"
+            ],
+            "observed": null,
+            "verdict": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "ml-in",
+        "kind": "eligible",
+        "checks": [
+          {
+            "field": "work mode",
+            "status": "pass",
+            "requested": "remote",
+            "evidence": "remote"
+          },
+          {
+            "field": "remote geography",
+            "status": "pass",
+            "requested": "IN",
+            "evidence": [
+              "IN"
+            ]
+          },
+          {
+            "field": "paid",
+            "status": "pass",
+            "requested": true,
+            "evidence": true
+          },
+          {
+            "field": "graduation year",
+            "status": "pass",
+            "requested": 2028,
+            "evidence": [
+              2028,
+              2029
+            ]
+          },
+          {
+            "field": "start date",
+            "status": "pass",
+            "requested": "2027-06-01",
+            "evidence": "2027-06-01"
+          },
+          {
+            "field": "excluded domain",
+            "status": "pass",
+            "requested": [
+              "fintech"
+            ],
+            "evidence": "ai"
+          }
+        ],
+        "claims": [
+          {
+            "field": "paid",
+            "claim": true,
+            "observed": true,
+            "verdict": "supported"
+          }
+        ]
+      },
+      {
+        "id": "not-in-snapshot",
+        "kind": "missing_listing",
+        "claims": []
+      }
+    ],
+    "decision_counts": {
+      "excluded": 1,
+      "verify": 1,
+      "eligible": 1,
+      "missing_listing": 1
+    },
+    "claim_counts": {
+      "contradicted": 1,
+      "unknown": 1,
+      "supported": 1
+    },
+    "release_gate_pass": false,
+    "scope": "Structured claims and configured constraints only; not a natural-language fact checker."
+  },
+  "public_source_pilot": {
+    "expected": {
+      "elip": "verify",
+      "orangewood": "excluded",
+      "runanywhere": "verify",
+      "unbound": "excluded"
+    },
+    "actual": {
+      "elip": "verify",
+      "runanywhere": "verify",
+      "orangewood": "excluded",
+      "unbound": "excluded"
+    },
+    "matches": 4,
+    "count": 4
+  },
+  "limitations": "Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or Elip output used."
+}

@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+data/listing_history.sqlite3*
+
+data/vacancy_lifecycle.sqlite3*
+
+data/feedback.sqlite3*
+
+data/operational.sqlite3*
+
+# Local-only state and credentials
+.comparison_sessions/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+.DS_Store

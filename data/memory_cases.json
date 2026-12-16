@@ -1,0 +1,13 @@
+{
+  "initial": {"intent":"AI machine learning backend engineering", "skills":["python","pytorch","fastapi","sql","docker"], "remote_only":false,"paid_only":false,"country":"US","graduation_year":2028,"earliest_start":null,"excluded_domains":[]},
+  "cases": [
+    {"message":"I can only work remotely from India. Please rule out onsite roles.","proposal":{"edits":[{"field":"country","op":"set","value":"IN","evidence":"remotely from India"},{"field":"remote_only","op":"set","value":true,"evidence":"only work remotely"}]},"expected":{"country":"IN","remote_only":true},"must_exclude":["ml-us","onsite"],"must_verify":["ml-unknown"]},
+    {"message":"I will never accept an unpaid internship.","proposal":{"edits":[{"field":"paid_only","value":true,"evidence":"never accept an unpaid internship"}]},"expected":{"paid_only":true},"must_exclude":["ml-unpaid"],"must_verify":["pay-unknown"]},
+    {"message":"I cannot join before June 1, 2027.","proposal":{"edits":[{"field":"earliest_start","value":"2027-06-01","evidence":"cannot join before June 1, 2027"}]},"expected":{"earliest_start":"2027-06-01"},"must_exclude":["early"],"must_verify":["start-unknown"]},
+    {"message":"No fintech roles, please.","proposal":{"edits":[{"field":"excluded_domains","op":"add","value":"fintech","evidence":"No fintech roles"}]},"expected":{"excluded_domains":["fintech"]},"must_exclude":["fintech"],"must_verify":[]},
+    {"message":"Would a fintech role be good experience?","proposal":{"edits":[],"clarification":"Are you asking about fintech, or do you want to remove your existing fintech exclusion?"},"expected":{"excluded_domains":["fintech"]},"must_exclude":["fintech"],"must_verify":[]},
+    {"message":"Actually, fintech is fine now. Keep everything else the same.","proposal":{"edits":[{"field":"excluded_domains","op":"remove","value":"fintech","evidence":"fintech is fine now"}]},"expected":{"excluded_domains":[]},"must_exclude":["ml-unpaid","ml-us","early"],"must_verify":[],"must_eligible":["fintech"]},
+    {"message":"I can start a remote internship immediately, but onsite only after June 2027.","proposal":{"edits":[],"clarification":"This requires separate remote and onsite start-date policies. The current profile has only one start date. Keep your current settings until you choose a supported policy."},"expected":{"earliest_start":"2027-06-01","remote_only":true},"must_exclude":["early","onsite"],"must_verify":[]},
+    {"message":"Forget the earliest start date restriction.","proposal":{"edits":[{"field":"earliest_start","value":null,"evidence":"Forget the earliest start date restriction"}]},"expected":{"earliest_start":null},"must_exclude":["ml-unpaid","ml-us"],"must_verify":[],"must_eligible":["early"]}
+  ]
+}

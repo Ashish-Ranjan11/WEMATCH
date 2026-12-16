@@ -1,0 +1,218 @@
+{
+  "transcript": {
+    "scope": "Bounded capability vocabulary; supplied excerpts only. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
+    "goals": [
+      "quantization",
+      "gpu_inference",
+      "distributed_training",
+      "computer_vision"
+    ],
+    "rows": [
+      {
+        "id": "thrivia",
+        "title": "Thrivia \u2014 Founding Software Engineering Internship",
+        "origin": "transcript",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "vaiu-dev",
+        "title": "vaiu.ai \u2014 Software Developer Intern",
+        "origin": "transcript",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "bidovate",
+        "title": "Bidovate \u2014 Full Stack Engineering Intern",
+        "origin": "transcript",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "incubyte",
+        "title": "Incubyte \u2014 Full Stack Developer",
+        "origin": "transcript",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "alchemyst",
+        "title": "Alchemyst AI \u2014 Full Stack AI Engineer",
+        "origin": "transcript",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "vaiu-ai",
+        "title": "vaiu.ai \u2014 earlier AI Engineer role",
+        "origin": "transcript",
+        "delivered": false,
+        "relevance": "investigate",
+        "supported_goals": [],
+        "evidence": [
+          {
+            "quote": "Optimize models for inference efficiency and production deployment",
+            "goals": [],
+            "kind": "adjacent_or_unclear"
+          },
+          {
+            "quote": "Knowledge of training pipelines, distributed training",
+            "goals": [
+              "distributed_training"
+            ],
+            "kind": "skill_or_preference"
+          },
+          {
+            "quote": "quantization",
+            "goals": [
+              "quantization"
+            ],
+            "kind": "adjacent_or_unclear"
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "delivered": 5,
+      "delivered_unsupported": 5,
+      "recovery_supported": 0,
+      "recovery_investigate": 1
+    }
+  },
+  "synthetic": {
+    "scope": "Bounded capability vocabulary; supplied excerpts only. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
+    "goals": [
+      "quantization",
+      "gpu_inference",
+      "distributed_training",
+      "computer_vision"
+    ],
+    "rows": [
+      {
+        "id": "s1",
+        "title": "Platform Engineering Intern",
+        "origin": "synthetic",
+        "delivered": false,
+        "relevance": "supported",
+        "supported_goals": [
+          "gpu_inference"
+        ],
+        "evidence": [
+          {
+            "quote": "Build GPU inference services using TensorRT.",
+            "goals": [
+              "gpu_inference"
+            ],
+            "kind": "responsibility"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "Systems Intern",
+        "origin": "synthetic",
+        "delivered": false,
+        "relevance": "supported",
+        "supported_goals": [
+          "distributed_training"
+        ],
+        "evidence": [
+          {
+            "quote": "Implement distributed training on multi-GPU clusters.",
+            "goals": [
+              "distributed_training"
+            ],
+            "kind": "responsibility"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "AI Intern",
+        "origin": "synthetic",
+        "delivered": true,
+        "relevance": "not_supported",
+        "supported_goals": [],
+        "evidence": []
+      },
+      {
+        "id": "s4",
+        "title": "Software Intern",
+        "origin": "synthetic",
+        "delivered": false,
+        "relevance": "investigate",
+        "supported_goals": [],
+        "evidence": [
+          {
+            "quote": "Experience with computer vision is preferred.",
+            "goals": [
+              "computer_vision"
+            ],
+            "kind": "skill_or_preference"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Model Intern",
+        "origin": "synthetic",
+        "delivered": false,
+        "relevance": "investigate",
+        "supported_goals": [],
+        "evidence": [
+          {
+            "quote": "Develop computer vision models.",
+            "goals": [
+              "computer_vision"
+            ],
+            "kind": "responsibility"
+          },
+          {
+            "quote": "No computer vision work will be assigned.",
+            "goals": [
+              "computer_vision"
+            ],
+            "kind": "ambiguous"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Performance Intern",
+        "origin": "synthetic",
+        "delivered": false,
+        "relevance": "supported",
+        "supported_goals": [
+          "quantization"
+        ],
+        "evidence": [
+          {
+            "quote": "Optimize model quantization for production.",
+            "goals": [
+              "quantization"
+            ],
+            "kind": "responsibility"
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "delivered": 1,
+      "delivered_unsupported": 1,
+      "recovery_supported": 3,
+      "recovery_investigate": 2
+    }
+  },
+  "provenance": "Quoted responsibility excerpts supplied in user conversation, not independently verified source listings. Older vaiu.ai is a separate opportunity; do not treat as eligible."
+}

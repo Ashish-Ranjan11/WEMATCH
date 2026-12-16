@@ -1,0 +1,470 @@
+{
+  "observed": [
+    {
+      "listing_id": "quasysai",
+      "title": "QUASYSAI AI/ML Engineer",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "https://elip-web-v2.onrender.com/i/VMf8hOPv",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: QUASYSAI AI/ML Engineer; INR 10000–15000 per month; listed remote in India. Stated deadline 2027-01-03.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "amount",
+          "currency": "INR",
+          "period": "month",
+          "low": 10000,
+          "high": 15000
+        },
+        "remote_india": true,
+        "deadline": "2027-01-03",
+        "applications": null
+      },
+      "evidence": {
+        "role": "QUASYSAI AI/ML Engineer",
+        "remote_india": "listed remote in India",
+        "salary": "INR 10000–15000 per month",
+        "deadline": "2027-01-03"
+      }
+    },
+    {
+      "listing_id": "ums",
+      "title": "UMS Full Stack Development",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "https://elip-web-v2.onrender.com/i/AD4SA56n",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: UMS Full Stack Development; INR 10000–50000 per month; listed remote in India. Stated deadline 2027-01-12.",
+      "facts": {
+        "role": "software_engineering",
+        "salary": {
+          "state": "amount",
+          "currency": "INR",
+          "period": "month",
+          "low": 10000,
+          "high": 50000
+        },
+        "remote_india": true,
+        "deadline": "2027-01-12",
+        "applications": null
+      },
+      "evidence": {
+        "role": "UMS Full Stack Development",
+        "remote_india": "listed remote in India",
+        "salary": "INR 10000–50000 per month",
+        "deadline": "2027-01-12"
+      }
+    },
+    {
+      "listing_id": "naviglobal",
+      "title": "NAVIGLOBAL AI Agent Development",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "https://elip-web-v2.onrender.com/i/GNFRtACW",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: NAVIGLOBAL AI Agent Development; INR 10000–12000 per month; listed remote in India. Stated deadline 2027-01-02.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "amount",
+          "currency": "INR",
+          "period": "month",
+          "low": 10000,
+          "high": 12000
+        },
+        "remote_india": true,
+        "deadline": "2027-01-02",
+        "applications": null
+      },
+      "evidence": {
+        "role": "NAVIGLOBAL AI Agent Development",
+        "remote_india": "listed remote in India",
+        "salary": "INR 10000–12000 per month",
+        "deadline": "2027-01-02"
+      }
+    },
+    {
+      "listing_id": "evnek",
+      "title": "Evnek AI Intern",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "User-provided Elip conversation",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: Evnek AI Intern; unpaid; listed remote in India.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "unpaid"
+        },
+        "remote_india": true,
+        "deadline": null,
+        "applications": null
+      },
+      "evidence": {
+        "role": "Evnek AI Intern",
+        "remote_india": "listed remote in India",
+        "salary": "unpaid"
+      }
+    },
+    {
+      "listing_id": "fortune",
+      "title": "Fortune Analytics AI Engineer",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "User-provided Elip conversation",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: Fortune Analytics AI Engineer; compensation not stated; listed remote in India.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "unknown"
+        },
+        "remote_india": true,
+        "deadline": null,
+        "applications": null
+      },
+      "evidence": {
+        "role": "Fortune Analytics AI Engineer",
+        "remote_india": "listed remote in India"
+      }
+    },
+    {
+      "listing_id": "pradrix",
+      "title": "Pradrix AI/ML Engineer",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "User-provided Elip conversation",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: Pradrix AI/ML Engineer; compensation not stated; listed remote in India.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "unknown"
+        },
+        "remote_india": true,
+        "deadline": null,
+        "applications": null
+      },
+      "evidence": {
+        "role": "Pradrix AI/ML Engineer",
+        "remote_india": "listed remote in India"
+      }
+    },
+    {
+      "listing_id": "vaiu",
+      "title": "vaiu.ai AI Engineer",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "https://elip-web-v2.onrender.com/i/y3K0zsAF",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: vaiu.ai AI Engineer; as per industry standards; listed remote in India.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "unspecified"
+        },
+        "remote_india": true,
+        "deadline": null,
+        "applications": null
+      },
+      "evidence": {
+        "role": "vaiu.ai AI Engineer",
+        "remote_india": "listed remote in India",
+        "salary": "as per industry standards"
+      }
+    },
+    {
+      "listing_id": "monday",
+      "title": "Monday Marketing AI Engineering",
+      "observed_at": "2026-12-16T18:49:00+05:30",
+      "source": "User-provided Elip conversation",
+      "origin": "transcript",
+      "text": "Transcript-derived summary: Monday Marketing AI Engineering; stipend subject to interview; listed remote in India.",
+      "facts": {
+        "role": "applied_ai",
+        "salary": {
+          "state": "unspecified"
+        },
+        "remote_india": true,
+        "deadline": null,
+        "applications": null
+      },
+      "evidence": {
+        "role": "Monday Marketing AI Engineering",
+        "remote_india": "listed remote in India",
+        "salary": "stipend subject to interview"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "name": "pay cut",
+      "old": {
+        "listing_id": "demo-pay",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-15T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "new": {
+        "listing_id": "demo-pay",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-16T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 10000–15000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 10000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 10000–15000"
+        }
+      },
+      "expected": "excluded"
+    },
+    {
+      "name": "range crosses floor",
+      "old": {
+        "listing_id": "demo-range",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-15T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "new": {
+        "listing_id": "demo-range",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-16T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 10000–50000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 10000,
+            "high": 50000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 10000–50000"
+        }
+      },
+      "expected": "verify"
+    },
+    {
+      "name": "remote withdrawn",
+      "old": {
+        "listing_id": "demo-remote",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-15T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "new": {
+        "listing_id": "demo-remote",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-16T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: False. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": false,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: False",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "expected": "excluded"
+    },
+    {
+      "name": "closure",
+      "old": {
+        "listing_id": "demo-close",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-15T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "new": {
+        "listing_id": "demo-close",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-16T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications closed.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "closed"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications closed",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "expected": "excluded"
+    },
+    {
+      "name": "missing salary evidence",
+      "old": {
+        "listing_id": "demo-missing",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-15T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. monthly INR 25000–30000. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open",
+          "salary": "monthly INR 25000–30000"
+        }
+      },
+      "new": {
+        "listing_id": "demo-missing",
+        "title": "Demo software internship",
+        "observed_at": "2026-12-16T10:00:00+00:00",
+        "source": "Constructed example; no employer",
+        "origin": "synthetic",
+        "text": "Synthetic fixture: Software Engineering internship. salary omitted. India remote: True. Applications open.",
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "unknown"
+          },
+          "remote_india": true,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software Engineering",
+          "remote_india": "India remote: True",
+          "applications": "Applications open"
+        }
+      },
+      "expected": "verify"
+    }
+  ]
+}

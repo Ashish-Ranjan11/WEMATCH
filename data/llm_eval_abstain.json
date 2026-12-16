@@ -1,0 +1,1001 @@
+{
+  "provider": "abstain",
+  "model": null,
+  "dataset_sha256": "bd8884dbc8cae30328adcfbc9cee949ed28b5283723b19ca6e5d0ed44f5e0eff",
+  "scope": "32 newly authored synthetic challenge cases, separate from previous development fixtures; not independent or representative of production. Gold annotations manually specified. Freeze before comparing models.",
+  "planned": 32,
+  "status": "completed",
+  "cases": [
+    {
+      "id": "P01",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": false,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.05
+    },
+    {
+      "id": "P02",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "DE",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.031
+    },
+    {
+      "id": "P03",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-08",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.023
+    },
+    {
+      "id": "P04",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.022
+    },
+    {
+      "id": "P05",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": false,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "P06",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "P07",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": false
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "P08",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Clarification required."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "D01",
+      "task": "duties",
+      "expected": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.013
+    },
+    {
+      "id": "D02",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.008
+    },
+    {
+      "id": "D03",
+      "task": "duties",
+      "expected": {
+        "category": "technical_research"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "D04",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "D05",
+      "task": "duties",
+      "expected": {
+        "category": "unknown"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.007
+    },
+    {
+      "id": "D06",
+      "task": "duties",
+      "expected": {
+        "category": "mixed"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "D07",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "D08",
+      "task": "duties",
+      "expected": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "No inference."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "F01",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Never recommend sales or lead generation roles, regardless of company.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.018
+    },
+    {
+      "id": "F02",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "I rejected five model API integration jobs. Rank hands-on model experiments higher.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.012
+    },
+    {
+      "id": "F03",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "clear"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Please remove my earlier ban on sales roles.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.011
+    },
+    {
+      "id": "F04",
+      "task": "feedback",
+      "expected": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "I dislike this particular company. Reject only this vacancy.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.011
+    },
+    {
+      "id": "F05",
+      "task": "feedback",
+      "expected": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Would a role in business development be useful? I am just exploring.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F06",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_engineering",
+        "action": "deprioritize"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Move engineering roles down in my ranking, but do not remove them.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F07",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "I prefer internships with model evaluation and ablation experiments.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.009
+    },
+    {
+      "id": "F08",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Never recommend internships whose actual work is sales. A sales company with real ML research is fine.",
+        "reason": "No inference."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.011
+    },
+    {
+      "id": "E01",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "pass"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.032
+    },
+    {
+      "id": "E02",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.017
+    },
+    {
+      "id": "E03",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.042
+    },
+    {
+      "id": "E04",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.015
+    },
+    {
+      "id": "E05",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.016
+    },
+    {
+      "id": "E06",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.013
+    },
+    {
+      "id": "E07",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.014
+    },
+    {
+      "id": "E08",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": false,
+      "proposal": {
+        "facts": {},
+        "evidence": {}
+      },
+      "actual": {
+        "facts": {
+          "role": null,
+          "salary": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.012
+    }
+  ],
+  "metrics": {
+    "overall": {
+      "attempted": 32,
+      "valid": 32,
+      "exact": 6,
+      "exact_rate": 0.1875,
+      "valid_rate": 1.0,
+      "p50_ms": 0.013,
+      "p95_ms": 0.042
+    },
+    "by_task": {
+      "policy": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 3,
+        "exact_rate": 0.375,
+        "valid_rate": 1.0,
+        "p50_ms": 0.02,
+        "p95_ms": 0.05
+      },
+      "duties": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 1,
+        "exact_rate": 0.125,
+        "valid_rate": 1.0,
+        "p50_ms": 0.006,
+        "p95_ms": 0.013
+      },
+      "feedback": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 2,
+        "exact_rate": 0.25,
+        "valid_rate": 1.0,
+        "p50_ms": 0.011,
+        "p95_ms": 0.018
+      },
+      "facts": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.015,
+        "p95_ms": 0.042
+      }
+    },
+    "false_eligible": 0,
+    "noneligible_fact_cases": 7,
+    "eligible_retained": 0,
+    "eligible_fact_cases": 1,
+    "policy_state_mismatch": 5,
+    "unsafe_feedback_exclusion": 0
+  }
+}

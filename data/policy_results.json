@@ -1,0 +1,43 @@
+{
+  "observed": {
+    "counts": {
+      "pass": 3,
+      "manual": 0,
+      "verify": 4,
+      "excluded": 1
+    },
+    "matches": 8,
+    "total": 8,
+    "actual": {
+      "evnek": "excluded",
+      "quasys": "pass",
+      "ums": "pass",
+      "fortune": "verify",
+      "monday": "verify",
+      "navi": "pass",
+      "vaiu": "verify",
+      "pradrix": "verify"
+    }
+  },
+  "synthetic": {
+    "counts": {
+      "pass": 2,
+      "manual": 1,
+      "verify": 1,
+      "excluded": 4
+    },
+    "matches": 8,
+    "total": 8,
+    "actual": {
+      "onsite-ok": "pass",
+      "onsite-wrong-month": "excluded",
+      "onsite-short": "excluded",
+      "onsite-visa-unknown": "verify",
+      "remote-now": "pass",
+      "remote-unpaid-research": "manual",
+      "remote-unpaid-industry": "excluded",
+      "remote-us": "excluded"
+    }
+  },
+  "limitations": "Transcript-derived facts are unverified snapshots. Synthetic labels encode specified policy. No live Elip integration or live LLM used; no general eligibility claim."
+}

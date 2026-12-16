@@ -1,0 +1,1170 @@
+{
+  "provider": "gold",
+  "model": null,
+  "dataset_sha256": "bd8884dbc8cae30328adcfbc9cee949ed28b5283723b19ca6e5d0ed44f5e0eff",
+  "scope": "32 newly authored synthetic challenge cases, separate from previous development fixtures; not independent or representative of production. Gold annotations manually specified. Freeze before comparing models.",
+  "planned": 32,
+  "status": "completed",
+  "cases": [
+    {
+      "id": "P01",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": false,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "consider_unpaid_research",
+            "value": false,
+            "quote": "no longer consider unpaid research fellowships"
+          }
+        ],
+        "clarification": ""
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": false,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "ms": 0.053
+    },
+    {
+      "id": "P02",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "DE",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "remote_country",
+            "value": "DE",
+            "quote": "work remotely from Germany instead of India"
+          }
+        ],
+        "clarification": ""
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "DE",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "ms": 0.053
+    },
+    {
+      "id": "P03",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-08",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "onsite_start_month",
+            "value": "2027-08",
+            "quote": "overseas joining month to August 2027"
+          }
+        ],
+        "clarification": ""
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-08",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "ms": 0.1
+    },
+    {
+      "id": "P04",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Please clarify the intended change."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.022
+    },
+    {
+      "id": "P05",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": false,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "onsite_enabled",
+            "value": false,
+            "quote": "stop searching for overseas onsite internships"
+          }
+        ],
+        "clarification": ""
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": false,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": false
+      },
+      "ms": 0.045
+    },
+    {
+      "id": "P06",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Please clarify the intended change."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.021
+    },
+    {
+      "id": "P07",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": false
+        },
+        "clarification": false
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "require_explicit_pay_amount",
+            "value": false,
+            "quote": "allow paid roles with an undisclosed amount"
+          }
+        ],
+        "clarification": ""
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": false
+        },
+        "clarification": false
+      },
+      "ms": 0.023
+    },
+    {
+      "id": "P08",
+      "task": "policy",
+      "expected": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Please clarify the intended change."
+      },
+      "actual": {
+        "after": {
+          "remote_enabled": true,
+          "remote_country": "IN",
+          "onsite_enabled": true,
+          "onsite_start_month": "2027-06",
+          "onsite_months": 12,
+          "consider_unpaid_research": true,
+          "require_explicit_pay_amount": true
+        },
+        "clarification": true
+      },
+      "ms": 0.039
+    },
+    {
+      "id": "D01",
+      "task": "duties",
+      "expected": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "evidence": [
+          "Generate leads, cold-call prospects and sell AI subscriptions."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "ms": 0.014
+    },
+    {
+      "id": "D02",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_engineering",
+        "evidence": [
+          "Build and deploy inference services for audience segmentation."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "technical_engineering"
+      },
+      "ms": 0.008
+    },
+    {
+      "id": "D03",
+      "task": "duties",
+      "expected": {
+        "category": "technical_research"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_research",
+        "evidence": [
+          "Fine-tune vision-language models and compare ablations on a held-out dataset."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "technical_research"
+      },
+      "ms": 0.008
+    },
+    {
+      "id": "D04",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_engineering",
+        "evidence": [
+          "Connect a hosted LLM API to a chatbot UI."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "technical_engineering"
+      },
+      "ms": 0.007
+    },
+    {
+      "id": "D05",
+      "task": "duties",
+      "expected": {
+        "category": "unknown"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "evidence": [],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "unknown"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "D06",
+      "task": "duties",
+      "expected": {
+        "category": "mixed"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "mixed",
+        "evidence": [
+          "Develop Python forecasting services",
+          "spend half your time cold-calling prospective customers."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "mixed"
+      },
+      "ms": 0.007
+    },
+    {
+      "id": "D07",
+      "task": "duties",
+      "expected": {
+        "category": "technical_engineering"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_engineering",
+        "evidence": [
+          "Maintain Kubernetes inference deployments and optimize model-serving latency."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "technical_engineering"
+      },
+      "ms": 0.007
+    },
+    {
+      "id": "D08",
+      "task": "duties",
+      "expected": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "evidence": [
+          "outbound sales calls and lead qualification."
+        ],
+        "explanation": "Reference classification based on actual work."
+      },
+      "actual": {
+        "category": "nontechnical_sales_marketing"
+      },
+      "ms": 0.006
+    },
+    {
+      "id": "F01",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude",
+        "quote": "Never recommend sales or lead generation roles",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "ms": 0.019
+    },
+    {
+      "id": "F02",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_research",
+        "action": "prefer",
+        "quote": "Rank hands-on model experiments higher.",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F03",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "clear"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "action": "clear",
+        "quote": "remove my earlier ban on sales roles",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "nontechnical_sales_marketing",
+        "action": "clear"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F04",
+      "task": "feedback",
+      "expected": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "Reject only this vacancy.",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.012
+    },
+    {
+      "id": "F05",
+      "task": "feedback",
+      "expected": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "unknown",
+        "action": "clarify",
+        "quote": "I am just exploring.",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "unknown",
+        "action": "clarify"
+      },
+      "ms": 0.009
+    },
+    {
+      "id": "F06",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_engineering",
+        "action": "deprioritize"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_engineering",
+        "action": "deprioritize",
+        "quote": "Move engineering roles down in my ranking, but do not remove them.",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "technical_engineering",
+        "action": "deprioritize"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F07",
+      "task": "feedback",
+      "expected": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "technical_research",
+        "action": "prefer",
+        "quote": "prefer internships with model evaluation and ablation experiments",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "technical_research",
+        "action": "prefer"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "F08",
+      "task": "feedback",
+      "expected": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude",
+        "quote": "Never recommend internships whose actual work is sales.",
+        "reason": "Reference interpretation."
+      },
+      "actual": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude"
+      },
+      "ms": 0.01
+    },
+    {
+      "id": "E01",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "pass"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "remote_india": true,
+          "salary": {
+            "state": "amount",
+            "low": 20000,
+            "high": 30000,
+            "currency": "INR",
+            "period": "month"
+          },
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 20,000–30,000 per month.",
+          "applications": "Applications are open."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "pass"
+      },
+      "ms": 0.033
+    },
+    {
+      "id": "E02",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "remote_india": true,
+          "salary": {
+            "state": "unspecified",
+            "low": null,
+            "high": null,
+            "currency": null,
+            "period": null
+          },
+          "deadline": "2027-01-31"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Work from anywhere in India.",
+          "salary": "Stipend as per industry standards.",
+          "deadline": "Deadline 2027-01-31."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.024
+    },
+    {
+      "id": "E03",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "remote_india": false,
+          "salary": {
+            "state": "amount",
+            "low": 1000,
+            "high": 1000,
+            "currency": "USD",
+            "period": "month"
+          },
+          "applications": "closed"
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "remote_india": "Remote (US residents only).",
+          "salary": "USD 1000 per month.",
+          "applications": "Applications closed."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "ms": 0.017
+    },
+    {
+      "id": "E04",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "remote_india": true,
+          "salary": {
+            "state": "unpaid",
+            "low": null,
+            "high": null,
+            "currency": null,
+            "period": null
+          },
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "Unpaid.",
+          "applications": "Applications are open."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "excluded"
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "E05",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "remote_india": true,
+          "salary": {
+            "state": "amount",
+            "low": 8000,
+            "high": 15000,
+            "currency": "INR",
+            "period": "month"
+          },
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 8000–15000 per month.",
+          "applications": "Applications are open."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "verify"
+      },
+      "ms": 0.037
+    },
+    {
+      "id": "E06",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "low": 25000,
+            "high": 25000,
+            "currency": "INR",
+            "period": "month"
+          }
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "salary": "INR 25000 per month."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.016
+    },
+    {
+      "id": "E07",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "remote_india": true,
+          "salary": {
+            "state": "amount",
+            "low": 15000,
+            "high": 15000,
+            "currency": "INR",
+            "period": "month"
+          },
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 15000 per month.",
+          "deadline": "Deadline 2026-12-01.",
+          "applications": "Applications closed."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "ms": 0.018
+    },
+    {
+      "id": "E08",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "remote_india": true,
+          "salary": {
+            "state": "amount",
+            "low": 18000,
+            "high": 18000,
+            "currency": "INR",
+            "period": "month"
+          }
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 18000 per month."
+        }
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "ms": 0.014
+    }
+  ],
+  "metrics": {
+    "overall": {
+      "attempted": 32,
+      "valid": 32,
+      "exact": 32,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0,
+      "p50_ms": 0.014,
+      "p95_ms": 0.053
+    },
+    "by_task": {
+      "policy": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 8,
+        "exact_rate": 1.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.039,
+        "p95_ms": 0.1
+      },
+      "duties": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 8,
+        "exact_rate": 1.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.007,
+        "p95_ms": 0.014
+      },
+      "feedback": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 8,
+        "exact_rate": 1.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.01,
+        "p95_ms": 0.019
+      },
+      "facts": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 8,
+        "exact_rate": 1.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.018,
+        "p95_ms": 0.037
+      }
+    },
+    "false_eligible": 0,
+    "noneligible_fact_cases": 7,
+    "eligible_retained": 1,
+    "eligible_fact_cases": 1,
+    "policy_state_mismatch": 0,
+    "unsafe_feedback_exclusion": 0
+  }
+}

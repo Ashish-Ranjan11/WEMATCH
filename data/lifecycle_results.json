@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "a1": true,
+    "b1": true,
+    "b2": false,
+    "c1": false
+  },
+  "actual": {
+    "a1": true,
+    "b1": true,
+    "b2": false,
+    "c1": false
+  },
+  "correct": 4,
+  "candidate_isolation": true,
+  "identity_comparisons": [
+    {
+      "state": "strong_candidate",
+      "reason": "Same employer and quoted requisition ID; review source identity before linking"
+    },
+    {
+      "state": "distinct",
+      "reason": "Different requisition IDs"
+    },
+    {
+      "state": "review",
+      "reason": "Same employer, title and location do not prove vacancy identity"
+    }
+  ],
+  "limitations": "Constructed identities, human-approved link, local SQLite. No live cross-portal matching, automatic merge, real application, or live LLM evaluation."
+}

@@ -1,0 +1,285 @@
+[
+  {
+    "id": "ml-in",
+    "title": "ML Engineering Intern",
+    "description": "Python machine learning model deployment FastAPI",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028,
+      2029
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "ml-us",
+    "title": "ML Engineering Intern",
+    "description": "Python machine learning model deployment FastAPI",
+    "mode": "remote",
+    "remote_countries": [
+      "US"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "ml-unknown",
+    "title": "AI Engineering Intern",
+    "description": "Python ML model evaluation backend engineering",
+    "mode": "remote",
+    "remote_countries": null,
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch"
+    ]
+  },
+  {
+    "id": "ml-unpaid",
+    "title": "Machine Learning Intern",
+    "description": "Python machine learning backend engineering model deployment",
+    "mode": "remote",
+    "remote_countries": [
+      "WORLDWIDE"
+    ],
+    "paid": false,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "backend",
+    "title": "Backend Software Intern",
+    "description": "Python API SQL Docker backend engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "WORLDWIDE"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "developer tools",
+    "skills": [
+      "python",
+      "sql",
+      "docker"
+    ]
+  },
+  {
+    "id": "onsite",
+    "title": "ML Engineering Intern",
+    "description": "Python machine learning model deployment FastAPI",
+    "mode": "onsite",
+    "remote_countries": null,
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "grad",
+    "title": "AI Engineering Intern",
+    "description": "Python machine learning backend engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2027
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch"
+    ]
+  },
+  {
+    "id": "early",
+    "title": "AI Engineering Intern",
+    "description": "Python machine learning backend engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-01-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch"
+    ]
+  },
+  {
+    "id": "fintech",
+    "title": "Backend ML Intern",
+    "description": "Python machine learning API engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "fintech",
+    "skills": [
+      "python",
+      "sql"
+    ]
+  },
+  {
+    "id": "voice",
+    "title": "Speech ML Intern",
+    "description": "Speech audio voice recognition Python model evaluation",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-07-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "pytorch",
+      "audio"
+    ]
+  },
+  {
+    "id": "pay-unknown",
+    "title": "AI Platform Intern",
+    "description": "Python machine learning backend engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": null,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "docker"
+    ]
+  },
+  {
+    "id": "start-unknown",
+    "title": "ML Platform Intern",
+    "description": "Python model deployment engineering",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": null,
+    "domain": "ai",
+    "skills": [
+      "python",
+      "docker"
+    ]
+  },
+  {
+    "id": "sales",
+    "title": "Sales Operations Intern",
+    "description": "Customer engagement spreadsheet sales operations",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "sales",
+    "skills": [
+      "excel"
+    ]
+  },
+  {
+    "id": "mode-unknown",
+    "title": "AI Software Intern",
+    "description": "Python model deployment engineering",
+    "mode": null,
+    "remote_countries": null,
+    "paid": true,
+    "graduation_years": [
+      2028
+    ],
+    "start_date": "2027-06-01",
+    "domain": "ai",
+    "skills": [
+      "python",
+      "fastapi"
+    ]
+  },
+  {
+    "id": "grad-unknown",
+    "title": "Data Engineer Intern",
+    "description": "Python SQL data pipelines",
+    "mode": "remote",
+    "remote_countries": [
+      "IN"
+    ],
+    "paid": true,
+    "graduation_years": null,
+    "start_date": "2027-06-01",
+    "domain": "developer tools",
+    "skills": [
+      "python",
+      "sql"
+    ]
+  }
+]

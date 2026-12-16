@@ -1,0 +1,1080 @@
+{
+  "scope": "Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not Elip A/B test.",
+  "before": {
+    "scope": "Reviewed registry evidence, remote India only; not complete hiring eligibility or independent live verification",
+    "config_revision": 1,
+    "feedback_revision": 0,
+    "as_of": "2026-12-16T13:56:28.816421+00:00",
+    "counts": {
+      "eligible": 4,
+      "verify": 2,
+      "excluded": 0,
+      "suppressed": 0
+    },
+    "recommendations": [
+      {
+        "vacancy": "b0224b97-08f8-4132-9203-04a5d453a2c4",
+        "title": "AI Engineer paycut",
+        "state": "eligible",
+        "baseline_score": 0.26111648393354675,
+        "score": 0.26111648393354675,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-25199608543c2a01c2b23f17e69e0be8af94367f83e88933f54bc6d29e9da602",
+            "title": "AI Engineer paycut",
+            "source": "Synthetic A/paycut",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "software_engineering",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "software_engineering",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_engineering",
+              "evidence": [
+                "Requisition paycut. Build Python engineering APIs."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "03ef42a9-5f64-4d03-9c20-740bcbe34a1e",
+        "title": "AI Engineer applied",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-ad3bb291ee95a18d076d60dc2417cc7a56bbc026661ce3e1fb2e8289d61d4598",
+            "title": "AI Engineer applied",
+            "source": "Synthetic A/applied",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          },
+          {
+            "key": "source-13e513d8c590352870d7ad46a76cfa308f878dd0b3fbfde873975ca977b177d5",
+            "title": "AI Engineer alias",
+            "source": "Synthetic B/alias",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "c885ab03-c75a-4cc2-a42a-4b2d4cb654a6",
+        "title": "AI Engineer sales",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-5e8a6cddd0faf27f1516bd8e298c475225aa09d70b30e2f2adbc9b96dcda35e0",
+            "title": "AI Engineer sales",
+            "source": "Synthetic A/sales",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "other",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "other",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "nontechnical_sales_marketing",
+              "evidence": [
+                "Requisition sales. Generate sales leads."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "de9cebae-0899-4984-880e-e908d62eadab",
+        "title": "AI Engineer research",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-cba56daec656aeb4e2e59bf6b240104af1bac938c54d50b7218320f1023c8095",
+            "title": "AI Engineer research",
+            "source": "Synthetic A/research",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition research. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "vacancy": "b0224b97-08f8-4132-9203-04a5d453a2c4",
+        "title": "AI Engineer paycut",
+        "state": "eligible",
+        "baseline_score": 0.26111648393354675,
+        "score": 0.26111648393354675,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-25199608543c2a01c2b23f17e69e0be8af94367f83e88933f54bc6d29e9da602",
+            "title": "AI Engineer paycut",
+            "source": "Synthetic A/paycut",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "software_engineering",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "software_engineering",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_engineering",
+              "evidence": [
+                "Requisition paycut. Build Python engineering APIs."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "03ef42a9-5f64-4d03-9c20-740bcbe34a1e",
+        "title": "AI Engineer applied",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-ad3bb291ee95a18d076d60dc2417cc7a56bbc026661ce3e1fb2e8289d61d4598",
+            "title": "AI Engineer applied",
+            "source": "Synthetic A/applied",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          },
+          {
+            "key": "source-13e513d8c590352870d7ad46a76cfa308f878dd0b3fbfde873975ca977b177d5",
+            "title": "AI Engineer alias",
+            "source": "Synthetic B/alias",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "c885ab03-c75a-4cc2-a42a-4b2d4cb654a6",
+        "title": "AI Engineer sales",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-5e8a6cddd0faf27f1516bd8e298c475225aa09d70b30e2f2adbc9b96dcda35e0",
+            "title": "AI Engineer sales",
+            "source": "Synthetic A/sales",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "other",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "other",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "nontechnical_sales_marketing",
+              "evidence": [
+                "Requisition sales. Generate sales leads."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "de9cebae-0899-4984-880e-e908d62eadab",
+        "title": "AI Engineer research",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-cba56daec656aeb4e2e59bf6b240104af1bac938c54d50b7218320f1023c8095",
+            "title": "AI Engineer research",
+            "source": "Synthetic A/research",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition research. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "08ba3b4f-0589-42ca-8f12-77cc4aed1f40",
+        "title": "AI Engineer unknown",
+        "state": "verify",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-20ce2c6759ea77fe57767943e2a82c532f1987009abd5ffe47390455a3d3057f",
+            "title": "AI Engineer unknown",
+            "source": "Synthetic A/unknown",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": null
+            },
+            "evidence": {
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [
+              "Current application acceptance unconfirmed"
+            ],
+            "decision": "verify",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition unknown. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "30e624af-100c-441f-842c-7e2dff2247ff",
+        "title": "AI Engineer dispute",
+        "state": "verify",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "Conflicting fresh source evidence: salary"
+        ],
+        "disputed_fields": [
+          "salary"
+        ],
+        "sources": [
+          {
+            "key": "source-821eb9fd54bc94beb78778ff88542ac64f2cd787e01044f42c15fd95dbad4eea",
+            "title": "AI Engineer dispute",
+            "source": "Synthetic A/dispute",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition dispute. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          },
+          {
+            "key": "source-fe5f84fd545166d31a3d0c79cc6b6fe6ba9a78e1d9d2ad6afd29e32ecdc47250",
+            "title": "AI Engineer dispute-copy",
+            "source": "Synthetic B/dispute-copy",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 12000,
+                "high": 12000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 12000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition dispute. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "scope": "Reviewed registry evidence, remote India only; not complete hiring eligibility or independent live verification",
+    "config_revision": 1,
+    "feedback_revision": 1,
+    "as_of": "2026-12-16T13:56:28.816421+00:00",
+    "counts": {
+      "eligible": 1,
+      "verify": 2,
+      "excluded": 1,
+      "suppressed": 2
+    },
+    "recommendations": [
+      {
+        "vacancy": "de9cebae-0899-4984-880e-e908d62eadab",
+        "title": "AI Engineer research",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-cba56daec656aeb4e2e59bf6b240104af1bac938c54d50b7218320f1023c8095",
+            "title": "AI Engineer research",
+            "source": "Synthetic A/research",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition research. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "vacancy": "de9cebae-0899-4984-880e-e908d62eadab",
+        "title": "AI Engineer research",
+        "state": "eligible",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-cba56daec656aeb4e2e59bf6b240104af1bac938c54d50b7218320f1023c8095",
+            "title": "AI Engineer research",
+            "source": "Synthetic A/research",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition research. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "08ba3b4f-0589-42ca-8f12-77cc4aed1f40",
+        "title": "AI Engineer unknown",
+        "state": "verify",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "No approved rule applied"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-20ce2c6759ea77fe57767943e2a82c532f1987009abd5ffe47390455a3d3057f",
+            "title": "AI Engineer unknown",
+            "source": "Synthetic A/unknown",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": null
+            },
+            "evidence": {
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [
+              "Current application acceptance unconfirmed"
+            ],
+            "decision": "verify",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition unknown. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "30e624af-100c-441f-842c-7e2dff2247ff",
+        "title": "AI Engineer dispute",
+        "state": "verify",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "Conflicting fresh source evidence: salary"
+        ],
+        "disputed_fields": [
+          "salary"
+        ],
+        "sources": [
+          {
+            "key": "source-821eb9fd54bc94beb78778ff88542ac64f2cd787e01044f42c15fd95dbad4eea",
+            "title": "AI Engineer dispute",
+            "source": "Synthetic A/dispute",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition dispute. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          },
+          {
+            "key": "source-fe5f84fd545166d31a3d0c79cc6b6fe6ba9a78e1d9d2ad6afd29e32ecdc47250",
+            "title": "AI Engineer dispute-copy",
+            "source": "Synthetic B/dispute-copy",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 12000,
+                "high": 12000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 12000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition dispute. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "b0224b97-08f8-4132-9203-04a5d453a2c4",
+        "title": "AI Engineer paycut",
+        "state": "excluded",
+        "baseline_score": 0.26111648393354675,
+        "score": 0.26111648393354675,
+        "reasons": [
+          "Known policy conflict in current evidence"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-25199608543c2a01c2b23f17e69e0be8af94367f83e88933f54bc6d29e9da602",
+            "title": "AI Engineer paycut",
+            "source": "Synthetic A/paycut",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T13:56:28.816421+00:00",
+            "facts": {
+              "role": "software_engineering",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 12000,
+                "high": 12000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "software_engineering",
+              "salary": "INR 12000 monthly"
+            },
+            "checks": [
+              "Entire stated range below role floor"
+            ],
+            "decision": "excluded",
+            "duties": {
+              "category": "technical_engineering",
+              "evidence": [
+                "Requisition paycut. Build Python engineering APIs."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "03ef42a9-5f64-4d03-9c20-740bcbe34a1e",
+        "title": "AI Engineer applied",
+        "state": "suppressed",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "Lifecycle: applied \u2014 Application submitted"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-ad3bb291ee95a18d076d60dc2417cc7a56bbc026661ce3e1fb2e8289d61d4598",
+            "title": "AI Engineer applied",
+            "source": "Synthetic A/applied",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          },
+          {
+            "key": "source-13e513d8c590352870d7ad46a76cfa308f878dd0b3fbfde873975ca977b177d5",
+            "title": "AI Engineer alias",
+            "source": "Synthetic B/alias",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "ai_research",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "ai_research",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "technical_research",
+              "evidence": [
+                "Requisition applied. Train models and evaluate experiments."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      },
+      {
+        "vacancy": "c885ab03-c75a-4cc2-a42a-4b2d4cb654a6",
+        "title": "AI Engineer sales",
+        "state": "suppressed",
+        "baseline_score": 0.0,
+        "score": 0.0,
+        "reasons": [
+          "User-approved role exclusion"
+        ],
+        "disputed_fields": [],
+        "sources": [
+          {
+            "key": "source-5e8a6cddd0faf27f1516bd8e298c475225aa09d70b30e2f2adbc9b96dcda35e0",
+            "title": "AI Engineer sales",
+            "source": "Synthetic A/sales",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T12:56:28.816421+00:00",
+            "facts": {
+              "role": "other",
+              "salary": {
+                "state": "amount",
+                "currency": "INR",
+                "period": "month",
+                "low": 25000,
+                "high": 25000
+              },
+              "remote_india": true,
+              "deadline": null,
+              "applications": "open"
+            },
+            "evidence": {
+              "applications": "Applications open",
+              "remote_india": "Remote India",
+              "role": "other",
+              "salary": "INR 25000 monthly"
+            },
+            "checks": [],
+            "decision": "pass",
+            "duties": {
+              "category": "nontechnical_sales_marketing",
+              "evidence": [
+                "Requisition sales. Generate sales leads."
+              ],
+              "explanation": "Synthetic reviewed responsibilities"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "case": "applied",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "sales",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "research",
+      "before": "eligible",
+      "after": "eligible",
+      "expected": "eligible",
+      "correct": true
+    },
+    {
+      "case": "paycut",
+      "before": "eligible",
+      "after": "excluded",
+      "expected": "excluded",
+      "correct": true
+    },
+    {
+      "case": "unknown",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    },
+    {
+      "case": "dispute",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    }
+  ],
+  "correct": 6,
+  "total": 6
+}

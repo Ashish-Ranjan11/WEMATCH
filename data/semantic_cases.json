@@ -1,0 +1,504 @@
+{
+  "jobs": [
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "speech",
+      "title": "Acoustic Modeling Intern",
+      "description": "Develop streaming speech transcription, noise suppression and speaker recognition.",
+      "skills": [
+        "audio",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "speech-us",
+      "title": "Acoustic Modeling Intern",
+      "description": "Develop streaming speech transcription, noise suppression and speaker recognition.",
+      "skills": [
+        "audio",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": null,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "speech-unknown",
+      "title": "Acoustic Modeling Intern",
+      "description": "Develop streaming speech transcription, noise suppression and speaker recognition.",
+      "skills": [
+        "audio",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "vision",
+      "title": "Visual Perception Intern",
+      "description": "Detect manipulated facial imagery and evaluate visual forgery classifiers.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "vision-us",
+      "title": "Visual Perception Intern",
+      "description": "Detect manipulated facial imagery and evaluate visual forgery classifiers.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": null,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "vision-unknown",
+      "title": "Visual Perception Intern",
+      "description": "Detect manipulated facial imagery and evaluate visual forgery classifiers.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "backend",
+      "title": "Platform Services Intern",
+      "description": "Design REST endpoints, relational storage, containers and service observability.",
+      "skills": [
+        "sql",
+        "docker",
+        "python"
+      ],
+      "domain": "developer tools"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "backend-us",
+      "title": "Platform Services Intern",
+      "description": "Design REST endpoints, relational storage, containers and service observability.",
+      "skills": [
+        "sql",
+        "docker",
+        "python"
+      ],
+      "domain": "developer tools"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": null,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "backend-unknown",
+      "title": "Platform Services Intern",
+      "description": "Design REST endpoints, relational storage, containers and service observability.",
+      "skills": [
+        "sql",
+        "docker",
+        "python"
+      ],
+      "domain": "developer tools"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "edge",
+      "title": "On-device Inference Intern",
+      "description": "Compress neural networks for low-latency execution on constrained hardware.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "edge-us",
+      "title": "On-device Inference Intern",
+      "description": "Compress neural networks for low-latency execution on constrained hardware.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": null,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "edge-unknown",
+      "title": "On-device Inference Intern",
+      "description": "Compress neural networks for low-latency execution on constrained hardware.",
+      "skills": [
+        "pytorch",
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "safety",
+      "title": "Model Assurance Intern",
+      "description": "Measure hallucinations, test adversarial prompts and audit generated answers.",
+      "skills": [
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "US"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "safety-us",
+      "title": "Model Assurance Intern",
+      "description": "Measure hallucinations, test adversarial prompts and audit generated answers.",
+      "skills": [
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": null,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "safety-unknown",
+      "title": "Model Assurance Intern",
+      "description": "Measure hallucinations, test adversarial prompts and audit generated answers.",
+      "skills": [
+        "python"
+      ],
+      "domain": "ai"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "sales",
+      "title": "Revenue Operations Intern",
+      "description": "Track outbound prospects and manage spreadsheet reporting.",
+      "skills": [
+        "excel"
+      ],
+      "domain": "sales"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "web",
+      "title": "Frontend Engineering Intern",
+      "description": "Build accessible browser interfaces with React and TypeScript.",
+      "skills": [
+        "typescript",
+        "react"
+      ],
+      "domain": "developer tools"
+    },
+    {
+      "mode": "remote",
+      "remote_countries": [
+        "IN"
+      ],
+      "paid": true,
+      "graduation_years": [
+        2028
+      ],
+      "start_date": "2027-06-01",
+      "id": "data",
+      "title": "Data Infrastructure Intern",
+      "description": "Build ETL workflows and batch transformations for analytics.",
+      "skills": [
+        "sql",
+        "python"
+      ],
+      "domain": "developer tools"
+    }
+  ],
+  "queries": [
+    {
+      "id": "voice",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Conversational AI and voice agents handling noisy recordings",
+        "skills": [
+          "python",
+          "audio"
+        ]
+      },
+      "gold": {
+        "speech": 3
+      }
+    },
+    {
+      "id": "forensics",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Deepfake and synthetic media identification",
+        "skills": [
+          "pytorch",
+          "python"
+        ]
+      },
+      "gold": {
+        "vision": 3,
+        "safety": 1
+      }
+    },
+    {
+      "id": "api",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Server-side application development and database-backed APIs",
+        "skills": [
+          "python",
+          "sql",
+          "docker"
+        ]
+      },
+      "gold": {
+        "backend": 3,
+        "data": 1
+      }
+    },
+    {
+      "id": "edge",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Deploy compact machine learning models with tight latency budgets",
+        "skills": [
+          "python",
+          "pytorch"
+        ]
+      },
+      "gold": {
+        "edge": 3,
+        "backend": 1
+      }
+    },
+    {
+      "id": "trust",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Trustworthy generative AI, factual reliability and robustness",
+        "skills": [
+          "python"
+        ]
+      },
+      "gold": {
+        "safety": 3,
+        "vision": 1
+      }
+    },
+    {
+      "id": "analytics",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Automated data ingestion and pipeline engineering",
+        "skills": [
+          "python",
+          "sql"
+        ]
+      },
+      "gold": {
+        "data": 3,
+        "backend": 1
+      }
+    },
+    {
+      "id": "ui",
+      "profile": {
+        "remote_only": true,
+        "country": "IN",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Build interactive web dashboards",
+        "skills": [
+          "react",
+          "typescript"
+        ]
+      },
+      "gold": {
+        "web": 3
+      }
+    },
+    {
+      "id": "us-voice",
+      "profile": {
+        "remote_only": true,
+        "country": "US",
+        "paid_only": true,
+        "graduation_year": 2028,
+        "earliest_start": "2027-06-01",
+        "excluded_domains": [],
+        "intent": "Speech assistants and audio processing",
+        "skills": [
+          "python",
+          "audio"
+        ]
+      },
+      "gold": {
+        "speech-us": 3
+      }
+    }
+  ]
+}

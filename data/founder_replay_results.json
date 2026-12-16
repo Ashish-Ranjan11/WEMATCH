@@ -1,0 +1,304 @@
+{
+  "scope": "Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not Elip A/B test.",
+  "transitions": [
+    {
+      "case": "applied",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "sales",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "research",
+      "before": "eligible",
+      "after": "eligible",
+      "expected": "eligible",
+      "correct": true
+    },
+    {
+      "case": "paycut",
+      "before": "eligible",
+      "after": "excluded",
+      "expected": "excluded",
+      "correct": true
+    },
+    {
+      "case": "unknown",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    },
+    {
+      "case": "dispute",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    }
+  ],
+  "before": {
+    "eligible": 4,
+    "verify": 2,
+    "excluded": 0,
+    "suppressed": 0
+  },
+  "after": {
+    "eligible": 1,
+    "verify": 2,
+    "excluded": 1,
+    "suppressed": 2
+  },
+  "correct": 6,
+  "total": 6,
+  "guard": {
+    "before": "eligible",
+    "after": "verify",
+    "new_text": "Update: we have stopped accepting applications.",
+    "trace": {
+      "conflicts": [],
+      "uncovered": [
+        "Update: we have stopped accepting applications."
+      ],
+      "requires_review": true,
+      "scope": "Explicit clause consistency and coverage of reviewed quotations; not semantic entailment."
+    }
+  },
+  "extended": {
+    "pay": {
+      "message": "For AI research internships I require at least ₹10,000 per month, but for software engineering internships I require ₹20,000 per month. Save these as separate requirements.",
+      "before_floors": {
+        "ai_research": 10000,
+        "software_engineering": 10000,
+        "applied_ai": null,
+        "other": null
+      },
+      "after_floors": {
+        "ai_research": 10000,
+        "software_engineering": 20000,
+        "applied_ai": null,
+        "other": null
+      },
+      "revision": 2,
+      "provenance": {
+        "kind": "explicit_pay_policy",
+        "message": "For AI research internships I require at least ₹10,000 per month, but for software engineering internships I require ₹20,000 per month. Save these as separate requirements.",
+        "edits": [
+          {
+            "field": "ai_research",
+            "value": 10000,
+            "quote": "For AI research internships I require at least ₹10,000 per month"
+          },
+          {
+            "field": "software_engineering",
+            "value": 20000,
+            "quote": "for software engineering internships I require ₹20,000 per month"
+          }
+        ],
+        "preview_token": "3ab059ea05b52215f9c0c8e1798345b1b26497f9564e3ace528e1ffdf288962b"
+      },
+      "rows": [
+        {
+          "case": "Research · INR 15,000",
+          "before": "eligible",
+          "after": "eligible",
+          "expected": "eligible"
+        },
+        {
+          "case": "Software · INR 15,000",
+          "before": "eligible",
+          "after": "excluded",
+          "expected": "excluded"
+        }
+      ]
+    },
+    "tracks": {
+      "rows": [
+        {
+          "case": "Remote India · December · 3 months",
+          "before": "eligible",
+          "after": "eligible",
+          "expected": "eligible",
+          "tracks": {
+            "remote": {
+              "decision": "pass",
+              "conflicts": [],
+              "unknowns": [],
+              "reasons": [
+                "Entire stated range meets role floor",
+                "Remote start meets candidate limit"
+              ],
+              "floor": 10000
+            },
+            "onsite": {
+              "decision": "verify",
+              "conflicts": [],
+              "unknowns": [
+                "Overseas onsite country unconfirmed",
+                "Onsite-specific joining and duration not established for dual-mode listing"
+              ],
+              "reasons": [
+                "Entire stated range meets role floor"
+              ],
+              "floor": 10000
+            }
+          }
+        },
+        {
+          "case": "Germany onsite · June · 12 months",
+          "before": "excluded",
+          "after": "eligible",
+          "expected": "eligible",
+          "tracks": {
+            "remote": {
+              "decision": "excluded",
+              "conflicts": [
+                "India remote not allowed"
+              ],
+              "unknowns": [
+                "Remote-specific start date not established for dual-mode listing"
+              ],
+              "reasons": [
+                "Entire stated range meets role floor"
+              ],
+              "floor": 10000
+            },
+            "onsite": {
+              "decision": "pass",
+              "conflicts": [],
+              "unknowns": [],
+              "reasons": [
+                "Entire stated range meets role floor",
+                "Candidate has recorded work authorization for DE",
+                "Onsite joining month matches",
+                "Onsite duration matches"
+              ],
+              "floor": 10000
+            }
+          }
+        },
+        {
+          "case": "Germany onsite · July · 12 months",
+          "before": "excluded",
+          "after": "excluded",
+          "expected": "excluded",
+          "tracks": {
+            "remote": {
+              "decision": "excluded",
+              "conflicts": [
+                "India remote not allowed"
+              ],
+              "unknowns": [
+                "Remote-specific start date not established for dual-mode listing"
+              ],
+              "reasons": [
+                "Entire stated range meets role floor"
+              ],
+              "floor": 10000
+            },
+            "onsite": {
+              "decision": "excluded",
+              "conflicts": [
+                "Onsite joining month does not match"
+              ],
+              "unknowns": [],
+              "reasons": [
+                "Entire stated range meets role floor",
+                "Candidate has recorded work authorization for DE",
+                "Onsite duration matches"
+              ],
+              "floor": 10000
+            }
+          }
+        },
+        {
+          "case": "US onsite · authorization unknown",
+          "before": "excluded",
+          "after": "verify",
+          "expected": "verify",
+          "tracks": {
+            "remote": {
+              "decision": "excluded",
+              "conflicts": [
+                "India remote not allowed"
+              ],
+              "unknowns": [
+                "Remote-specific start date not established for dual-mode listing"
+              ],
+              "reasons": [
+                "Entire stated range meets role floor"
+              ],
+              "floor": 10000
+            },
+            "onsite": {
+              "decision": "verify",
+              "conflicts": [],
+              "unknowns": [
+                "Candidate work authorization not confirmed for US"
+              ],
+              "reasons": [
+                "Entire stated range meets role floor",
+                "Onsite joining month matches",
+                "Onsite duration matches"
+              ],
+              "floor": 10000
+            }
+          }
+        }
+      ],
+      "scope": "Synthetic authorization declaration, not an immigration assessment. Remote and onsite tracks evaluated independently."
+    },
+    "monitor": {
+      "before": "eligible",
+      "pending": "verify",
+      "after": "excluded",
+      "event": {
+        "key": "source-ebfb1662f09cd58c4b3007cfd429232b46299dd9cccc4f541f535dfacdf881b0",
+        "observed_at": "2026-12-16T12:00:00+00:00",
+        "state": "review_required",
+        "retrieval": "retrieved",
+        "previous_sha256": "084cc11fca45816a82d69ad2ff4e32fd49cbc69eb5550e0d40c14a7cb7f01c88",
+        "sha256": "c61f0b8fa7a0292420a1111615ed4f136e6b4c15a4d8844dc9c9609b954e56dc",
+        "previously_eligible_candidates": [
+          "demo"
+        ],
+        "proposed_differences": [
+          {
+            "field": "salary",
+            "previous": {
+              "state": "amount",
+              "currency": "INR",
+              "period": "month",
+              "low": 25000,
+              "high": 25000
+            },
+            "proposed": {
+              "state": "amount",
+              "currency": "INR",
+              "period": "month",
+              "low": 12000,
+              "high": 12000
+            },
+            "quote": "INR 12000 per month."
+          }
+        ],
+        "note": "New unreviewed snapshot invalidates prior approval. Proposed differences require human review; unknown does not establish an employer change."
+      },
+      "history_count": 2,
+      "capture_preserved": true,
+      "scope": "Mock Greenhouse response; no external network request."
+    }
+  },
+  "limitations": [
+    "Synthetic controlled replay; no access to Elip internals or live listings.",
+    "Live Qwen semantic interpretation remains imperfect; reviewed data is used in this demo.",
+    "Monitoring uses mocked Greenhouse responses here; no public write endpoints, live discovery or notification delivery."
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "portal": "portal-a",
+    "external_id": "a1",
+    "employer": "Demo ML Labs",
+    "title": "AI Engineer Intern",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Requisition R-101. Train and evaluate vision models.",
+    "origin": "synthetic",
+    "requisition": "R-101",
+    "requisition_quote": "Requisition R-101."
+  },
+  {
+    "portal": "portal-b",
+    "external_id": "b1",
+    "employer": "Demo ML Labs",
+    "title": "Computer Vision Internship",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Requisition R-101. Fine-tune image classifiers and evaluate inference.",
+    "origin": "synthetic",
+    "requisition": "R-101",
+    "requisition_quote": "Requisition R-101."
+  },
+  {
+    "portal": "portal-b",
+    "external_id": "b2",
+    "employer": "Demo ML Labs",
+    "title": "AI Engineer Intern",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Requisition R-102. Build inference infrastructure.",
+    "origin": "synthetic",
+    "requisition": "R-102",
+    "requisition_quote": "Requisition R-102."
+  },
+  {
+    "portal": "portal-c",
+    "external_id": "c1",
+    "employer": "Demo ML Labs",
+    "title": "AI Engineer Intern",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Build AI tools.",
+    "origin": "synthetic",
+    "requisition": null,
+    "requisition_quote": null
+  },
+  {
+    "portal": "portal-a",
+    "external_id": "a2",
+    "employer": "Demo Marketing Ltd",
+    "title": "AI Engineer Intern",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Requisition R-201. Generate leads, make cold calls and sell subscriptions.",
+    "origin": "synthetic",
+    "requisition": "R-201",
+    "requisition_quote": "Requisition R-201."
+  },
+  {
+    "portal": "portal-a",
+    "external_id": "a3",
+    "employer": "Demo Marketing Ltd",
+    "title": "ML Software Intern",
+    "location": "India remote",
+    "source": "Synthetic fixture",
+    "text": "Requisition R-202. Develop and test ML inference APIs for marketing analytics.",
+    "origin": "synthetic",
+    "requisition": "R-202",
+    "requisition_quote": "Requisition R-202."
+  },
+  {
+    "portal": "elip",
+    "external_id": "quasysai",
+    "employer": "QUASYSAI",
+    "title": "AI/ML Engineer internship",
+    "location": "India remote",
+    "source": "User-provided Elip transcript",
+    "text": "Transcript reports stipend INR 10,000\u201315,000 per month; LLMs, voice AI, NLP, APIs and backend integration.",
+    "origin": "transcript",
+    "requisition": null,
+    "requisition_quote": null
+  },
+  {
+    "portal": "elip",
+    "external_id": "ums",
+    "employer": "UMS Associates",
+    "title": "Full Stack Development internship",
+    "location": "India remote",
+    "source": "User-provided Elip transcript",
+    "text": "Transcript reports stipend INR 10,000\u201350,000 per month; full-stack apps, APIs, React and cloud deployment.",
+    "origin": "transcript",
+    "requisition": null,
+    "requisition_quote": null
+  }
+]

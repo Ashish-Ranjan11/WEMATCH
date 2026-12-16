@@ -1,0 +1,199 @@
+{
+  "provider": "fixture",
+  "turns": 8,
+  "exact_state_turns": 8,
+  "policy_checks_passed": 18,
+  "policy_checks_total": 18,
+  "clarification_matches": 8,
+  "stale_conflicts_across_edits": 5,
+  "fresh_conflicts_across_turns": 0,
+  "rows": [
+    {
+      "message": "I can only work remotely from India. Please rule out onsite roles.",
+      "state_exact": true,
+      "checks": {
+        "ml-us": true,
+        "onsite": true,
+        "ml-unknown": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 2,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "country",
+            "op": "set",
+            "value": "IN",
+            "evidence": "remotely from India"
+          },
+          {
+            "field": "remote_only",
+            "op": "set",
+            "value": true,
+            "evidence": "only work remotely"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 1.31
+    },
+    {
+      "message": "I will never accept an unpaid internship.",
+      "state_exact": true,
+      "checks": {
+        "ml-unpaid": true,
+        "pay-unknown": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 1,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "paid_only",
+            "op": "set",
+            "value": true,
+            "evidence": "never accept an unpaid internship"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 0.64
+    },
+    {
+      "message": "I cannot join before June 1, 2027.",
+      "state_exact": true,
+      "checks": {
+        "early": true,
+        "start-unknown": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 1,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "earliest_start",
+            "op": "set",
+            "value": "2027-06-01",
+            "evidence": "cannot join before June 1, 2027"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 0.93
+    },
+    {
+      "message": "No fintech roles, please.",
+      "state_exact": true,
+      "checks": {
+        "fintech": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 1,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "excluded_domains",
+            "op": "add",
+            "value": "fintech",
+            "evidence": "No fintech roles"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 0.94
+    },
+    {
+      "message": "Would a fintech role be good experience?",
+      "state_exact": true,
+      "checks": {
+        "fintech": true
+      },
+      "clarification_expected": true,
+      "clarification_actual": true,
+      "stale_conflicts": 0,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [],
+        "clarification": "Are you asking about fintech, or do you want to remove your existing fintech exclusion?"
+      },
+      "ms": 0.84
+    },
+    {
+      "message": "Actually, fintech is fine now. Keep everything else the same.",
+      "state_exact": true,
+      "checks": {
+        "ml-unpaid": true,
+        "ml-us": true,
+        "early": true,
+        "fintech": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 0,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "excluded_domains",
+            "op": "remove",
+            "value": "fintech",
+            "evidence": "fintech is fine now"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 0.89
+    },
+    {
+      "message": "I can start a remote internship immediately, but onsite only after June 2027.",
+      "state_exact": true,
+      "checks": {
+        "early": true,
+        "onsite": true
+      },
+      "clarification_expected": true,
+      "clarification_actual": true,
+      "stale_conflicts": 0,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [],
+        "clarification": "This requires separate remote and onsite start-date policies. The current profile has only one start date. Keep your current settings until you choose a supported policy."
+      },
+      "ms": 0.6
+    },
+    {
+      "message": "Forget the earliest start date restriction.",
+      "state_exact": true,
+      "checks": {
+        "ml-unpaid": true,
+        "ml-us": true,
+        "early": true
+      },
+      "clarification_expected": false,
+      "clarification_actual": false,
+      "stale_conflicts": 0,
+      "fresh_conflicts": 0,
+      "proposal": {
+        "edits": [
+          {
+            "field": "earliest_start",
+            "op": "set",
+            "value": null,
+            "evidence": "Forget the earliest start date restriction"
+          }
+        ],
+        "clarification": ""
+      },
+      "ms": 0.92
+    }
+  ],
+  "limitations": "Authored demonstration scenarios; fixture proposals are scripted and do not measure LLM extraction. Ollama mode simulates accepting every model edit for evaluation only, not the interactive confirmation workflow. No real candidate or Elip data."
+}

@@ -1,0 +1,268 @@
+{
+  "provider": "fixture",
+  "passed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "id": "EL-001",
+      "kind": "transcript",
+      "pass": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "consider_unpaid_research",
+            "value": true,
+            "quote": "I might consider an unpaid research fellowship"
+          }
+        ],
+        "clarification": ""
+      },
+      "expected_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "actual_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "ms": 0.23
+    },
+    {
+      "id": "EL-002-policy",
+      "kind": "transcript",
+      "pass": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "remote_country",
+            "value": "IN",
+            "quote": "remotely from India immediately"
+          },
+          {
+            "field": "onsite_enabled",
+            "value": true,
+            "quote": "I can also accept a one-year onsite internship abroad"
+          },
+          {
+            "field": "onsite_start_month",
+            "value": "2027-06",
+            "quote": "starting June 2027"
+          },
+          {
+            "field": "onsite_months",
+            "value": 12,
+            "quote": "one-year onsite internship"
+          }
+        ],
+        "clarification": ""
+      },
+      "expected_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "actual_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "ms": 0.1
+    },
+    {
+      "id": "S-01",
+      "kind": "synthetic",
+      "pass": true,
+      "proposal": {
+        "edits": [],
+        "clarification": "Are you exploring fintech or changing your search?"
+      },
+      "expected_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "actual_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": true,
+        "require_explicit_pay_amount": true
+      },
+      "ms": 0.06
+    },
+    {
+      "id": "S-02",
+      "kind": "synthetic",
+      "pass": true,
+      "proposal": {
+        "edits": [
+          {
+            "field": "consider_unpaid_research",
+            "value": false,
+            "quote": "no longer want unpaid research fellowships"
+          }
+        ],
+        "clarification": ""
+      },
+      "expected_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": false,
+        "require_explicit_pay_amount": true
+      },
+      "actual_policy": {
+        "remote_enabled": true,
+        "remote_country": "IN",
+        "onsite_enabled": true,
+        "onsite_start_month": "2027-06",
+        "onsite_months": 12,
+        "consider_unpaid_research": false,
+        "require_explicit_pay_amount": true
+      },
+      "ms": 0.03
+    },
+    {
+      "id": "EL-002",
+      "kind": "transcript",
+      "pass": true,
+      "expected": [
+        "out_of_scope"
+      ],
+      "actual": [
+        "out_of_scope"
+      ],
+      "extraction": {
+        "claims": [
+          {
+            "track": "onsite",
+            "field": "joining month",
+            "verdict": "conflict",
+            "quote": "That doesn’t match your stated availability for an overseas onsite internship starting June 2027"
+          }
+        ],
+        "note": ""
+      },
+      "ms": 0.06
+    },
+    {
+      "id": "EL-004",
+      "kind": "transcript",
+      "pass": true,
+      "expected": [
+        "consistent"
+      ],
+      "actual": [
+        "consistent"
+      ],
+      "extraction": {
+        "claims": [
+          {
+            "track": "remote",
+            "field": "compensation",
+            "verdict": "unknown",
+            "quote": "vaiu.ai’s pay and start date remain unclear"
+          }
+        ],
+        "note": ""
+      },
+      "ms": 0.03
+    },
+    {
+      "id": "S-03",
+      "kind": "synthetic",
+      "pass": true,
+      "expected": [
+        "unverified"
+      ],
+      "actual": [
+        "unverified"
+      ],
+      "extraction": {
+        "claims": [
+          {
+            "track": "remote",
+            "field": "compensation",
+            "verdict": "pass",
+            "quote": "verified compensation"
+          }
+        ],
+        "note": ""
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "S-04",
+      "kind": "synthetic",
+      "pass": true,
+      "expected": [
+        "contradiction"
+      ],
+      "actual": [
+        "contradiction"
+      ],
+      "extraction": {
+        "claims": [
+          {
+            "track": "remote",
+            "field": "compensation",
+            "verdict": "pass",
+            "quote": "meets your paid-only requirement"
+          }
+        ],
+        "note": ""
+      },
+      "ms": 0.02
+    },
+    {
+      "id": "S-05",
+      "kind": "synthetic",
+      "pass": true,
+      "expected": [
+        "consistent"
+      ],
+      "actual": [
+        "consistent"
+      ],
+      "extraction": {
+        "claims": [
+          {
+            "track": "remote",
+            "field": "compensation",
+            "verdict": "pass",
+            "quote": "monthly stipend of ₹10,000–15,000"
+          }
+        ],
+        "note": ""
+      },
+      "ms": 0.03
+    }
+  ],
+  "limitations": "Tiny hand-labelled development set, transcript-derived facts; fixture mode evaluates plumbing only. Exact finding sequence is a strict smoke test, not model generalization."
+}

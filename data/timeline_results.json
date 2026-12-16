@@ -1,0 +1,208 @@
+{
+  "synthetic_pairs_passed": 5,
+  "synthetic_pairs": [
+    {
+      "case": "pay cut",
+      "expected": "excluded",
+      "actual": "excluded",
+      "changes": [
+        {
+          "field": "salary",
+          "kind": "observed_difference",
+          "before": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "after": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 10000,
+            "high": 15000
+          },
+          "before_quote": "monthly INR 25000\u201330000",
+          "after_quote": "monthly INR 10000\u201315000"
+        }
+      ]
+    },
+    {
+      "case": "range crosses floor",
+      "expected": "verify",
+      "actual": "verify",
+      "changes": [
+        {
+          "field": "salary",
+          "kind": "observed_difference",
+          "before": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "after": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 10000,
+            "high": 50000
+          },
+          "before_quote": "monthly INR 25000\u201330000",
+          "after_quote": "monthly INR 10000\u201350000"
+        }
+      ]
+    },
+    {
+      "case": "remote withdrawn",
+      "expected": "excluded",
+      "actual": "excluded",
+      "changes": [
+        {
+          "field": "remote_india",
+          "kind": "observed_difference",
+          "before": true,
+          "after": false,
+          "before_quote": "India remote: True",
+          "after_quote": "India remote: False"
+        }
+      ]
+    },
+    {
+      "case": "closure",
+      "expected": "excluded",
+      "actual": "excluded",
+      "changes": [
+        {
+          "field": "applications",
+          "kind": "observed_difference",
+          "before": "open",
+          "after": "closed",
+          "before_quote": "Applications open",
+          "after_quote": "Applications closed"
+        }
+      ]
+    },
+    {
+      "case": "missing salary evidence",
+      "expected": "verify",
+      "actual": "verify",
+      "changes": [
+        {
+          "field": "salary",
+          "kind": "evidence_missing",
+          "before": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 30000
+          },
+          "after": {
+            "state": "unknown",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "before_quote": "monthly INR 25000\u201330000",
+          "after_quote": null
+        }
+      ]
+    }
+  ],
+  "transcript_current_only": [
+    {
+      "id": "quasysai",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Role-specific floor not configured; classification or policy clarification needed",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "ums",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Range crosses role floor; actual offer required",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": 20000
+    },
+    {
+      "id": "naviglobal",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Role-specific floor not configured; classification or policy clarification needed",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "evnek",
+      "decision": "excluded",
+      "conflicts": [
+        "Unpaid role"
+      ],
+      "unknowns": [
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "fortune",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Monthly pay not quantified",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "pradrix",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Monthly pay not quantified",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "vaiu",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Monthly pay not quantified",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    },
+    {
+      "id": "monday",
+      "decision": "verify",
+      "conflicts": [],
+      "unknowns": [
+        "Monthly pay not quantified",
+        "Current application acceptance unconfirmed"
+      ],
+      "reasons": [],
+      "floor": null
+    }
+  ],
+  "limitations": "Only one current transcript-derived snapshot per actual listing; no historical changes established. Synthetic pairs validate declared policy. No live source or LLM used."
+}

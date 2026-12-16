@@ -1,0 +1,814 @@
+{
+  "scope": "Synthetic host picks; not an Elip production test. All policy actions are explicitly selected demo approvals. No live model inference.",
+  "controls": {
+    "research_floor": 10000,
+    "software_floor": 20000,
+    "exclude_sales": true,
+    "research_preference": true,
+    "lifecycle": "active"
+  },
+  "before": {
+    "scope": "Proposed integration; reviewed registry evidence only. No live employer or vendor verification. Host order preserved; optional heuristic soft-feedback advice is not applied automatically.",
+    "candidate": "demo",
+    "config_revision": 1,
+    "feedback_revision": 0,
+    "as_of": "2026-12-16T16:57:26.481590+00:00",
+    "counts": {
+      "send": 4,
+      "verify": 1,
+      "exclude": 0,
+      "suppress": 1
+    },
+    "deliver": [
+      {
+        "match_id": "s202",
+        "source_key": "source-cc027ea78c750d9a3d5abd11f2f4113e264c363063410235ba1c7ae33acc90f8",
+        "host_position": 1,
+        "host_score": 0.95,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "37312215-0dfa-478a-be6d-e8438f79124f",
+        "title": "Software Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s202",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.459205+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "r101",
+        "source_key": "source-391bd117f1d8f1ac29b0f42d1e56f3f145c038568a58c7d1f8ed9c61adf5556c",
+        "host_position": 2,
+        "host_score": 0.87,
+        "original_reason": "Strong technical fit; June 2027 overseas joining restriction may apply.",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "ML Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "a404",
+        "source_key": "source-27d9e1f339c0d42a0939b91afd3b03232b347601b8c06d3ce99124cbfaf9e974",
+        "host_position": 4,
+        "host_score": 0.71,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "304e00bb-5105-48af-b6f6-b5756acfaa73",
+        "title": "AI Engineer Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/a404",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.471359+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Applied AI internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "s303",
+        "source_key": "source-ff8aa8c7f9a587b6c2e4d9aaf27accba6b1a5cc00cc008213a5a554df407f0d7",
+        "host_position": 5,
+        "host_score": 0.63,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "d29149aa-b9df-4fb3-a2bb-18b0f2cf94aa",
+        "title": "Platform Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s303",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.465191+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "match_id": "s202",
+        "source_key": "source-cc027ea78c750d9a3d5abd11f2f4113e264c363063410235ba1c7ae33acc90f8",
+        "host_position": 1,
+        "host_score": 0.95,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "37312215-0dfa-478a-be6d-e8438f79124f",
+        "title": "Software Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s202",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.459205+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "r101",
+        "source_key": "source-391bd117f1d8f1ac29b0f42d1e56f3f145c038568a58c7d1f8ed9c61adf5556c",
+        "host_position": 2,
+        "host_score": 0.87,
+        "original_reason": "Strong technical fit; June 2027 overseas joining restriction may apply.",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "ML Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "r101-alt",
+        "source_key": "source-a70ba7b47e38a336236eceba3d5365b4c594484ae037cf5bc7f34ae1083fcf41",
+        "host_position": 3,
+        "host_score": 0.79,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "Model Development Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "suppress",
+        "reason": "Same reviewed canonical vacancy already represented in this batch.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "a404",
+        "source_key": "source-27d9e1f339c0d42a0939b91afd3b03232b347601b8c06d3ce99124cbfaf9e974",
+        "host_position": 4,
+        "host_score": 0.71,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "304e00bb-5105-48af-b6f6-b5756acfaa73",
+        "title": "AI Engineer Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/a404",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.471359+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Applied AI internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "s303",
+        "source_key": "source-ff8aa8c7f9a587b6c2e4d9aaf27accba6b1a5cc00cc008213a5a554df407f0d7",
+        "host_position": 5,
+        "host_score": 0.63,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "d29149aa-b9df-4fb3-a2bb-18b0f2cf94aa",
+        "title": "Platform Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s303",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.465191+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "u505",
+        "source_key": "source-88833afd35b82d6cc8256fce2200fd363e696541522c92878a9a44eaa8cd3723",
+        "host_position": 6,
+        "host_score": 0.55,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "334bb940-be07-467d-9342-422ffc9b308a",
+        "title": "Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/u505",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.477281+00:00",
+            "quotes": {
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "Stipend as per industry standards."
+            }
+          }
+        ],
+        "active_tracks": [],
+        "feedback_advice": null,
+        "action": "verify",
+        "reason": "No approved rule applied; Monthly pay not quantified; Current application acceptance unconfirmed.",
+        "decision_details": [
+          "No approved rule applied",
+          "Monthly pay not quantified",
+          "Current application acceptance unconfirmed"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "scope": "Proposed integration; reviewed registry evidence only. No live employer or vendor verification. Host order preserved; optional heuristic soft-feedback advice is not applied automatically.",
+    "candidate": "demo",
+    "config_revision": 2,
+    "feedback_revision": 2,
+    "as_of": "2026-12-16T16:57:26.502902+00:00",
+    "counts": {
+      "send": 2,
+      "verify": 1,
+      "exclude": 1,
+      "suppress": 2
+    },
+    "deliver": [
+      {
+        "match_id": "r101",
+        "source_key": "source-391bd117f1d8f1ac29b0f42d1e56f3f145c038568a58c7d1f8ed9c61adf5556c",
+        "host_position": 2,
+        "host_score": 0.87,
+        "original_reason": "Strong technical fit; June 2027 overseas joining restriction may apply.",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "ML Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": {
+          "action": "prefer",
+          "category": "technical_research",
+          "delta": 0.15,
+          "rule_revision": 2,
+          "quote": "Prefer model training and experimentation over API integration.",
+          "suggested_score": 1
+        },
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "Approved soft preference for model research",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "s303",
+        "source_key": "source-ff8aa8c7f9a587b6c2e4d9aaf27accba6b1a5cc00cc008213a5a554df407f0d7",
+        "host_position": 5,
+        "host_score": 0.63,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "d29149aa-b9df-4fb3-a2bb-18b0f2cf94aa",
+        "title": "Platform Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s303",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.465191+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹20,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "match_id": "s202",
+        "source_key": "source-cc027ea78c750d9a3d5abd11f2f4113e264c363063410235ba1c7ae33acc90f8",
+        "host_position": 1,
+        "host_score": 0.95,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "37312215-0dfa-478a-be6d-e8438f79124f",
+        "title": "Software Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s202",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.459205+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [],
+        "feedback_advice": null,
+        "action": "exclude",
+        "reason": "Known policy conflict in current evidence; Entire stated range below role floor.",
+        "decision_details": [
+          "Known policy conflict in current evidence",
+          "Entire stated range below role floor"
+        ]
+      },
+      {
+        "match_id": "r101",
+        "source_key": "source-391bd117f1d8f1ac29b0f42d1e56f3f145c038568a58c7d1f8ed9c61adf5556c",
+        "host_position": 2,
+        "host_score": 0.87,
+        "original_reason": "Strong technical fit; June 2027 overseas joining restriction may apply.",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "ML Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": {
+          "action": "prefer",
+          "category": "technical_research",
+          "delta": 0.15,
+          "rule_revision": 2,
+          "quote": "Prefer model training and experimentation over API integration.",
+          "suggested_score": 1
+        },
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹15,000 meets the approved ₹10,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "Approved soft preference for model research",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "r101-alt",
+        "source_key": "source-a70ba7b47e38a336236eceba3d5365b4c594484ae037cf5bc7f34ae1083fcf41",
+        "host_position": 3,
+        "host_score": 0.79,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "27607cd0-ecd7-4bb9-a4af-277b9163d85f",
+        "title": "Model Development Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/r101",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.448137+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          },
+          {
+            "source": "Synthetic fixture-b/r101-alt",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.453884+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "INR 15000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "suppress",
+        "reason": "Same reviewed canonical vacancy already represented in this batch.",
+        "decision_details": [
+          "Approved soft preference for model research",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "a404",
+        "source_key": "source-27d9e1f339c0d42a0939b91afd3b03232b347601b8c06d3ce99124cbfaf9e974",
+        "host_position": 4,
+        "host_score": 0.71,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "304e00bb-5105-48af-b6f6-b5756acfaa73",
+        "title": "AI Engineer Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/a404",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.471359+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Applied AI internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "suppress",
+        "reason": "Approved role-level exclusion; not a company exclusion.",
+        "decision_details": [
+          "Approved role-level exclusion; not a company exclusion"
+        ]
+      },
+      {
+        "match_id": "s303",
+        "source_key": "source-ff8aa8c7f9a587b6c2e4d9aaf27accba6b1a5cc00cc008213a5a554df407f0d7",
+        "host_position": 5,
+        "host_score": 0.63,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "d29149aa-b9df-4fb3-a2bb-18b0f2cf94aa",
+        "title": "Platform Engineering Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/s303",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.465191+00:00",
+            "quotes": {
+              "applications": "Applications are open.",
+              "remote_india": "Remote within India.",
+              "role": "Software engineering internship.",
+              "salary": "INR 25000 per month."
+            }
+          }
+        ],
+        "active_tracks": [
+          "remote"
+        ],
+        "feedback_advice": null,
+        "action": "send",
+        "reason": "India remote policy satisfied; Stated monthly stipend ₹25,000 meets the approved ₹20,000 minimum; Application status is stated as open in reviewed evidence. Other hiring requirements are not certified.",
+        "decision_details": [
+          "No approved rule applied",
+          "Shared passing track: remote"
+        ]
+      },
+      {
+        "match_id": "u505",
+        "source_key": "source-88833afd35b82d6cc8256fce2200fd363e696541522c92878a9a44eaa8cd3723",
+        "host_position": 6,
+        "host_score": 0.55,
+        "original_reason": "Host suggested match (synthetic).",
+        "vacancy": "334bb940-be07-467d-9342-422ffc9b308a",
+        "title": "Research Intern",
+        "evidence": [
+          {
+            "source": "Synthetic fixture-a/u505",
+            "origin": "synthetic",
+            "observed_at": "2026-12-16T16:57:26.477281+00:00",
+            "quotes": {
+              "remote_india": "Remote within India.",
+              "role": "AI research internship.",
+              "salary": "Stipend as per industry standards."
+            }
+          }
+        ],
+        "active_tracks": [],
+        "feedback_advice": null,
+        "action": "verify",
+        "reason": "Approved soft preference for model research; Monthly pay not quantified; Current application acceptance unconfirmed.",
+        "decision_details": [
+          "Approved soft preference for model research",
+          "Monthly pay not quantified",
+          "Current application acceptance unconfirmed"
+        ]
+      }
+    ]
+  },
+  "config_history": [
+    {
+      "revision": 1,
+      "recorded_at": "2026-12-16T16:57:26.442157+00:00",
+      "config": {
+        "intent": "AI research, software engineering and model deployment",
+        "floors": {
+          "ai_research": 10000,
+          "software_engineering": 10000,
+          "applied_ai": 10000,
+          "other": 10000
+        },
+        "max_age_days": 7,
+        "remote_enabled": true,
+        "remote_start_by": null,
+        "onsite": null
+      },
+      "provenance": {
+        "kind": "synthetic_initial_config"
+      }
+    },
+    {
+      "revision": 2,
+      "recorded_at": "2026-12-16T16:57:26.494436+00:00",
+      "config": {
+        "intent": "AI research, software engineering and model deployment",
+        "floors": {
+          "ai_research": 10000,
+          "software_engineering": 20000,
+          "applied_ai": 10000,
+          "other": 10000
+        },
+        "max_age_days": 7,
+        "remote_enabled": true,
+        "remote_start_by": null,
+        "onsite": null
+      },
+      "provenance": {
+        "kind": "explicit_pay_policy",
+        "message": "For AI research internships I require at least ₹10,000 per month, but for software engineering internships I require ₹20,000 per month.",
+        "edits": [
+          {
+            "field": "ai_research",
+            "value": 10000,
+            "quote": "For AI research internships I require at least ₹10,000 per month"
+          },
+          {
+            "field": "software_engineering",
+            "value": 20000,
+            "quote": "for software engineering internships I require ₹20,000 per month"
+          }
+        ],
+        "preview_token": "241f409f4bf9cc987f8383b0896bb32cef236c40cd5a993122e9e00d2e081d12"
+      }
+    }
+  ],
+  "feedback_history": [
+    {
+      "revision": 1,
+      "recorded_at": "2026-12-16T16:57:26.497459+00:00",
+      "message": "Never recommend sales internships.",
+      "proposal": {
+        "category": "nontechnical_sales_marketing",
+        "action": "exclude",
+        "quote": "Never recommend sales internships.",
+        "reason": "Approved role-level exclusion; not a company exclusion"
+      }
+    },
+    {
+      "revision": 2,
+      "recorded_at": "2026-12-16T16:57:26.500500+00:00",
+      "message": "Prefer model training and experimentation over API integration.",
+      "proposal": {
+        "category": "technical_research",
+        "action": "prefer",
+        "quote": "Prefer model training and experimentation over API integration.",
+        "reason": "Approved soft preference for model research"
+      }
+    }
+  ],
+  "lifecycle_history": [],
+  "monitor": {
+    "before": "eligible",
+    "pending": "verify",
+    "after": "excluded",
+    "event": {
+      "key": "source-ebfb1662f09cd58c4b3007cfd429232b46299dd9cccc4f541f535dfacdf881b0",
+      "observed_at": "2026-12-16T12:00:00+00:00",
+      "state": "review_required",
+      "retrieval": "retrieved",
+      "previous_sha256": "084cc11fca45816a82d69ad2ff4e32fd49cbc69eb5550e0d40c14a7cb7f01c88",
+      "sha256": "c61f0b8fa7a0292420a1111615ed4f136e6b4c15a4d8844dc9c9609b954e56dc",
+      "previously_eligible_candidates": [
+        "demo"
+      ],
+      "proposed_differences": [
+        {
+          "field": "salary",
+          "previous": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "proposed": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 12000,
+            "high": 12000
+          },
+          "quote": "INR 12000 per month."
+        }
+      ],
+      "note": "New unreviewed snapshot invalidates prior approval. Proposed differences require human review; unknown does not establish an employer change."
+    },
+    "history_count": 2,
+    "capture_preserved": true,
+    "scope": "Mock Greenhouse response; no external network request."
+  }
+}

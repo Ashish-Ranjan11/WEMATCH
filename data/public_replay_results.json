@@ -1,0 +1,79 @@
+{
+  "scope": "Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not Elip A/B test.",
+  "transitions": [
+    {
+      "case": "applied",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "sales",
+      "before": "eligible",
+      "after": "suppressed",
+      "expected": "suppressed",
+      "correct": true
+    },
+    {
+      "case": "research",
+      "before": "eligible",
+      "after": "eligible",
+      "expected": "eligible",
+      "correct": true
+    },
+    {
+      "case": "paycut",
+      "before": "eligible",
+      "after": "excluded",
+      "expected": "excluded",
+      "correct": true
+    },
+    {
+      "case": "unknown",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    },
+    {
+      "case": "dispute",
+      "before": "verify",
+      "after": "verify",
+      "expected": "verify",
+      "correct": true
+    }
+  ],
+  "before": {
+    "eligible": 4,
+    "verify": 2,
+    "excluded": 0,
+    "suppressed": 0
+  },
+  "after": {
+    "eligible": 1,
+    "verify": 2,
+    "excluded": 1,
+    "suppressed": 2
+  },
+  "correct": 6,
+  "total": 6,
+  "guard": {
+    "before": "eligible",
+    "after": "verify",
+    "new_text": "Update: we have stopped accepting applications.",
+    "trace": {
+      "conflicts": [],
+      "uncovered": [
+        "Update: we have stopped accepting applications."
+      ],
+      "requires_review": true,
+      "scope": "Explicit clause consistency and coverage of reviewed quotations; not semantic entailment."
+    }
+  },
+  "limitations": [
+    "Synthetic controlled replay; no access to Elip internals or live listings.",
+    "Live Qwen semantic interpretation remains unreliable; reviewed data is used in this demo.",
+    "No automatic external crawling, notification delivery or production authentication."
+  ]
+}

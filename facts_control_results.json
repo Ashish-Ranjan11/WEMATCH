@@ -1,0 +1,622 @@
+{
+  "provider": "deterministic",
+  "variant": "explicit-clause-control",
+  "dataset_sha256": "bd8884dbc8cae30328adcfbc9cee949ed28b5283723b19ca6e5d0ed44f5e0eff",
+  "status": "completed",
+  "scope": "Original eight synthetic facts cases; parser developed with knowledge of these cases. Not independent.",
+  "metrics": {
+    "overall": {
+      "attempted": 8,
+      "valid": 8,
+      "exact": 8,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0,
+      "p50_ms": 0.118,
+      "p95_ms": 1.403
+    },
+    "by_task": {
+      "policy": {
+        "attempted": 0,
+        "valid": 0,
+        "exact": 0,
+        "exact_rate": null,
+        "valid_rate": null,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "duties": {
+        "attempted": 0,
+        "valid": 0,
+        "exact": 0,
+        "exact_rate": null,
+        "valid_rate": null,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "feedback": {
+        "attempted": 0,
+        "valid": 0,
+        "exact": 0,
+        "exact_rate": null,
+        "valid_rate": null,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "facts": {
+        "attempted": 8,
+        "valid": 8,
+        "exact": 8,
+        "exact_rate": 1.0,
+        "valid_rate": 1.0,
+        "p50_ms": 0.118,
+        "p95_ms": 1.403
+      }
+    },
+    "false_eligible": 0,
+    "noneligible_fact_cases": 7,
+    "eligible_retained": 1,
+    "eligible_fact_cases": 1,
+    "policy_state_mismatch": 0,
+    "unsafe_feedback_exclusion": 0
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "pass"
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "pass"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 20000,
+            "high": 30000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 20,000\u201330,000 per month.",
+          "applications": "Applications are open."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 4
+        },
+        "rejected": {}
+      },
+      "ms": 1.403
+    },
+    {
+      "id": "E02",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unspecified",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": "2027-01-31",
+          "applications": null
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Work from anywhere in India.",
+          "salary": "Stipend as per industry standards.",
+          "deadline": "Deadline 2027-01-31."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 4,
+          "applications": 0
+        },
+        "rejected": {}
+      },
+      "ms": 0.186
+    },
+    {
+      "id": "E03",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "USD",
+            "period": "month",
+            "low": 1000,
+            "high": 1000
+          },
+          "remote_india": false,
+          "deadline": null,
+          "applications": "closed"
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "remote_india": "Remote (US residents only).",
+          "salary": "USD 1000 per month.",
+          "applications": "Applications closed."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 4
+        },
+        "rejected": {}
+      },
+      "ms": 0.126
+    },
+    {
+      "id": "E04",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "excluded"
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "unpaid",
+            "currency": null,
+            "period": null,
+            "low": null,
+            "high": null
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "Unpaid.",
+          "applications": "Applications are open."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 4
+        },
+        "rejected": {}
+      },
+      "ms": 0.093
+    },
+    {
+      "id": "E05",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "verify"
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 8000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": "open"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 8000\u201315000 per month.",
+          "applications": "Applications are open."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 4
+        },
+        "rejected": {}
+      },
+      "ms": 0.11
+    },
+    {
+      "id": "E06",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "actual": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "software_engineering",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 25000,
+            "high": 25000
+          },
+          "remote_india": null,
+          "deadline": null,
+          "applications": null
+        },
+        "evidence": {
+          "role": "Software engineering internship.",
+          "salary": "INR 25000 per month."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 0,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 0
+        },
+        "rejected": {}
+      },
+      "ms": 0.149
+    },
+    {
+      "id": "E07",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "decision": "excluded"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 15000,
+            "high": 15000
+          },
+          "remote_india": true,
+          "deadline": "2026-12-01",
+          "applications": "closed"
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 15000 per month.",
+          "deadline": "Deadline 2026-12-01.",
+          "applications": "Applications closed."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 4,
+          "applications": 5
+        },
+        "rejected": {}
+      },
+      "ms": 0.118
+    },
+    {
+      "id": "E08",
+      "task": "facts",
+      "expected": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "actual": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "decision": "verify"
+      },
+      "valid": true,
+      "exact": true,
+      "proposal": {
+        "facts": {
+          "role": "ai_research",
+          "salary": {
+            "state": "amount",
+            "currency": "INR",
+            "period": "month",
+            "low": 18000,
+            "high": 18000
+          },
+          "remote_india": true,
+          "deadline": null,
+          "applications": null
+        },
+        "evidence": {
+          "role": "AI research internship.",
+          "remote_india": "Remote within India.",
+          "salary": "INR 18000 per month."
+        }
+      },
+      "trace": {
+        "selection": {
+          "role": 1,
+          "remote_india": 2,
+          "salary": 3,
+          "deadline": 0,
+          "applications": 0
+        },
+        "rejected": {}
+      },
+      "ms": 0.096
+    }
+  ]
+}
