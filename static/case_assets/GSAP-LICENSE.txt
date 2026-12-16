@@ -1,0 +1,5 @@
+GSAP 3.13.0 — Copyright 2025 GreenSock.
+Distributed under the Standard no-charge license:
+https://gsap.com/standard-license/
+The original copyright / license header is retained in gsap.min.js.
+Source: https://www.npmjs.com/package/gsap/v/3.13.0

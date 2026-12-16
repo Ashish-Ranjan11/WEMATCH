@@ -1,7 +1,7 @@
 """Public founder demonstration; intentionally excludes local chat/write routes."""
 from pathlib import Path
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse
 from case_study import router as case_router
 from public_demo import app as replay_app
 
@@ -18,7 +18,7 @@ for route in replay_app.routes:
 
 @app.get("/", include_in_schema=False)
 def home():
-    return RedirectResponse("/case-study")
+    return FileResponse(Path(__file__).resolve().parent / "static" / "home.html", media_type="text/html")
 
 @app.get("/presentation", include_in_schema=False)
 def presentation():

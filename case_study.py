@@ -1,6 +1,7 @@
 """Public, bounded case study: reviewed external evidence, actual engine execution."""
-from fastapi import APIRouter, Query
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, Query, HTTPException
+from fastapi.responses import HTMLResponse, FileResponse
+from pathlib import Path
 from temporal_engine import Facts, Salary, Floors, decision
 from goal_replay import run as replay_goal
 from delivery_demo import Controls, run as delivery_run
@@ -126,28 +127,18 @@ def run_case(research=10000, engineering=20000):
 def api_case(research:int=Query(10000,ge=1,le=1000000),engineering:int=Query(20000,ge=1,le=1000000)):
     return run_case(research,engineering)
 
-@router.get("/case-study",response_class=HTMLResponse)
-def case_page():return PAGE
+@router.get("/case-study", response_class=HTMLResponse)
+def case_page():
+    return FileResponse(Path(__file__).resolve().parent / "static" / "case_study.html", media_type="text/html")
 
-PAGE=r"""
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEMATCH / Case study</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#111214;color:#f2f2f0;font:15px/1.6 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:28px 22px 80px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303236;padding:12px 0 22px}a{color:#a9c4ff}h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;line-height:1.1;max-width:760px;margin:42px 0 12px}h2{font-size:22px;margin:0 0 8px}h3{font-size:16px;margin:10px 0}.muted,small{color:#a8aab0}.controls,.panel{border:1px solid #35373e;border-radius:12px;padding:18px;margin:20px 0;background:#191b20}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:14px}.controls label{flex:1;min-width:150px}input{display:block;width:100%;background:#111214;color:white;border:1px solid #444;border-radius:8px;padding:10px;font:inherit}button{background:#d9e4ff;color:#141822;padding:11px 16px;border:0;border-radius:8px;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:default}article{padding:30px 0;border-bottom:1px solid #303236}.question{background:#252933;padding:16px;border-radius:12px;margin:12px 0;color:#eef1f7}.fix{border-left:3px solid #9bb8ff;padding-left:14px}.result{border:1px solid #363941;border-radius:8px;padding:11px 14px;margin:10px 0;overflow-wrap:anywhere}.result p{margin:4px 0}.label{color:#b2bfd9;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:1px}.decision{font-weight:650;color:#f4c878}details{margin:12px 0;color:#c6c9d1}pre{overflow:auto;white-space:pre-wrap;font-size:12px;max-height:300px}footer{margin:30px 0}.error{color:#ffb6b6}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #9bb8ff;outline-offset:3px}
-</style><main><header><b>WEMATCH</b><a href="/presentation">Decision replay</a></header>
-<p class="label" style="margin-top:34px">Engineering case study · Captured 17 Dec 2026</p>
-<h1>What happens when a candidate changes direction?</h1>
-<p class="muted">One recorded career-agent conversation, reviewed public listings, and a reproducible decision layer. This is not a live Elip integration.</p>
-<div class="controls"><label>AI research minimum ₹/month<input id="research" type="number" min="1" max="1000000" value="10000"></label><label>Engineering minimum ₹/month<input id="engineering" type="number" min="1" max="1000000" value="20000"></label><button id="run">Run case study</button></div>
-<p id="status" role="status"></p><section id="conversation"></section><button id="next" hidden>Continue conversation</button><details><summary>Public evidence and source links</summary><div id="sources"></div></details><footer class="muted">Reviewed captures, not live vacancy discovery. Public replay uses deterministic engines; local Qwen and MiniLM evaluation are separate.</footer></main>
-<script>
-const el=id=>document.getElementById(id);
-function node(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
-let data=null,shown=0;
-function row(r){const d=node("div",undefined,"result");d.append(node("h3",r.title||r.id||"Engine outcome"));const keys=["decision","candidate_policy","reason","conflicts","unknowns","reasons","before","after","before_rank","after_rank","lexical_score","relevance","supported_goals","employer_fit","pending_review","capture_preserved","note"];for(const k of keys){if(r[k]!==undefined&&r[k]!==null&&JSON.stringify(r[k])!=="[]")d.append(node("p",k.replaceAll("_"," ")+": "+(Array.isArray(r[k])?r[k].join(" · "):r[k]),k==="decision"?"decision":undefined))}if(r.duties)d.append(node("p",r.duties,"muted"));const detail=node("details");detail.append(node("summary","Engine evidence"),node("pre",JSON.stringify(r,null,2)));d.append(detail);return d}
-function append(){if(!data||shown>=data.turns.length)return;const t=data.turns[shown++],a=node("article");a.append(node("div","Candidate question","label"),node("div",t.prompt,"question"),node("div","Recorded Elip response · summary","label"),node("p",t.observed),node("div","WEMATCH intervention","label"),node("p",t.fix,"fix"),node("p","Engine: "+t.engine,"muted"),node("p",t.scope,"muted"));const det=node("details");det.open=true;det.append(node("summary","Computed outcomes ("+t.rows.length+")"));for(const r of t.rows)det.append(row(r));a.append(det);el("conversation").append(a);el("next").hidden=shown>=data.turns.length;if(shown>1)a.scrollIntoView({behavior:"smooth",block:"start"})}
-async function run(){const b=el("run");b.disabled=true;el("next").hidden=true;el("status").className="muted";el("status").textContent="Executing backend engines…";try{const p=new URLSearchParams({research:el("research").value,engineering:el("engineering").value});const start=performance.now();const r=await fetch("/api/case-study?"+p);if(!r.ok)throw Error("HTTP "+r.status);data=await r.json();shown=0;el("conversation").replaceChildren();el("sources").replaceChildren();for(const j of data.sources){const d=node("div",undefined,"result");d.append(node("h3",j.title),node("p",j.note));for(const [label,url]of j.refs){const l=node("a",label);l.href=url;l.target="_blank";l.rel="noopener noreferrer";d.append(l,node("span","  "))}el("sources").append(d)}el("status").textContent="Executed · "+Math.round(performance.now()-start)+" ms browser round trip · "+data.turns.length+" questions";append()}catch(e){el("status").className="error";el("status").textContent="Backend unavailable: "+e.message}finally{b.disabled=false}}
-el("run").addEventListener("click",run);el("next").addEventListener("click",append);
-fetch("/comparison/catalog").then(r=>{if(r.ok){const l=node("a","Open local live-model workspace");l.href="/comparison";document.querySelector("header").append(l)}}).catch(()=>{});
-</script></html>
-"""
+
+@router.get("/case-assets/{asset_name}", include_in_schema=False)
+def case_asset(asset_name: str):
+    # Serve only the libraries used by this read-only presentation.
+    if asset_name not in {"gsap.min.js", "three.module.min.js", "inter.woff2", "instrument-sans.woff2"}:
+        raise HTTPException(status_code=404)
+    return FileResponse(
+        Path(__file__).resolve().parent / "static" / "case_assets" / asset_name,
+        media_type="font/woff2" if asset_name.endswith(".woff2") else "application/javascript",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )

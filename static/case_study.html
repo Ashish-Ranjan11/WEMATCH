@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>WEMATCH — Recommendation intelligence</title>
+<style>
+:root{--bg:#111110;--surface:#191918;--raised:#20201e;--line:#33332f;--line2:#45433e;--ink:#f2f0eb;--muted:#b0ada6;--quiet:#85827c;--accent:#ee9b73;--accent2:#f3b390;--warm:#c7ab91;--blue:#a5bde2;--bad:#ed9b96;--good:#c8d4ae;--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:#48463f var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.1px}button,input,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.4}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button{color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-weight:600}button:hover:not(:disabled){border-color:#68645c;background:#292822}button.primary{background:var(--accent);border-color:var(--accent);color:#17120f}button.primary:hover:not(:disabled){background:var(--accent2)}button.subtle{background:none}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:650;line-height:1.16;letter-spacing:-.55px}h1{font-size:clamp(28px,3.2vw,49px);letter-spacing:-2px;max-width:800px}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:15px}small,.small{font-size:12px;color:var(--muted)}.mono{font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}.muted{color:var(--muted)}.quiet{color:var(--quiet)}.caps{font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:1.45px;color:var(--muted)}.skip{position:fixed;top:-80px;left:20px;background:var(--accent);color:#000;padding:12px;z-index:100}.skip:focus{top:10px}
+.top{height:74px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);max-width:1800px;margin:auto}.brand{font-size:22px;font-weight:730;letter-spacing:-1.2px;display:flex;align-items:center;gap:10px}.brand-mark{width:28px;height:28px;display:grid;place-items:center;position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;border:1.7px solid var(--accent);border-radius:4px;transform:rotate(-24deg);width:14px;height:19px;left:3px}.brand-mark:after{left:11px;transform:rotate(24deg);border-color:#f1ede5}.brand span{color:var(--accent)}.top-center{color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:21px}.top-right a,.top-right button{font-size:12px}.top-right button{padding:8px 12px}.live-dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 13px #ee9b7388;margin-right:7px}
+.shell{max-width:1800px;margin:auto;display:grid;grid-template-columns:330px minmax(0,1fr);min-height:calc(100vh - 74px)}.sidebar{border-right:1px solid var(--line);padding:26px 22px;display:flex;flex-direction:column;gap:23px;min-width:0}.sidebar-intro h2{margin:9px 0 7px;font-size:25px;line-height:1.13}.sidebar-intro p{font-size:12px;color:var(--muted)}.case-nav{display:grid;gap:3px}.case-link{width:100%;display:grid;grid-template-columns:27px 1fr 15px;text-align:left;align-items:center;gap:7px;color:var(--muted);padding:9px 9px;border:1px solid transparent;background:transparent;border-radius:8px;font-size:12px;font-weight:500}.case-link[aria-current="step"]{color:var(--ink);background:#28241f;border-color:#544338}.case-link .num{font:11px ui-monospace,monospace;color:var(--quiet)}.case-link[aria-current="step"] .num{color:var(--accent)}.case-link .arrow{color:var(--accent);visibility:hidden}.case-link[aria-current="step"] .arrow{visibility:visible}.side-divider{height:1px;background:var(--line)}.conversation{display:grid;gap:13px}.conversation h3{font-size:14px}.message{background:var(--raised);border:1px solid var(--line);padding:13px;border-radius:10px}.message p{font-size:12px;line-height:1.65;margin-top:6px;overflow-wrap:anywhere}.message.observed{background:transparent;border-color:#403b34}.message.observed .caps{color:var(--warm)}.message.intervention{border-left:2px solid var(--accent);border-radius:0 8px 8px 0;background:#231f1c}.message.intervention .caps{color:var(--accent)}.sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--quiet);line-height:1.6}
+.workspace{min-width:0;padding:28px 32px 35px;display:flex;flex-direction:column;gap:20px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.heading h1{margin-top:7px}.heading .sub{margin-top:9px;color:var(--muted);font-size:13px;max-width:740px}.case-position{white-space:nowrap;text-align:right;color:var(--quiet);padding-top:6px;font-variant-numeric:tabular-nums}.case-position strong{color:var(--accent);font-size:25px;font-weight:500;letter-spacing:-1px}.progress{display:flex;gap:4px;margin-top:6px}.progress i{height:3px;width:16px;background:#3a3935;border-radius:3px}.progress i.on{background:var(--accent)}
+.flow{min-height:100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;padding:15px 19px;position:relative;isolation:isolate;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(ellipse at 50% 110%,#65432c28,transparent 70%),linear-gradient(110deg,#1d1d1a,#171715);overflow:hidden}.flow-node{position:relative;z-index:1;display:flex;gap:10px;align-items:center;min-width:0}.flow-node:not(:last-child):after{content:"";width:20px;height:1px;background:#615245;position:absolute;right:0;top:50%}.node-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;border:1px solid #655145;display:grid;place-items:center;color:var(--accent);background:#2b251f;box-shadow:0 7px 15px #0004;font-size:18px}.flow-node b{font-size:12px;display:block;color:var(--ink);font-weight:600}.flow-node small{display:block;max-width:175px;color:var(--quiet);font-size:11px;line-height:1.35;margin-top:3px}.flow-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:.24;pointer-events:none}.flow[aria-busy="true"] .node-icon{animation:pulse 1s ease infinite alternate}@keyframes pulse{to{border-color:var(--accent);box-shadow:0 0 20px #ee9b7344}}
+.output{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}.output-header{padding:18px 20px 13px;display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:1px solid var(--line)}.output-header h2{font-size:20px;margin-top:4px}.output-header .muted{font-size:12px;margin-top:5px}.output-header button{font-size:11px;white-space:nowrap;padding:8px 12px}.result{padding:18px 20px;min-height:300px}.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.metric{padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#161615;min-width:0}.metric strong{display:block;font-size:26px;letter-spacing:-1.2px;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:550}.metric small{display:block;font-size:11px;line-height:1.35;margin-top:4px}.metric.accent strong{color:var(--accent)}.metric.neutral strong{color:var(--ink)}.result-caption{font-size:11px;color:var(--quiet);margin-top:11px;line-height:1.5}.rowlist{display:grid;gap:6px}.jobrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 11px;background:#20201e;border:1px solid #363631;border-radius:8px;min-width:0}.jobrow strong{font-size:13px;line-height:1.4;font-weight:600}.jobrow small{font-size:11px;color:var(--quiet);margin-top:3px;display:block}.jobrow .right{display:flex;align-items:center;gap:7px}.badge{font-size:10px;white-space:nowrap;font-weight:650;display:inline-flex;gap:5px;align-items:center;border-radius:5px;padding:4px 7px;background:#31312e;color:#ddd9cd;text-transform:capitalize;border:1px solid #44443d}.badge.good{color:#d4dcb9;border-color:#4b5440;background:#2b3226}.badge.warn{color:#f1c89a;border-color:#6a5035;background:#372b20}.badge.bad{color:#f3b8b1;border-color:#67413c;background:#392622}.badge.info{color:#b6c8e5;border-color:#404e65;background:#252d37}.inspect{background:transparent!important;border:0!important;color:var(--muted);padding:6px 8px!important;font-size:12px!important}.inspect:hover{color:var(--ink)}.evidence{grid-column:1/-1;font-size:11px;color:var(--muted);border-left:2px solid #745b46;padding:7px 10px;margin-top:2px;line-height:1.55}.evidence q{color:var(--ink)}.rank-board{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rank-col{display:grid;gap:6px;min-width:0}.rank-col>.caps{padding:0 8px 5px}.rank-card{border:1px solid var(--line);border-radius:8px;min-height:54px;padding:9px 10px;display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;gap:7px;background:#20201e}.rank-card.leading{border-color:#785740;background:linear-gradient(125deg,#3a2b23,#241f1c)}.rank-num{font-size:18px;font-variant-numeric:tabular-nums;color:var(--quiet);letter-spacing:-1px}.rank-card strong{font-size:12px;line-height:1.3;display:block;overflow-wrap:anywhere}.rank-card .mini{font-size:10px;color:var(--muted);margin-top:3px}.rank-card .movement{font-size:11px;color:var(--accent);white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:3px}.rank-card .movement .inspect{padding:2px 3px!important}.rank-col.before{opacity:.83}.scorebar{width:100%;height:3px;background:#383630;border-radius:3px;margin-top:5px}.scorebar i{display:block;background:var(--accent);height:100%;border-radius:3px}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:15px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#151514}.controls label{flex:1;min-width:105px;font-size:11px;color:var(--muted)}.controls input{display:block;margin-top:5px;width:100%;border:1px solid var(--line2);border-radius:7px;background:#242420;color:var(--ink);padding:9px 10px;font-variant-numeric:tabular-nums;font-size:14px}.controls button{white-space:nowrap}.controls .control-note{flex:1 0 100%;color:var(--quiet);font-size:10px}.compare-row{display:grid;grid-template-columns:minmax(0,1.5fr) 90px 16px 90px 26px;gap:8px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:8px;background:#20201e}.compare-row strong{font-size:12px;line-height:1.3}.compare-row .badge{justify-self:start}.compare-row.changed{border-color:#6a503a;background:#29221d}.comparison-head{display:grid;grid-template-columns:minmax(0,1.5fr) 90px 16px 90px 26px;gap:8px;padding:0 9px 7px}
+.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pay-card,.elig-card{background:#20201e;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.pay-card .pay-top,.elig-card .pay-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pay-card h3,.elig-card h3{font-size:13px}.pay-card .amount{color:var(--ink);font-size:20px;margin:9px 0 2px;font-weight:600;letter-spacing:-.6px}.pay-card .duties{font-size:11px;color:var(--muted);margin:7px 0}.pay-card .issue{font-size:11px;color:var(--warm);line-height:1.4}.pay-card button{margin-top:7px}.fit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.fit-labels{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.fit-labels>span{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)}.requirement{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.reqs{margin-top:10px}.memory-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}.memory-box{padding:13px;border:1px solid var(--line);background:#161615;border-radius:10px;min-width:0}.memory-box h3{margin:5px 0 9px}.memory-box .jobrow{margin:6px 0;padding:8px}.memory-box .jobrow strong{font-size:11px}.timeline{display:flex;flex-direction:column;gap:5px;margin-top:15px}.time-cell{padding:10px;border:1px solid var(--line);background:var(--raised);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}.time-cell span:first-child{font-size:11px;color:var(--muted)}.memory-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+.run-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--quiet)}.run-footer #run-state{color:var(--muted)}.run-footer #run-state.error{color:var(--bad)}.run-footer .mono{font-size:10px;overflow-wrap:anywhere}.bottom{display:flex;justify-content:space-between;align-items:center;gap:15px}.bottom .small{max-width:570px;font-size:11px}.bottom-actions{display:flex;gap:8px;flex:none}.bottom button{white-space:nowrap}.secondary-links{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.secondary-links a{color:var(--muted)}.loading{display:grid;place-items:center;min-height:300px;color:var(--muted);text-align:center;gap:7px}.loading .ring{border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;width:25px;height:25px;animation:spin 1s linear infinite;margin:auto auto 10px}@keyframes spin{to{transform:rotate(360deg)}}
+dialog{background:#1a1a18;color:var(--ink);border:1px solid var(--line2);border-radius:16px;width:min(720px,calc(100vw - 24px));max-height:90dvh;padding:0;box-shadow:0 25px 100px #000b}dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#1a1a18;z-index:4}.dialog-head h2{font-size:20px}.dialog-body{padding:18px 20px;display:grid;gap:12px}.dialog-body>p{font-size:13px;color:var(--muted)}.dialog-body a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}.source-box{padding:13px;border:1px solid var(--line);border-radius:9px}.source-box h3{margin-bottom:7px}.source-box p{color:var(--muted);font-size:12px;margin:6px 0}.source-box a{display:block;margin-top:7px;font-size:12px}.dialog-body pre{margin:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:#121210;white-space:pre-wrap;word-break:break-word;max-height:50dvh;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#dfd6c5}.dialog-body details{border:1px solid var(--line);border-radius:9px;padding:12px}.dialog-body details summary{cursor:pointer;padding-bottom:3px;font-size:12px}.dialog-body details p{margin-top:8px;color:var(--muted);font-size:12px}
+@media(min-width:1450px){.shell{grid-template-columns:365px minmax(0,1fr)}.workspace{padding:34px 45px}.sidebar{padding:30px 25px}.jobrow,.rank-card{padding:12px}.result{padding:20px 23px}}
+@media(max-width:1020px){.shell{grid-template-columns:290px minmax(0,1fr)}.sidebar{padding:20px 16px}.workspace{padding:22px 20px}.flow{padding:14px 10px;gap:4px}.flow-node{gap:6px}.flow-node:not(:last-child):after{display:none}.node-icon{width:30px;height:30px;flex-basis:30px}.flow-node small{font-size:10px}.flow-node b{font-size:11px}.top{padding:0 20px}.top-center{display:none}.memory-layout{grid-template-columns:1fr}.bottom{align-items:flex-start;flex-direction:column}.bottom-actions{align-self:flex-end}}
+@media(max-width:740px){.top{height:64px;padding:0 14px}.top-right{gap:8px}.top-right a{display:none}.brand{font-size:20px}.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:18px 14px;gap:14px}.sidebar-intro{display:none}.case-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.case-link{padding:8px 6px;font-size:11px;grid-template-columns:20px 1fr 10px}.conversation{gap:8px}.message p{font-size:12px}.sidebar-foot{display:none}.side-divider{display:none}.workspace{padding:18px 14px;gap:13px}.heading h1{font-size:31px;letter-spacing:-1px}.case-position{font-size:10px}.case-position strong{font-size:20px}.progress i{width:8px}.flow{min-height:80px;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 8px}.flow-node{align-items:flex-start;flex-direction:column;gap:4px}.flow-node small{display:none}.flow-node b{font-size:10px}.node-icon{width:24px;height:24px;flex-basis:24px;font-size:12px}.output-header,.result{padding:13px}.output-header h2{font-size:18px}.output-header .muted{font-size:11px}.insights{gap:6px}.metric{padding:10px 7px}.metric strong{font-size:22px}.metric small{font-size:10px}.rank-board{gap:7px}.rank-card{grid-template-columns:15px minmax(0,1fr);padding:7px;gap:5px;min-height:66px}.rank-card .movement{grid-column:2;font-size:10px}.rank-num{font-size:15px}.rank-card strong{font-size:11px}.rank-card .mini{font-size:9px}.pay-grid{grid-template-columns:1fr}.compare-row,.comparison-head{grid-template-columns:minmax(0,1fr) 67px 11px 67px 20px;gap:3px;padding:8px 5px}.compare-row strong{font-size:11px}.badge{padding:3px 5px;font-size:9px}.compare-row .inspect{padding:4px!important}.run-footer{padding:10px 13px;gap:4px}.controls{padding:9px;gap:6px}.controls button{width:100%}.jobrow{padding:9px 8px;gap:5px}.jobrow strong{font-size:11px}.jobrow .right{gap:2px}.bottom-actions{width:100%;align-self:stretch;justify-content:space-between}.bottom .small{font-size:11px}.dialog-head,.dialog-body{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+
+/* Desktop keeps the conversation first and the outcome within the initial viewport. */
+.brand{gap:9px}.brand span{margin-left:-8px}.sidebar{gap:15px;padding-top:21px}.sidebar-intro h2{font-size:23px;margin:6px 0}.sidebar-intro p{line-height:1.5}.conversation{gap:8px}.message{padding:10px 12px}.case-link{padding:7px 8px}.sidebar-foot{padding-top:10px}.workspace{gap:15px;padding-top:24px}.heading .sub{margin-top:7px}.flow{min-height:83px;padding:12px 16px}.node-icon{font:650 10px ui-monospace,monospace;letter-spacing:.4px}.output-header{padding:15px 18px 11px}.result{padding:14px 18px}.insights{margin-bottom:12px}.metric{padding:10px 12px}.jobrow{padding:9px 10px}.rank-col{gap:6px}.rank-card{min-height:51px;padding:7px 10px}.rank-col.before .rank-card{min-height:59px}.audit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.audit-list .jobrow{min-height:57px}.audit-list .focus-evidence{grid-column:1/-1;border-color:#67513f;background:linear-gradient(120deg,#2c221c,#1e1e1b)}.audit-list .jobrow:nth-child(5):not(.focus-evidence){grid-column:1/-1}.audit-list .focus-evidence .evidence{padding:6px 9px}.run-footer{padding:10px 18px}.sidebar-foot{margin-top:0}
+@media(max-width:1020px){.audit-list{grid-template-columns:1fr}.sidebar{padding:20px 16px}.workspace{padding:22px 20px}.flow{padding:12px 10px}}
+@media(max-width:740px){.sidebar{padding:15px 14px;gap:12px}.sidebar .case-nav{order:-1}.sidebar .conversation h3{margin-top:2px}.workspace{padding:18px 14px}.output-header,.result{padding:12px}.flow{min-height:74px;padding:8px}.node-icon{font-size:9px}.rank-card{padding:7px}.rank-col.before .rank-card{min-height:66px}.audit-list{grid-template-columns:1fr}}
+
+
+@font-face{font-family:Inter;src:url('/case-assets/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url('/case-assets/instrument-sans.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+:root{--bg:#141413;--surface:#1b1b1a;--raised:#232321;--line:#363532;--line2:#494743;--ink:#f3f1ed;--muted:#b5b1ac;--quiet:#918d87;--accent:#f1a682;--accent2:#ffc5a7}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.12px}h1,h2,h3,.brand{font-family:Instrument,Inter,system-ui,sans-serif;font-weight:550}h1{letter-spacing:-.044em;font-size:clamp(29px,3.2vw,49px)}h2{letter-spacing:-.03em}h3{letter-spacing:-.018em}.caps{font-size:11px;text-transform:none;letter-spacing:0;font-weight:550;color:var(--quiet)}.message .caps{font-weight:550}.message p{font-size:12.5px;line-height:1.65}.sidebar-intro h2{font-weight:550;font-size:25px}.sidebar-intro .caps{color:var(--accent)}.case-link{font-size:12px}.output-header h2{font-weight:550;font-size:22px}.metric strong{font-family:Instrument,Inter,sans-serif;font-weight:550;letter-spacing:-.035em}.jobrow strong,.rank-card strong{font-size:12.5px;font-weight:550}.badge{font-weight:550}.output{box-shadow:0 14px 45px #0002}.flow{background:radial-gradient(ellipse at 50% 110%,#51382a35,transparent 75%),linear-gradient(110deg,#20201e,#191918)}.side-divider{background:#35332f}.brand{font-size:25px;font-weight:650}.brand span{color:var(--accent)}.output-header .caps{color:var(--accent)}.heading>.case-position strong{font-family:Instrument,Inter,sans-serif}.case-link[aria-current="step"]{background:#302720;border-color:#655040}.message.intervention{background:#241f1b}.primary{color:#251a15!important}
+@media(max-width:740px){h1{font-size:31px}.message p{font-size:12px}.jobrow strong,.rank-card strong{font-size:11px}.brand{font-size:22px}.output-header h2{font-size:19px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to results</a>
+<header class="top">
+  <a href="/" class="brand" aria-label="WEMATCH home"><i class="brand-mark" aria-hidden="true"></i>wematch<span>.</span></a>
+  <span class="top-center">Recommendation reliability / Engineering demonstration</span>
+  <div class="top-right"><a href="/presentation">Decision replay</a><button id="evidence-toggle" type="button">Source library</button><button id="about-toggle" type="button">About</button></div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <section class="sidebar-intro"><div class="caps">Recorded user journey</div><h2>From conversation<br>to decision.</h2><p>Seven questions from my experience with a career agent. Each reveals a different engineering problem.</p></section>
+    <section class="conversation" aria-label="Recorded conversation" id="conversation" aria-live="polite">
+      <h3>The conversation</h3>
+      <div class="message"><div class="caps">Candidate question</div><p id="prompt">Loading case study…</p></div>
+      <div class="message observed"><div class="caps">Observed response · summary</div><p id="observed">Waiting for backend results.</p></div>
+      <div class="message intervention"><div class="caps">Wematch's intervention</div><p id="fix">—</p></div>
+    </section>
+    <div class="side-divider"></div>
+    <nav class="case-nav" aria-label="Case study questions" id="case-nav"></nav>
+    <div class="sidebar-foot">Independent prototype complementing an AI career agent. Recorded questions and reviewed job captures, not an official integration.</div>
+  </aside>
+  <main id="workspace" class="workspace">
+    <section class="heading"><div><div class="caps" id="case-type">Responsibility evidence</div><h1 id="case-title">A title isn't a job description.</h1><p class="sub" id="case-sub">Inspect the evidence behind each recommendation.</p></div><div class="case-position"><strong id="case-number">01</strong> / 07<div class="progress" id="progress" aria-hidden="true"></div></div></section>
+    <section class="flow" id="flow" aria-label="Decision workflow, schematic" aria-busy="true">
+      <canvas class="flow-canvas" id="flow-canvas" aria-hidden="true"></canvas>
+      <div class="flow-node"><span class="node-icon" aria-hidden="true">IN</span><span><b id="flow-input">Candidate intent</b><small>Recorded question</small></span></div>
+      <div class="flow-node"><span class="node-icon" aria-hidden="true">FX</span><span><b id="flow-engine">Evidence audit</b><small id="flow-detail">Reviewed source facts</small></span></div>
+      <div class="flow-node"><span class="node-icon" aria-hidden="true">OUT</span><span><b id="flow-output">Decision evidence</b><small>Computed API result</small></span></div>
+    </section>
+    <section class="output" aria-label="Computed backend results">
+      <header class="output-header"><div><div class="caps" id="output-kicker">Engine result</div><h2 id="output-title">Evidence behind the matches</h2><p class="muted" id="output-sub">Waiting for the case-study API.</p></div><button id="inspect-toggle" type="button" disabled>Inspect payload</button></header>
+      <div class="result" id="result" aria-live="polite"><div class="loading"><div><div class="ring"></div>Executing the case study…<p class="small">A sleeping free service may take a moment.</p></div></div></div>
+      <div class="run-footer"><span id="run-state" role="status"><i class="live-dot"></i> Connecting to backend</span><span class="mono" id="engine-name">GET /api/case-study</span></div>
+    </section>
+    <div class="bottom"><p class="small" id="scope">The public demonstration uses deterministic checks and bounded evidence. It does not call Elip or a cloud LLM.</p><div class="bottom-actions"><button id="previous" type="button" disabled>← Previous</button><button id="next" type="button" class="primary">Next case →</button></div></div>
+    <div class="secondary-links"><a href="/presentation">Open original decision replay</a><a href="#workspace" id="rerun">Re-run selected case</a></div>
+  </main>
+</div>
+<dialog id="drawer"><div class="dialog-head"><h2 id="drawer-title">Details</h2><button id="drawer-close" aria-label="Close details" type="button">×</button></div><div class="dialog-body" id="drawer-body"></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
+const cap=t=>make("div","caps",t);
+const rupee=n=>Number.isFinite(n)?"₹"+n.toLocaleString("en-IN"):"Unconfirmed";
+const human=s=>String(s??"unknown").replaceAll("_"," ");
+const config=[
+ {nav:"Responsibility evidence",title:"A title isn't a job description.",sub:"Audit the actual work before calling an opportunity relevant.",out:"Evidence behind the matches",desc:"Each recorded recommendation is checked against the requested ML systems capabilities.",flow:["Career intent","Responsibility audit","Supported or uncertain"],detail:"Source excerpts · goal checks"},
+ {nav:"Career direction",title:"Rank for where I'm going.",sub:"Change the search intent without rewriting the candidate's saved profile.",out:"How the ranking changes",desc:"Same reviewed corpus, two different query intents. The scores are lexical similarity, not fit probabilities.",flow:["Past → future intent","Lexical ranker","Reordered results"],detail:"matcher.cosine · fixed corpus"},
+ {nav:"Counterfactual rules",title:"What if I relax one rule?",sub:"Change a compensation constraint and recompute what becomes plausible.",out:"Compensation counterfactual",desc:"The alternate scenario lowers the engineering floor by ₹5,000, bounded to ₹1. Other facts remain fixed.",flow:["Candidate policy","Deterministic gate","Before / after"],detail:"Role-specific pay floors"},
+ {nav:"Hypothetical skills",title:"Test a future skill, not a claim.",sub:"Simulate a skill change before the candidate actually acquires it.",out:"Hypothetical skill experiment",desc:"Compare the same corpus before and after adding Kubernetes and distributed inference keywords.",flow:["Hypothetical keywords","Lexical ranker","Rank deltas"],detail:"No saved profile mutation"},
+ {nav:"Eligibility & evidence",title:"A match is not an assurance.",sub:"Evaluate the actual listing, compensation and unconfirmed requirements.",out:"Job-by-job decision evidence",desc:"Real reviewed posting captures, with source limitations preserved. No current application status is confirmed.",flow:["Reviewed postings","Fact & salary gate","Exclude / verify / pass"],detail:"Evidence-backed facts"},
+ {nav:"Two-sided fit",title:"Interest and eligibility differ.",sub:"Separate candidate preferences from employer-side requirements.",out:"Candidate fit vs. employer fit",desc:"Unknown mandatory requirements stay unknown; preferences are not treated as mandatory.",flow:["Candidate + listing","Independent assessments","Two-sided decision"],detail:"Candidate policy · employer fit"},
+ {nav:"Memory & monitoring",title:"Never repeat the same mistake.",sub:"Preserve a rejection and re-evaluate a changed listing against the saved policy.",out:"Persistent decisions and listing changes",desc:"Synthetic controlled regression replay. These are mock vacancies, not claims about actual employers.",flow:["Vacancy identity","Memory + revalidation","Auditable lifecycle"],detail:"SQLite · reviewed source history"}
+];
+let idx=0, data=null, elapsed=0, requestId=0, inflight=null, research=10000, engineering=20000;
+
+function replace(id,value){$(id).replaceChildren(value)}
+function badge(value){
+ const raw=String(value??"unknown").toLowerCase();
+ const color=["eligible","pass","confirmed","supported"].includes(raw)?"good":["exclude","excluded","not_supported","contradicted","suppress"].includes(raw)?"bad":["verify","unknown","investigate","unspecified"].includes(raw)?"warn":"info";
+ return make("span","badge "+color,human(raw));
+}
+function metric(value,label,accent=false){const d=make("div","metric "+(accent?"accent":"neutral"));d.append(make("strong","",value),make("small","",label));return d}
+function metrics(items){const d=make("div","insights");items.forEach(a=>d.append(metric(...a)));return d}
+function inspectButton(r){const b=make("button","inspect","›");b.type="button";b.setAttribute("aria-label","Inspect "+(r.title||"outcome"));b.addEventListener("click",()=>showRow(r));return b}
+function createDialog(title,content){$("drawer-title").textContent=title;$("drawer-body").replaceChildren(content);if(!$("drawer").open)$("drawer").showModal()}
+function blockJson(value){return make("pre","",JSON.stringify(value,null,2))}
+function linkedSources(r){const d=make("div","source-box");d.append(make("h3","",r.title||"Source"));if(r.note)d.append(make("p","",r.note));if(r.duties)d.append(make("p","",r.duties));for(const [label,url] of r.refs||[]){if(!/^https?:\/\//i.test(url))continue;const a=make("a","",label+"");a.href=url;a.target="_blank";a.rel="noopener noreferrer";d.append(a)}return d}
+function showRow(r){const d=make("div");if(r.refs)d.append(linkedSources(r));if(r.note&&!r.refs)d.append(make("p","muted",r.note));const result=make("details");result.open=true;result.append(make("summary","","Exact backend record"),blockJson(r));d.append(result);createDialog(r.title||"Computed outcome",d)}
+function jobRow(r,status,subtitle){
+ const d=make("div","jobrow"),a=make("div"),right=make("div","right");a.append(make("strong","",r.title||r.id||"Outcome"));if(subtitle)a.append(make("small","",subtitle));right.append(badge(status),inspectButton(r));d.append(a,right);return d;
+}
+function audit(t){
+ const rows=t.rows, root=make("div"), delivered=rows.filter(r=>r.delivered), supported=delivered.filter(r=>r.relevance==="supported"), investigate=rows.filter(r=>r.relevance==="investigate");
+ root.append(metrics([[delivered.length,"Recorded delivered roles"],[supported.length,"Delivered roles supported",true],[investigate.length,"Require investigation"]]));
+ const list=make("div","rowlist audit-list");
+ for(const r of rows){const d=jobRow(r,r.relevance,r.delivered?"Delivered in recorded exchange":"Previously mentioned · revisit");if(r.evidence?.length){d.classList.add("focus-evidence");const q=make("div","evidence");for(const item of r.evidence){const line=make("div");line.append(make("q","",item.quote),make("span","quiet"," · "+human(item.kind)));q.append(line)}d.append(q)}list.append(d)}
+ root.append(list,make("p","result-caption","Unsupported means the recorded evidence did not establish the requested responsibilities. It does not mean the employer or vacancy is illegitimate."));
+ return root
+}
+function rankings(t){
+ const rows=t.rows,root=make("div"),moved=rows.filter(r=>r.before_rank!==r.after_rank).length,up=rows.filter(r=>r.after_rank<r.before_rank).length;
+ root.append(metrics([[rows.length,"Reviewed source summaries"],[moved,"Positions changed",true],[up,"Roles moved up"]]));
+ const board=make("div","rank-board");
+ for(const mode of ["before","after"]){
+  const col=make("div","rank-col "+mode);col.append(cap(mode==="before"?(idx===3?"Current skills":"Past-experience query"):(idx===3?"Hypothetical skills":"Future-intent query")));
+  for(const r of [...rows].sort((a,b)=>a[mode+"_rank"]-b[mode+"_rank"])){
+   const rank=r[mode+"_rank"],d=make("div","rank-card "+(mode==="after"&&rank===1?"leading":"")), name=make("div");name.append(make("strong","",r.title));
+   if(mode==="after"){const value=Number(r.lexical_score);name.append(make("div","mini","Lexical score "+value.toFixed(4)));const bar=make("div","scorebar"),line=make("i");line.style.width=Math.max(0,Math.min(100,value*100))+"%";bar.append(line);name.append(bar)}
+   const delta=r.before_rank-r.after_rank,move=make("div","movement",mode==="after"?(delta>0?"↑ "+delta:delta<0?"↓ "+(-delta):"—"):"");
+   d.append(make("span","rank-num",String(rank).padStart(2,"0")),name,move);
+   if(mode==="after"){d.dataset.fromRank=String(r.before_rank);d.dataset.toRank=String(r.after_rank)}
+   if(mode==="after"){move.append(inspectButton(r))}
+   col.append(d);
+  }
+  board.append(col);
+ }
+ root.append(board,make("p","result-caption",idx===3?"Hypothetical query only. An unchanged ranking is a valid measured outcome; no skill is added to a candidate profile.":"This is a reproducible WEMATCH lexical ranking experiment, not a reconstruction of Elip's internal ranker."));
+ return root
+}
+function floorControls(){
+ const form=make("form","controls");form.setAttribute("aria-label","Compensation settings");
+ const label=(title,id,v)=>{const l=make("label","",title),input=make("input");input.id=id;input.type="number";input.min="1";input.max="1000000";input.step="1";input.required=true;input.value=v;l.append(input);return l};
+ const btn=make("button","primary","Recompute");btn.type="submit";
+ form.append(label("Research floor / ₹ per month","research-floor",research),label("Engineering floor / ₹ per month","engineering-floor",engineering),btn,make("div","control-note","Read-only simulation. Values are not saved to a candidate profile."));
+ form.addEventListener("submit",e=>{e.preventDefault();research=Number($("research-floor").value);engineering=Number($("engineering-floor").value);execute(idx)});
+ return form
+}
+function counter(t){
+ const root=make("div"),rows=t.rows,changed=rows.filter(r=>r.before!==r.after).length,after=Math.max(1,data.floors.engineering-5000);
+ root.append(floorControls(),metrics([[rupee(data.floors.engineering),"Current engineering floor"],[rupee(after),"Counterfactual floor",true],[changed,"Changed outcomes"]]));
+ const head=make("div","comparison-head");head.append(cap("Opportunity"),cap("Original"),make("span"),cap("Relaxed"),make("span"));root.append(head);
+ const list=make("div","rowlist");for(const r of rows){const d=make("div","compare-row"+(r.before!==r.after?" changed":""));d.append(make("strong","",r.title),badge(r.before),make("span","quiet","→"),badge(r.after),inspectButton(r));list.append(d)}
+ root.append(list,make("p","result-caption","A transition to verify is not a new eligible vacancy. Exact status remains constrained by incomplete evidence."));
+ return root
+}
+function pay(t){
+ const root=make("div"),rows=t.rows,verify=rows.filter(r=>r.decision==="verify").length,exclude=rows.filter(r=>r.decision==="excluded").length;
+ root.append(floorControls(),metrics([[rows.length,"Reviewed opportunities"],[exclude,"Excluded by evidence"],[verify,"Require verification",true]]));
+ const grid=make("div","pay-grid");
+ for(const r of rows){const d=make("div","pay-card"),top=make("div","pay-top");top.append(make("h3","",r.title),badge(r.decision));d.append(top);
+ const amount=r.pay?(r.pay[0]===r.pay[1]?rupee(r.pay[0]):rupee(r.pay[0])+" – "+rupee(r.pay[1])):"Pay unconfirmed";d.append(make("div","amount",amount),make("small","",human(r.track)+(r.floor!==null?" · floor "+rupee(r.floor):" · no explicit floor")),make("p","duties",r.duties),make("p","issue",[...(r.conflicts||[]),...(r.unknowns||[])].join(" · ")),inspectButton(r));grid.append(d)}
+ root.append(grid,make("p","result-caption","Compensation from mirrors is reported evidence, not independently verified employer pay. Source links and uncertainty are available in every record."));
+ return root
+}
+function fit(t){
+ const root=make("div"),rows=t.rows,count=rows.filter(r=>r.employer_fit==="verify").length;
+ root.append(metrics([[rows.length,"Reviewed role assessments"],[count,"Employer fit to verify",true],[rows.filter(r=>r.candidate_policy==="excluded").length,"Candidate exclusions"]]));
+ const grid=make("div","fit-grid");for(const r of rows){const d=make("div","elig-card"),head=make("div","pay-top");head.append(make("h3","",r.title),inspectButton(r));d.append(head);
+ const labels=make("div","fit-labels");for(const [name,value] of [["Candidate",r.candidate_policy],["Employer",r.employer_fit]]){const s=make("span","",name+" ");s.append(badge(value));labels.append(s)}d.append(labels);
+ const req=make("div","reqs");for(const q of r.employer_assessment?.requirements||[]){const x=make("div","requirement");x.append(make("span","",q.requirement+" · "+q.importance),badge(q.state));req.append(x)}if(!req.childElementCount)req.append(make("p","small","Mandatory requirements not established from reviewed evidence."));d.append(req,make("p","result-caption",r.note));grid.append(d)}
+ root.append(grid);return root
+}
+function memory(t){
+ const root=make("div"),rows=t.rows,states=rows.filter(r=>r.source_id),change=rows.find(r=>r.capture_preserved!==undefined),s=states.filter(r=>r.decision==="suppress").length;
+ root.append(metrics([[s,"Suppressed source entries"],[states.filter(r=>r.source_id==="r101"||r.source_id==="r101-alt").length,"Reviewed vacancy aliases",true],[change?.capture_preserved?"Yes":"No","Original capture preserved"]]));
+ const layout=make("div","memory-layout"),a=make("div","memory-box"),b=make("div","memory-box");a.append(cap("SQLite / decision history"),make("h3","","Rejection persists"));
+ for(const r of states)a.append(jobRow(r,r.decision,r.source_id+" · "+r.reason));
+ a.append(make("p","memory-note","Two source aliases for the same rejected vacancy are suppressed together. The role-level exclusion is separate."));
+ b.append(cap("Listing monitor / synthetic"),make("h3","","Source change → review"));
+ if(change){const times=make("div","timeline");for(const [label,value] of [["Initial listing",change.before],["Changed capture · pending review",change.pending_review],["Reviewed decision",change.after]]){const c=make("div","time-cell");c.append(make("span","",label),badge(value));times.append(c)}b.append(times,make("p","memory-note","Original capture retained: "+(change.capture_preserved?"yes":"no")+". The replay uses synthetic evidence changes."),inspectButton(change))}
+ layout.append(a,b);root.append(layout);return root
+}
+const renderers=[audit,rankings,counter,rankings,pay,fit,memory];
+function renderNav(){
+ const n=$("case-nav"),p=$("progress");n.replaceChildren();p.replaceChildren();
+ config.forEach((c,i)=>{const b=make("button","case-link");b.type="button";b.append(make("span","num",String(i+1).padStart(2,"0")),make("span","",c.nav),make("span","arrow","→"));if(i===idx)b.setAttribute("aria-current","step");b.addEventListener("click",()=>{execute(i,true);if(document.activeElement===document.body)$("case-nav").children[i]?.focus({preventScroll:true})});n.append(b);p.append(make("i",i<=idx?"on":""))});
+ $("case-number").textContent=String(idx+1).padStart(2,"0");$("previous").disabled=idx===0;$("next").textContent=idx===6?"Restart journey":"Next case →";
+}
+function renderHeading(){
+ const c=config[idx];$("case-type").textContent=c.nav;$("case-title").textContent=c.title;$("case-sub").textContent=c.sub;
+ $("flow-input").textContent=c.flow[0];$("flow-engine").textContent=c.flow[1];$("flow-output").textContent=c.flow[2];$("flow-detail").textContent=c.detail;
+ $("output-title").textContent=c.out;$("output-sub").textContent=c.desc;$("output-kicker").textContent=idx===6?"Synthetic control · engine result":"Engine result · reviewed evidence";
+ renderNav()
+}
+function animateResults(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const nodes=Array.from(document.querySelectorAll("#result .metric,#result .jobrow,#result .rank-card:not([data-from-rank]),#result .compare-row,#result .pay-card,#result .elig-card,#result .memory-box"));
+ const ranking=Array.from(document.querySelectorAll("#result .rank-card[data-from-rank]"));
+ const offsets=ranking.map(n=>n.offsetTop);
+ if(window.gsap){
+  window.gsap.fromTo(nodes,{opacity:0,y:10},{opacity:1,y:0,duration:.35,stagger:.027,ease:"power2.out",clearProps:"opacity,transform"});
+  ranking.forEach(n=>{const delta=(offsets[Number(n.dataset.fromRank)-1]??n.offsetTop)-n.offsetTop;window.gsap.fromTo(n,{y:delta,opacity:.5},{y:0,opacity:1,duration:.67,ease:"power3.out",clearProps:"opacity,transform"})});
+ }else{
+  nodes.forEach((n,i)=>n.animate([{opacity:0,transform:"translateY(9px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,delay:Math.min(i,9)*24,fill:"backwards",easing:"cubic-bezier(.2,.7,.25,1)"}));
+  ranking.forEach(n=>{const delta=(offsets[Number(n.dataset.fromRank)-1]??n.offsetTop)-n.offsetTop;n.animate([{transform:"translateY("+delta+"px)",opacity:.5},{transform:"translateY(0)",opacity:1}],{duration:670,easing:"cubic-bezier(.2,.7,.25,1)"})});
+ }
+}
+function setConversation(t){
+ $("prompt").textContent=t.prompt;$("observed").textContent=t.observed;$("fix").textContent=t.fix;$("scope").textContent=t.scope;
+}
+async function execute(target,scroll=false){
+ idx=target;renderHeading();$("inspect-toggle").disabled=true;$("flow").setAttribute("aria-busy","true");
+ $("run-state").className="";$("run-state").textContent="Executing backend…";$("engine-name").textContent="GET /api/case-study";$("result").replaceChildren(make("div","loading","Computing outcomes…"));
+ if(data?.turns[idx])setConversation(data.turns[idx]);else{$("prompt").textContent="Loading recorded question…";$("observed").textContent="Waiting for backend results."; $("fix").textContent="—"}
+ if(inflight)inflight.abort();inflight=new AbortController();const seq=++requestId;const start=performance.now();
+ try{
+  const params=new URLSearchParams({research:String(research),engineering:String(engineering)});
+  const res=await fetch("/api/case-study?"+params,{cache:"no-store",signal:inflight.signal});
+  if(!res.ok)throw Error("HTTP "+res.status);
+  const payload=await res.json();if(seq!==requestId)return;
+  if(!Array.isArray(payload.turns)||payload.turns.length!==7)throw Error("Unexpected case-study response");
+  elapsed=Math.round(performance.now()-start);data=payload;const t=data.turns[idx];
+  setConversation(t);replace("result",renderers[idx](t));$("run-state").replaceChildren(make("i","live-dot"),document.createTextNode("Executed · "+elapsed+" ms round trip · "+t.rows.length+" outcomes"));$("engine-name").textContent=t.engine;$("inspect-toggle").disabled=false;animateResults();
+  if(scroll&&matchMedia("(max-width:740px)").matches)$("workspace").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ }catch(err){
+  if(err.name==="AbortError"||seq!==requestId)return;
+  const d=make("div","loading"),msg=make("div");msg.append(make("p","","The backend could not return this case."),make("p","small",err.message));const retry=make("button","primary","Try again");retry.type="button";retry.style.marginTop="12px";retry.addEventListener("click",()=>execute(idx));msg.append(retry);d.append(msg);replace("result",d);$("run-state").className="error";$("run-state").textContent="Execution failed · retry available";
+ }finally{if(seq===requestId)$("flow").setAttribute("aria-busy","false")}
+}
+$("previous").addEventListener("click",()=>execute(Math.max(0,idx-1),true));
+$("next").addEventListener("click",()=>execute((idx+1)%config.length,true));
+$("rerun").addEventListener("click",e=>{e.preventDefault();execute(idx)});
+$("drawer-close").addEventListener("click",()=>$("drawer").close());
+$("drawer").addEventListener("click",e=>{if(e.target===$("drawer"))$("drawer").close()});
+$("inspect-toggle").addEventListener("click",()=>{if(!data)return;const t=data.turns[idx],d=make("div");
+ d.append(make("p","muted","Browser round trip: "+elapsed+" ms. The backend executes the bounded case-study request; the workflow strip is schematic, not per-stage timing."));
+ const req=make("pre","", "GET /api/case-study?research="+research+"&engineering="+engineering);
+ d.append(req,blockJson({captured:data.captured,floors:data.floors,turn:t}));createDialog("Request & response",d)});
+$("evidence-toggle").addEventListener("click",()=>{const d=make("div");d.append(make("p","muted","Reviewed public listing captures, not live availability. "+(data?"Captured "+data.captured+".":"Run a case to load evidence.")));for(const r of data?.sources||[])d.append(linkedSources(r));createDialog("Reviewed source library",d)});
+$("about-toggle").addEventListener("click",()=>{const d=make("div");d.append(make("p","muted","WEMATCH is an independently built recommendation reliability layer that preserves an existing agent's retrieval and ranking, adding auditable decisions and revalidation."));
+ const blocks=[["Hosted execution","FastAPI, deterministic policy checks, lexical cosine ranking and SQLite-controlled replay. Data comes from recorded interactions and reviewed source captures. No live Elip access or market-wide search."],["Local experiments","Qwen 2.5 3B and compact structured outputs: 4/24 → 13/24 exact matches on the same controlled semantic development examples. This was not an independent production evaluation. MiniLM semantic retrieval is implemented locally; the public ranking here is lexical."],["Architecture","Conversation → intent or reviewed facts → policy / retrieval / ranking → evidence-backed output. The local model interprets language; conventional software enforces approved rules."],["Evidence and limitations","The original eight deterministic fact development cases all matched gold labels. No claim of general accuracy, verified live application availability, or an integration with Elip's infrastructure."]];
+ for(const [heading,copy] of blocks){const box=make("div","source-box");box.append(make("h3","",heading),make("p","",copy));d.append(box)}
+ createDialog("About this demonstration",d)});
+/* A bundled, pinned GSAP enhancement. Native Web Animations are the offline fallback. */
+const gs=document.createElement("script");gs.src="/case-assets/gsap.min.js";gs.async=true;document.head.append(gs);
+/* The workflow uses an unobtrusive 3D data path when WebGL and Three.js are available.
+   It is purely schematic; never encodes fabricated backend timings or stages. */
+const cv=$("flow-canvas"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawFallback(){const context=cv.getContext("2d");if(!context)return;const rect=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(rect.width*devicePixelRatio));cv.height=Math.max(1,Math.round(rect.height*devicePixelRatio));context.scale(devicePixelRatio,devicePixelRatio);context.strokeStyle="#a87e5f";context.lineWidth=.7;for(let j=0;j<5;j++){context.beginPath();for(let i=0;i<=48;i++){const x=rect.width*i/48,y=rect.height*.65+Math.sin(i*.19+j*.55)*10+j*5; if(i===0)context.moveTo(x,y);else context.lineTo(x,y)}context.stroke()}}
+drawFallback();let fallbackResize=new ResizeObserver(drawFallback);fallbackResize.observe(cv);
+if(!reduce){
+ import("/case-assets/three.module.min.js").then(T=>{
+  const container=$("flow");const webgl=document.createElement("canvas");webgl.className="flow-canvas";webgl.setAttribute("aria-hidden","true");
+  let renderer;try{renderer=new T.WebGLRenderer({canvas:webgl,alpha:true,antialias:true})}catch{return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,100);camera.position.z=9;
+  const group=new T.Group();scene.add(group);
+  for(let j=0;j<5;j++){let points=[];for(let i=0;i<=60;i++){let x=-8+16*i/60;points.push(new T.Vector3(x,Math.sin(x*.65+j*.65)*.3+j*.15-.55,Math.cos(x*.5+j*.4)*.5))}let geo=new T.BufferGeometry().setFromPoints(points);let mat=new T.LineBasicMaterial({color:0xd8a17b,transparent:true,opacity:.52});group.add(new T.Line(geo,mat))}
+  function size(){const rect=container.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(rect.height,1);camera.updateProjectionMatrix()}
+  fallbackResize.disconnect();cv.replaceWith(webgl);new ResizeObserver(size).observe(container);size();
+  let frame=0;function tick(){if(document.hidden){requestAnimationFrame(tick);return}frame++;group.rotation.x=Math.sin(frame*.012)*.2;group.rotation.y=Math.sin(frame*.007)*.08;renderer.render(scene,camera);requestAnimationFrame(tick)}tick();
+ }).catch(()=>{/* Proven CSS/Canvas fallback remains available without WebGL. */});
+}
+const requestedCase=Number(new URLSearchParams(location.search).get("case"));
+execute(Number.isInteger(requestedCase)&&requestedCase>=1&&requestedCase<=7?requestedCase-1:0);
+</script>
+</body>
+</html>
