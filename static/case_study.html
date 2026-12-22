@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>WEMATCH — Recommendation intelligence</title>
+<title>WEMATCH | Case study</title>
 <style>
 :root{--bg:#111110;--surface:#191918;--raised:#20201e;--line:#33332f;--line2:#45433e;--ink:#f2f0eb;--muted:#b0ada6;--quiet:#85827c;--accent:#ee9b73;--accent2:#f3b390;--warm:#c7ab91;--blue:#a5bde2;--bad:#ed9b96;--good:#c8d4ae;--radius:15px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:#48463f var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.1px}button,input,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.4}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button{color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-weight:600}button:hover:not(:disabled){border-color:#68645c;background:#292822}button.primary{background:var(--accent);border-color:var(--accent);color:#17120f}button.primary:hover:not(:disabled){background:var(--accent2)}button.subtle{background:none}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:650;line-height:1.16;letter-spacing:-.55px}h1{font-size:clamp(28px,3.2vw,49px);letter-spacing:-2px;max-width:800px}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:15px}small,.small{font-size:12px;color:var(--muted)}.mono{font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}.muted{color:var(--muted)}.quiet{color:var(--quiet)}.caps{font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:1.45px;color:var(--muted)}.skip{position:fixed;top:-80px;left:20px;background:var(--accent);color:#000;padding:12px;z-index:100}.skip:focus{top:10px}
@@ -41,7 +41,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;l
 <a class="skip" href="#workspace">Skip to results</a>
 <header class="top">
   <a href="/" class="brand" aria-label="WEMATCH home"><i class="brand-mark" aria-hidden="true"></i>wematch<span>.</span></a>
-  <span class="top-center">Recommendation reliability / Engineering demonstration</span>
+  <span class="top-center">Case study</span>
   <div class="top-right"><a href="/presentation">Decision replay</a><button id="evidence-toggle" type="button">Source library</button><button id="about-toggle" type="button">About</button></div>
 </header>
 <div class="shell">
@@ -55,7 +55,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;l
     </section>
     <div class="side-divider"></div>
     <nav class="case-nav" aria-label="Case study questions" id="case-nav"></nav>
-    <div class="sidebar-foot">Independent prototype complementing an AI career agent. Recorded questions and reviewed job captures, not an official integration.</div>
+    <div class="sidebar-foot">Facts a listing doesn't state stay unknown. They're never filled in.</div>
   </aside>
   <main id="workspace" class="workspace">
     <section class="heading"><div><div class="caps" id="case-type">Responsibility evidence</div><h1 id="case-title">A title isn't a job description.</h1><p class="sub" id="case-sub">Inspect the evidence behind each recommendation.</p></div><div class="case-position"><strong id="case-number">01</strong> / 07<div class="progress" id="progress" aria-hidden="true"></div></div></section>
@@ -70,7 +70,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;l
       <div class="result" id="result" aria-live="polite"><div class="loading"><div><div class="ring"></div>Executing the case study…<p class="small">A sleeping free service may take a moment.</p></div></div></div>
       <div class="run-footer"><span id="run-state" role="status"><i class="live-dot"></i> Connecting to backend</span><span class="mono" id="engine-name">GET /api/case-study</span></div>
     </section>
-    <div class="bottom"><p class="small" id="scope">The public demonstration uses deterministic checks and bounded evidence. It does not call Elip or a cloud LLM.</p><div class="bottom-actions"><button id="previous" type="button" disabled>← Previous</button><button id="next" type="button" class="primary">Next case →</button></div></div>
+    <div class="bottom"><p class="small" id="scope">Same rule engine as the API. No model calls on this page.</p><div class="bottom-actions"><button id="previous" type="button" disabled>← Previous</button><button id="next" type="button" class="primary">Next case →</button></div></div>
     <div class="secondary-links"><a href="/presentation">Open original decision replay</a><a href="#workspace" id="rerun">Re-run selected case</a></div>
   </main>
 </div>
@@ -134,7 +134,7 @@ function rankings(t){
   }
   board.append(col);
  }
- root.append(board,make("p","result-caption",idx===3?"Hypothetical query only. An unchanged ranking is a valid measured outcome; no skill is added to a candidate profile.":"This is a reproducible WEMATCH lexical ranking experiment, not a reconstruction of Elip's internal ranker."));
+ root.append(board,make("p","result-caption",idx===3?"Hypothetical query only. An unchanged ranking is a valid measured outcome; no skill is added to a candidate profile.":"This is a reproducible WEMATCH lexical ranking experiment, not a reconstruction of the host agent's internal ranker."));
  return root
 }
 function floorControls(){
@@ -233,33 +233,19 @@ $("rerun").addEventListener("click",e=>{e.preventDefault();execute(idx)});
 $("drawer-close").addEventListener("click",()=>$("drawer").close());
 $("drawer").addEventListener("click",e=>{if(e.target===$("drawer"))$("drawer").close()});
 $("inspect-toggle").addEventListener("click",()=>{if(!data)return;const t=data.turns[idx],d=make("div");
- d.append(make("p","muted","Browser round trip: "+elapsed+" ms. The backend executes the bounded case-study request; the workflow strip is schematic, not per-stage timing."));
+ d.append(make("p","muted","Browser round trip: "+elapsed+" ms. The strip above is a diagram, not per-stage timing."));
  const req=make("pre","", "GET /api/case-study?research="+research+"&engineering="+engineering);
  d.append(req,blockJson({captured:data.captured,floors:data.floors,turn:t}));createDialog("Request & response",d)});
 $("evidence-toggle").addEventListener("click",()=>{const d=make("div");d.append(make("p","muted","Reviewed public listing captures, not live availability. "+(data?"Captured "+data.captured+".":"Run a case to load evidence.")));for(const r of data?.sources||[])d.append(linkedSources(r));createDialog("Reviewed source library",d)});
-$("about-toggle").addEventListener("click",()=>{const d=make("div");d.append(make("p","muted","WEMATCH is an independently built recommendation reliability layer that preserves an existing agent's retrieval and ranking, adding auditable decisions and revalidation."));
- const blocks=[["Hosted execution","FastAPI, deterministic policy checks, lexical cosine ranking and SQLite-controlled replay. Data comes from recorded interactions and reviewed source captures. No live Elip access or market-wide search."],["Local experiments","Qwen 2.5 3B and compact structured outputs: 4/24 → 13/24 exact matches on the same controlled semantic development examples. This was not an independent production evaluation. MiniLM semantic retrieval is implemented locally; the public ranking here is lexical."],["Architecture","Conversation → intent or reviewed facts → policy / retrieval / ranking → evidence-backed output. The local model interprets language; conventional software enforces approved rules."],["Evidence and limitations","The original eight deterministic fact development cases all matched gold labels. No claim of general accuracy, verified live application availability, or an integration with Elip's infrastructure."]];
+$("about-toggle").addEventListener("click",()=>{const d=make("div");d.append(make("p","muted","WEMATCH is a decision layer that runs after an agent's own search and ranking. It keeps the agent's order and adds a decision, a reason and a next step for every pick."));
+ const blocks=[["Hosted execution","FastAPI, deterministic policy checks, lexical cosine ranking and SQLite-controlled replay. Data comes from recorded interactions and reviewed source captures. No live host-agent access or market-wide search."],["Local experiments","Qwen 2.5 3B went from 4/24 to 13/24 exact matches on my own test cases after I reworked the schema. Better, but not good enough to change anyone's preferences without approval. MiniLM retrieval runs locally; ranking on this page is lexical."],["Architecture","Conversation → intent or reviewed facts → policy / retrieval / ranking → evidence-backed output. The local model interprets language; conventional software enforces approved rules."],["Evidence and limitations","The fact parser gets all eight of my fact cases right, but I wrote it with those cases in front of me. A listing that loads is never taken as proof that applications are open."]];
  for(const [heading,copy] of blocks){const box=make("div","source-box");box.append(make("h3","",heading),make("p","",copy));d.append(box)}
  createDialog("About this demonstration",d)});
 /* A bundled, pinned GSAP enhancement. Native Web Animations are the offline fallback. */
 const gs=document.createElement("script");gs.src="/case-assets/gsap.min.js";gs.async=true;document.head.append(gs);
-/* The workflow uses an unobtrusive 3D data path when WebGL and Three.js are available.
-   It is purely schematic; never encodes fabricated backend timings or stages. */
 const cv=$("flow-canvas"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function drawFallback(){const context=cv.getContext("2d");if(!context)return;const rect=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(rect.width*devicePixelRatio));cv.height=Math.max(1,Math.round(rect.height*devicePixelRatio));context.scale(devicePixelRatio,devicePixelRatio);context.strokeStyle="#a87e5f";context.lineWidth=.7;for(let j=0;j<5;j++){context.beginPath();for(let i=0;i<=48;i++){const x=rect.width*i/48,y=rect.height*.65+Math.sin(i*.19+j*.55)*10+j*5; if(i===0)context.moveTo(x,y);else context.lineTo(x,y)}context.stroke()}}
 drawFallback();let fallbackResize=new ResizeObserver(drawFallback);fallbackResize.observe(cv);
-if(!reduce){
- import("/case-assets/three.module.min.js").then(T=>{
-  const container=$("flow");const webgl=document.createElement("canvas");webgl.className="flow-canvas";webgl.setAttribute("aria-hidden","true");
-  let renderer;try{renderer=new T.WebGLRenderer({canvas:webgl,alpha:true,antialias:true})}catch{return}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,100);camera.position.z=9;
-  const group=new T.Group();scene.add(group);
-  for(let j=0;j<5;j++){let points=[];for(let i=0;i<=60;i++){let x=-8+16*i/60;points.push(new T.Vector3(x,Math.sin(x*.65+j*.65)*.3+j*.15-.55,Math.cos(x*.5+j*.4)*.5))}let geo=new T.BufferGeometry().setFromPoints(points);let mat=new T.LineBasicMaterial({color:0xd8a17b,transparent:true,opacity:.52});group.add(new T.Line(geo,mat))}
-  function size(){const rect=container.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(rect.height,1);camera.updateProjectionMatrix()}
-  fallbackResize.disconnect();cv.replaceWith(webgl);new ResizeObserver(size).observe(container);size();
-  let frame=0;function tick(){if(document.hidden){requestAnimationFrame(tick);return}frame++;group.rotation.x=Math.sin(frame*.012)*.2;group.rotation.y=Math.sin(frame*.007)*.08;renderer.render(scene,camera);requestAnimationFrame(tick)}tick();
- }).catch(()=>{/* Proven CSS/Canvas fallback remains available without WebGL. */});
-}
 const requestedCase=Number(new URLSearchParams(location.search).get("case"));
 execute(Number.isInteger(requestedCase)&&requestedCase>=1&&requestedCase<=7?requestedCase-1:0);
 </script>

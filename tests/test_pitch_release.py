@@ -28,9 +28,9 @@ def test_case_study_presentation_assets():
     with TestClient(app) as client:
         html = client.get("/case-study")
         assert html.status_code == 200
-        assert "Recommendation intelligence" in html.text
+        assert "WEMATCH | Case study" in html.text
         assert "/api/case-study?" in html.text
-        for name in ("gsap.min.js", "three.module.min.js"):
+        for name in ("gsap.min.js",):
             response = client.get(f"/case-assets/{name}")
             assert response.status_code == 200
             assert response.headers["content-type"].startswith("application/javascript")
@@ -42,9 +42,10 @@ def test_homepage_and_typography_assets():
     with TestClient(app) as client:
         home = client.get("/", follow_redirects=False)
         assert home.status_code == 200
-        assert "Job matches," in home.text
+        assert "WEMATCH decides" in home.text
         assert 'href="/case-study"' in home.text
-        assert "/api/case-study?" in home.text
+        assert "/v1/evaluate" in home.text and 'href="/docs"' in home.text
+        assert client.get("/docs").status_code == 200
         for name in ("inter.woff2", "instrument-sans.woff2"):
             response = client.get(f"/case-assets/{name}")
             assert response.status_code == 200

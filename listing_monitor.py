@@ -1,6 +1,6 @@
 """Opt-in Greenhouse polling worker. Never interprets missing pages as closure.
 New source text invalidates prior approval via an unreviewed ledger snapshot.
-Run only against explicitly registered public sources. No Elip scraping.
+Run only against explicitly registered public sources. No host-agent scraping.
 """
 import argparse, hashlib, html, json, re, sqlite3, time
 from datetime import datetime, timezone

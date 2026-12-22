@@ -1,5 +1,5 @@
 {
-  "scope": "Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not Elip A/B test.",
+  "scope": "Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not a host-agent A/B test.",
   "transitions": [
     {
       "case": "applied",
@@ -297,7 +297,7 @@
     }
   },
   "limitations": [
-    "Synthetic controlled replay; no access to Elip internals or live listings.",
+    "Synthetic controlled replay; no access to host-agent internals or live listings.",
     "Live Qwen semantic interpretation remains imperfect; reviewed data is used in this demo.",
     "Monitoring uses mocked Greenhouse responses here; no public write endpoints, live discovery or notification delivery."
   ]

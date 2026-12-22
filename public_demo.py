@@ -26,7 +26,7 @@ def replay():
         s=snap.model_copy(update={'text':snap.text+'. '+correction,'observed_at':datetime.now(timezone.utc).isoformat()})
         engine.approve_evidence(key,s,duties,True)
         latest=engine.rank('demo',datetime.now(timezone.utc)); guarded=next(x for x in latest['results'] if x['vacancy']==r['vacancy'])
-        return {'scope':result['scope'],'transitions':result['transitions'],'before':result['before']['counts'],'after':result['after']['counts'],'correct':result['correct'],'total':result['total'], 'guard':{'before':r['state'],'after':guarded['state'],'new_text':correction,'trace':guarded['sources'][0]['evidence_guard']},'extended':extended_replay(),'limitations':['Synthetic controlled replay; no access to Elip internals or live listings.','Live Qwen semantic interpretation remains imperfect; reviewed data is used in this demo.','Monitoring uses mocked Greenhouse responses here; no public write endpoints, live discovery or notification delivery.']}
+        return {'scope':result['scope'],'transitions':result['transitions'],'before':result['before']['counts'],'after':result['after']['counts'],'correct':result['correct'],'total':result['total'], 'guard':{'before':r['state'],'after':guarded['state'],'new_text':correction,'trace':guarded['sources'][0]['evidence_guard']},'extended':extended_replay(),'limitations':['Synthetic controlled replay; no access to host-agent internals or live listings.','Live Qwen semantic interpretation remains imperfect; reviewed data is used in this demo.','Monitoring uses mocked Greenhouse responses here; no public write endpoints, live discovery or notification delivery.']}
 
 @app.get('/')
 def page(): return FileResponse(ROOT/'static/delivery.html')

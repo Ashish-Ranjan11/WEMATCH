@@ -1,4 +1,4 @@
-"""Controlled end-to-end exercise. No live Elip or employer claims."""
+"""Controlled end-to-end exercise. No live host-agent or employer claims."""
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -35,7 +35,7 @@ def exercise(path):
     b={r['vacancy']:r['state'] for r in before['results']}; a={r['vacancy']:r['state'] for r in after['results']}
     expected={'applied':'suppressed','sales':'suppressed','research':'eligible','paycut':'excluded','unknown':'verify','dispute':'verify'}
     transitions=[{'case':key,'before':b[vid],'after':a[vid],'expected':expected[key],'correct':a[vid]==expected[key]} for vid,key in keys.items()]
-    return {'scope':'Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not Elip A/B test.','before':before,'after':after,'transitions':transitions,'correct':sum(x['correct'] for x in transitions),'total':len(transitions)}
+    return {'scope':'Six synthetic canonical vacancies, eight source listings. Before and after persisted changes, not a host-agent A/B test.','before':before,'after':after,'transitions':transitions,'correct':sum(x['correct'] for x in transitions),'total':len(transitions)}
 if __name__=='__main__':
     with TemporaryDirectory() as d:result=exercise(d)
     Path('data/operational_results.json').write_text(json.dumps(result,indent=2));print(json.dumps({'transitions':result['transitions'],'before':result['before']['counts'],'after':result['after']['counts'],'correct':result['correct']},indent=2))

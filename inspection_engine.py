@@ -1,5 +1,5 @@
 """WEMATCH incident inspection: proposed policy edits and claim-level replay.
-No access to Elip internals. Model output is untrusted, never auto-applied.
+No access to host-agent internals. Model output is untrusted, never auto-applied.
 """
 from hashlib import sha256
 import json, os

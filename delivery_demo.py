@@ -40,7 +40,7 @@ def execute(path, controls:Controls):
     # Reopen the persistent databases before evaluating the identical host batch.
     e=Operational(*(Path(path)/f'{x}.sqlite' for x in ('identity','feedback','history','reviews')))
     after=review(e,batch,now())
-    return {'scope':'Synthetic host picks; not an Elip production test. All policy actions are explicitly selected demo approvals. No live model inference.', 'controls':controls.model_dump(),'before':before,'after':after,'config_history':e.config_history('demo'),'feedback_history':e.feedback.history('demo'),'lifecycle_history':e.identity.events('demo',reg['r101']['vacancy']),'monitor':extended_replay()['monitor']}
+    return {'scope':'Synthetic host picks; not a host-agent production test. All policy actions are explicitly selected demo approvals. No live model inference.', 'controls':controls.model_dump(),'before':before,'after':after,'config_history':e.config_history('demo'),'feedback_history':e.feedback.history('demo'),'lifecycle_history':e.identity.events('demo',reg['r101']['vacancy']),'monitor':extended_replay()['monitor']}
 
 def run(controls:Controls):
     with TemporaryDirectory() as path:return execute(path,controls)

@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('#auditfindings').textContent.includes('contradicted')")
     assert 'BLOCK' in page.locator('#auditfindings').inner_text()
     page.locator('#publicrun').click()
-    page.wait_for_function("document.querySelector('#publicfindings').textContent.includes('Elip')")
+    page.wait_for_function("document.querySelector('#publicfindings').textContent.includes('the host agent')")
     assert page.locator('#publicfindings a').count()==4
     page.locator('#pin').click()
     page.locator('[data-preset=us]').click()

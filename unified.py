@@ -1,4 +1,4 @@
-"""Integrated, isolated replay of observed Elip limitations and synthetic repairs.
+"""Integrated, isolated replay of observed host-agent limitations and synthetic repairs.
 No production data, live hiring claims or unapproved changes to user state.
 """
 from pathlib import Path
@@ -53,4 +53,4 @@ def run_demo(research_floor=10000, software_floor=20000):
         # Retain both pay claims from separate constructed sources, not an invented historical observation.
         c=temporal['pairs'][0]; a=Snapshot.model_validate(c['old']); b=Snapshot.model_validate({**c['new'],'source':'Synthetic independent portal B'})
         dispute=compare_sources(a,b,True)
-        return {'scope':'Transcript-derived facts and clearly labelled synthetic events. Recorded proposals; no live Elip or LLM access.','floors':floors.model_dump(),'jobs':rows,'audit':audit,'original_explanation':case['explanation'],'lifecycle':lifecycle,'ranking':[{'title':r['title'],'state':r['state'],'reason':r['reason']} for r in ranked],'history':rules['history'],'changes':changes,'dispute':dispute}
+        return {'scope':'Transcript-derived facts and clearly labelled synthetic events. Recorded proposals; no live host-agent or LLM access.','floors':floors.model_dump(),'jobs':rows,'audit':audit,'original_explanation':case['explanation'],'lifecycle':lifecycle,'ranking':[{'title':r['title'],'state':r['state'],'reason':r['reason']} for r in ranked],'history':rules['history'],'changes':changes,'dispute':dispute}

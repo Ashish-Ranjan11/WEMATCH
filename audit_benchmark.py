@@ -30,8 +30,8 @@ def run():
     simulated=[{'id':'ml-us','claims':[{'field':'remote_countries','value':['IN']}]},{'id':'ml-unknown','claims':[{'field':'remote_countries','value':['IN']}]},{'id':'ml-in','claims':[{'field':'paid','value':True}]},{'id':'not-in-snapshot'}]
     audit=audit_output(P,JOBS,simulated)
     pub=json.loads((ROOT/'data/public_jobs.json').read_text())
-    pub_expected={'elip':'verify','orangewood':'excluded','runanywhere':'verify','unbound':'excluded'}
+    pub_expected={'orangewood':'excluded','runanywhere':'verify','unbound':'excluded'}
     pub_actual={r['id']:r['decision'] for r in rank(P,pub)}
-    return {'synthetic_combinations':cases,'decision_mismatches':mismatches,'unsafe_auto_recommendations':unsafe,'runtime_ms':round(elapsed,2),'controlled_relevance':{'lexical':rank_metrics([r['id'] for r in base],gold),'audited':rank_metrics(selected,gold)},'simulated_external_output_audit':audit,'public_source_pilot':{'expected':pub_expected,'actual':pub_actual,'matches':sum(pub_expected[k]==v for k,v in pub_actual.items()),'count':len(pub)},'limitations':'Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or Elip output used.'}
+    return {'synthetic_combinations':cases,'decision_mismatches':mismatches,'unsafe_auto_recommendations':unsafe,'runtime_ms':round(elapsed,2),'controlled_relevance':{'lexical':rank_metrics([r['id'] for r in base],gold),'audited':rank_metrics(selected,gold)},'simulated_external_output_audit':audit,'public_source_pilot':{'expected':pub_expected,'actual':pub_actual,'matches':sum(pub_expected[k]==v for k,v in pub_actual.items()),'count':len(pub)},'limitations':'Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or host-agent output used.'}
 if __name__=='__main__':
     result=run(); (ROOT/'data/audit_results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='simulated_external_output_audit'},indent=2))

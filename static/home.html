@@ -4,137 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141413">
-<title>WEMATCH — Recommendation reliability</title>
+<title>WEMATCH | Decision layer for AI job agents</title>
+<meta name="description" content="A decision layer any AI job agent can call before it shows a pick: durable candidate policy, evidence-checked decisions and ranked verification steps. REST and MCP.">
 <style>
 @font-face{font-family:Inter;src:url('/case-assets/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:Instrument;src:url('/case-assets/instrument-sans.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
 :root{--ink:#f3f1ed;--sub:#b5b1ac;--dim:#878580;--bg:#141413;--panel:#1b1b1a;--line:#363532;--accent:#f1a682;--accent-dark:#392921;--heading:Instrument,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:#45413d var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--body);-webkit-font-smoothing:antialiased}button,input,a{font:inherit}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{cursor:pointer}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--heading);font-weight:550}h1{font-size:clamp(48px,5.65vw,92px);line-height:.99;letter-spacing:-.057em}h2{font-size:clamp(28px,3.2vw,44px);line-height:1.14;letter-spacing:-.037em}.wrap{max-width:1512px;margin:0 auto;padding-inline:clamp(24px,5.4vw,82px)}.top{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative}.brand{display:flex;align-items:center;gap:12px;font-family:var(--heading);font-size:25px;font-weight:650;letter-spacing:-1.5px}.brand-mark{position:relative;width:29px;height:29px;display:block}.brand-mark:before,.brand-mark:after{content:"";position:absolute;top:4px;left:3px;width:15px;height:20px;border:1.6px solid var(--accent);border-radius:4px;transform:rotate(-24deg)}.brand-mark:after{left:12px;transform:rotate(24deg);border-color:#e8e5de}.brand .dot{color:var(--accent);margin-left:0}.nav{display:flex;align-items:center;gap:28px;font-size:13px;color:var(--sub)}.nav a:hover{color:var(--ink)}.nav .nav-cta{border:1px solid #56524c;padding:10px 15px;border-radius:7px;color:var(--ink)}.nav .nav-cta:hover{background:#242320;border-color:#8c7f73}.hero{min-height:calc(100svh - 88px);padding-block:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:35px}.hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);gap:clamp(26px,4vw,68px);align-items:center}.hero-copy{min-width:0;position:relative}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:23px}.eyebrow:before{content:"";width:19px;height:1px;background:var(--accent)}.hero-copy h1 .line{display:block;overflow:hidden;padding-bottom:.085em;margin-bottom:-.085em}.hero-copy h1 .line span{display:block}.hero-copy h1 .highlight{color:var(--accent)}.hero-copy .description{font-size:clamp(15px,1.35vw,18px);line-height:1.65;color:var(--sub);max-width:480px;margin-top:26px;font-weight:400}.hero-actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:32px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:22px;background:var(--accent);color:#251a15;border:1px solid var(--accent);border-radius:8px;padding:15px 19px;font-weight:650;font-size:14px;transition:background .18s,transform .18s}.primary:hover{background:#ffc5a7;transform:translateY(-2px)}.arrow{width:15px;height:15px;position:relative;display:inline-block;flex:none}.arrow:before{content:"";position:absolute;left:0;top:7px;width:14px;height:1.5px;background:currentColor}.arrow:after{content:"";position:absolute;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;right:0;top:3.5px;transform:rotate(45deg)}.textlink{font-size:13px;color:var(--sub);padding:8px 0;border-bottom:1px solid transparent}.textlink:hover{border-color:var(--accent);color:var(--ink)}.context-note{font-size:11px;line-height:1.6;color:var(--dim);max-width:450px;margin-top:21px}
-.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #403d38;border-radius:20px;min-width:0;background:radial-gradient(ellipse at 52% 27%,#51382a61,transparent 52%),linear-gradient(145deg,#20201e,#161615 72%);box-shadow:0 28px 60px #0003}.stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(black,transparent 85%);pointer-events:none}.stage-head{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:19px 21px 0;position:relative;z-index:2}.stage-head .title{font-family:var(--heading);font-size:17px;font-weight:550;letter-spacing:-.35px}.stage-head .sub{font-size:11px;color:var(--dim);margin-top:3px}.status{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--sub);white-space:nowrap;margin-top:5px}.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 11px #f1a68255}.status.error .status-dot{background:#f0a6a0}.visual{position:relative;min-height:250px;height:clamp(225px,22vw,300px);display:grid;place-items:center;overflow:hidden}.visual canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.visual-fallback{position:absolute;width:220px;height:220px;border:1px solid #b97b5077;border-radius:50%;transform:rotateX(58deg) rotateZ(-24deg);box-shadow:0 0 65px #eb9c7022,inset 0 0 35px #eda57918;transition:opacity .4s}.visual-fallback:before,.visual-fallback:after{content:"";position:absolute;inset:18px;border:1px solid #dcb29255;border-radius:50%}.visual-fallback:after{inset:54px;border-color:#fad1b488;background:#cb87541a}.stage.webgl .visual-fallback{opacity:0}.pipeline{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:8px;padding:15px 16px 25px;z-index:1;pointer-events:none}.pipe{display:grid;justify-items:center;text-align:center;gap:6px;align-self:end;padding-bottom:2px}.pipe:nth-child(2){align-self:start;padding-top:13px}.pipe small{color:#c6b5a8;font-size:10px}.pipe b{font-size:11px;font-weight:550;border:1px solid #72605470;background:#24201ddd;backdrop-filter:blur(9px);border-radius:6px;padding:4px 8px;color:#f0e8e0;max-width:100%}.pipe:nth-child(2) b{border-color:#a77b59;color:#ffd8c0;background:#35291fdd}.schematic{position:absolute;bottom:8px;left:17px;font-size:9px;color:#82776e;z-index:2}.preview{margin:0 15px 15px;padding:14px 15px 12px;background:#171716ed;border:1px solid #45413b;border-radius:13px;box-shadow:0 14px 28px #0003;position:relative;z-index:2}.preview-tabs{display:flex;gap:5px;margin-bottom:15px;border-bottom:1px solid #35332f;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}.preview-tabs::-webkit-scrollbar{display:none}.preview-tab{font-size:11px;color:var(--dim);background:none;border:1px solid transparent;white-space:nowrap;padding:6px 10px;border-radius:6px;font-weight:500}.preview-tab[aria-selected=true]{color:var(--ink);background:#292724;border-color:#50463c}.preview-tab:hover{color:var(--ink)}.preview-body{min-height:124px}.preview-kicker{font-size:11px;color:var(--dim);font-weight:500}.preview-title{font-size:16px;letter-spacing:-.25px;margin-top:5px;font-weight:550}.preview-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid #302f2c;font-size:12px;align-items:center}.preview-row:last-child{border-bottom:0;padding-bottom:2px}.preview-row strong{font-weight:500;color:var(--ink);overflow-wrap:anywhere}.preview-row small{color:var(--dim);font-size:10px;display:block;line-height:1.4;margin-top:2px}.outcome{border-radius:5px;font-size:10px;padding:4px 7px;color:#efc1a7;background:#3a2b22;border:1px solid #624b3b;white-space:nowrap}.outcome.neutral{background:#2b2a28;color:#d5d3ce;border-color:#484641}.outcome.negative{background:#392925;color:#f1b4a9;border-color:#68453e}.preview-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid #35332f;margin-top:9px;font-size:10px;color:var(--dim)}.preview-footer a{color:var(--accent);font-size:11px;font-weight:550}.preview-footer a:hover{text-decoration:underline}.loading{min-height:124px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim)}.loading .spinner{width:13px;height:13px;border:1.5px solid #473c33;border-top-color:#f1a682;border-radius:50%;animation:spin .9s linear infinite;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.retry{color:var(--accent);background:transparent;border:1px solid #654c3e;border-radius:5px;margin-left:8px;padding:5px 8px;font-size:11px}.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:19px;color:var(--sub);font-size:12px}.foot-label{font-size:11px;font-weight:500;color:var(--dim)}.proof{display:flex;gap:25px;align-items:center}.proof strong{font-size:20px;color:var(--ink);font-weight:550;letter-spacing:-.7px}.proof .proof-item{display:flex;align-items:center;gap:8px}.proof .proof-item+p{font-size:11px}.proof .proof-item span{font-size:11px;color:var(--sub);max-width:125px;line-height:1.35}
+.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #403d38;border-radius:20px;min-width:0;background:#1a1a19}.stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(black,transparent 85%);pointer-events:none}.stage-head{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:19px 21px 16px;position:relative;z-index:2}.stage-head .title{font-family:var(--heading);font-size:17px;font-weight:550;letter-spacing:-.35px}.stage-head .sub{font-size:11px;color:var(--dim);margin-top:3px}.status{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--sub);white-space:nowrap;margin-top:5px}.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}.status.error .status-dot{background:#f0a6a0}.visual{position:relative;min-height:250px;height:clamp(225px,22vw,300px);display:grid;place-items:center;overflow:hidden}.visual canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.visual-fallback{position:absolute;width:220px;height:220px;border:1px solid #b97b5077;border-radius:50%;transform:rotateX(58deg) rotateZ(-24deg);box-shadow:0 0 65px #eb9c7022,inset 0 0 35px #eda57918;transition:opacity .4s}.visual-fallback:before,.visual-fallback:after{content:"";position:absolute;inset:18px;border:1px solid #dcb29255;border-radius:50%}.visual-fallback:after{inset:54px;border-color:#fad1b488;background:#cb87541a}.stage.webgl .visual-fallback{opacity:0}.pipeline{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:8px;padding:15px 16px 25px;z-index:1;pointer-events:none}.pipe{display:grid;justify-items:center;text-align:center;gap:6px;align-self:end;padding-bottom:2px}.pipe:nth-child(2){align-self:start;padding-top:13px}.pipe small{color:#c6b5a8;font-size:10px}.pipe b{font-size:11px;font-weight:550;border:1px solid #72605470;background:#24201ddd;backdrop-filter:blur(9px);border-radius:6px;padding:4px 8px;color:#f0e8e0;max-width:100%}.pipe:nth-child(2) b{border-color:#a77b59;color:#ffd8c0;background:#35291fdd}.schematic{position:absolute;bottom:8px;left:17px;font-size:9px;color:#82776e;z-index:2}.preview{margin:0 15px 15px;padding:14px 15px 12px;background:#171716ed;border:1px solid #45413b;border-radius:13px;box-shadow:0 14px 28px #0003;position:relative;z-index:2}.preview-tabs{display:flex;gap:5px;margin-bottom:15px;border-bottom:1px solid #35332f;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}.preview-tabs::-webkit-scrollbar{display:none}.preview-tab{font-size:11px;color:var(--dim);background:none;border:1px solid transparent;white-space:nowrap;padding:6px 10px;border-radius:6px;font-weight:500}.preview-tab[aria-selected=true]{color:var(--ink);background:#292724;border-color:#50463c}.preview-tab:hover{color:var(--ink)}.preview-body{min-height:124px}.preview-kicker{font-size:11px;color:var(--dim);font-weight:500}.preview-title{font-size:16px;letter-spacing:-.25px;margin-top:5px;font-weight:550}.preview-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid #302f2c;font-size:12px;align-items:center}.preview-row:last-child{border-bottom:0;padding-bottom:2px}.preview-row strong{font-weight:500;color:var(--ink);overflow-wrap:anywhere}.preview-row small{color:var(--dim);font-size:10px;display:block;line-height:1.4;margin-top:2px}.outcome{border-radius:5px;font-size:10px;padding:4px 7px;color:#efc1a7;background:#3a2b22;border:1px solid #624b3b;white-space:nowrap}.outcome.neutral{background:#2b2a28;color:#d5d3ce;border-color:#484641}.outcome.negative{background:#392925;color:#f1b4a9;border-color:#68453e}.preview-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid #35332f;margin-top:9px;font-size:10px;color:var(--dim)}.preview-footer a{color:var(--accent);font-size:11px;font-weight:550}.preview-footer a:hover{text-decoration:underline}.loading{min-height:124px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim)}.loading .spinner{width:13px;height:13px;border:1.5px solid #473c33;border-top-color:#f1a682;border-radius:50%;animation:spin .9s linear infinite;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.retry{color:var(--accent);background:transparent;border:1px solid #654c3e;border-radius:5px;margin-left:8px;padding:5px 8px;font-size:11px}.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:19px;color:var(--sub);font-size:12px}.foot-label{font-size:11px;font-weight:500;color:var(--dim)}.proof{display:flex;gap:25px;align-items:center}.proof strong{font-size:20px;color:var(--ink);font-weight:550;letter-spacing:-.7px}.proof .proof-item{display:flex;align-items:center;gap:8px}.proof .proof-item+p{font-size:11px}.proof .proof-item span{font-size:11px;color:var(--sub);max-width:125px;line-height:1.35}
 .approach{padding-block:70px 82px;border-top:1px solid var(--line);background:#181817}.approach-head{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;margin-bottom:34px}.approach-head p{font-size:14px;color:var(--sub);max-width:420px;justify-self:end}.architecture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.arch-card{padding:26px 23px 25px;min-width:0}.arch-card:first-child{padding-left:0}.arch-card:last-child{padding-right:0}.arch-card:not(:last-child){border-right:1px solid var(--line)}.arch-card .label{color:var(--accent);font-size:11px;font-weight:550}.arch-card h3{font-size:21px;letter-spacing:-.6px;margin:9px 0}.arch-card p{font-size:13px;line-height:1.65;color:var(--sub)}.arch-card .stack{margin-top:15px;font-size:11px;color:var(--dim)}.scope{margin-top:18px;font-size:11px;color:var(--dim);max-width:780px;line-height:1.65}.footer{padding-block:25px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--dim);font-size:11px}.footer a{color:var(--sub)}.footer a:hover{color:var(--accent)}
 @media(max-width:980px){.hero{min-height:auto;padding-block:30px 35px}.hero-grid{grid-template-columns:1fr;gap:34px}.hero-copy h1{font-size:clamp(54px,9vw,80px)}.hero-copy h1 .line{display:block}.hero-copy .description{max-width:630px}.stage{max-width:100%}.visual{height:270px}.hero-foot{flex-wrap:wrap;gap:12px}.proof{gap:20px}.approach{padding-block:45px}.approach-head{grid-template-columns:1fr}.approach-head p{justify-self:start}.nav{gap:15px}}
 @media(max-width:540px){.wrap{padding-inline:19px}.top{height:68px;gap:9px}.brand{font-size:22px;gap:8px}.brand-mark{width:28px}.nav{gap:9px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{font-size:11px;padding:8px 10px}.hero{padding-block:22px 27px;gap:25px}.hero-grid{gap:27px}.eyebrow{font-size:11px;margin-bottom:15px}.hero-copy h1{font-size:clamp(48px,11vw,62px);letter-spacing:-.045em;line-height:1}.hero-copy .description{margin-top:19px;font-size:14px}.hero-actions{margin-top:22px;gap:13px}.primary{padding:13px 14px;font-size:12px;gap:12px}.textlink{font-size:12px}.context-note{margin-top:12px;font-size:10px}.stage{border-radius:14px}.stage-head{padding:13px 12px 0;gap:4px}.stage-head .title{font-size:14px}.stage-head .sub{font-size:10px}.status{font-size:9px;gap:4px}.visual{height:210px;min-height:210px}.visual-fallback{width:160px;height:160px}.pipeline{padding:10px 8px 24px;gap:3px}.pipe{gap:3px}.pipe small{font-size:9px}.pipe b{font-size:9px;padding:3px 4px}.preview{margin:0 8px 8px;padding:10px 9px}.preview-tabs{gap:2px;margin-bottom:11px}.preview-tab{font-size:10px;padding:5px 6px}.preview-kicker{font-size:10px}.preview-title{font-size:14px}.preview-row{font-size:11px;padding:7px 0}.preview-body{min-height:118px}.preview-footer{font-size:9px;gap:5px}.preview-footer a{font-size:10px}.proof{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:start}.proof .proof-item{display:block}.proof strong{display:block;font-size:18px}.proof .proof-item span{display:block;font-size:10px}.foot-label{font-size:10px}.approach{padding-block:30px}.approach-head{gap:10px;margin-bottom:20px}.approach-head p{font-size:13px}.architecture{grid-template-columns:1fr}.arch-card{padding:18px 0!important;border-right:0!important}.arch-card:not(:last-child){border-bottom:1px solid var(--line)}.arch-card h3{font-size:19px}.arch-card p{font-size:12px}.footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+.integrate{padding-block:70px 82px;border-top:1px solid var(--line)}.integrate-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:start;margin-top:34px}.steps{display:grid;gap:0;border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.step b{font-family:var(--heading);color:var(--accent);font-size:13px;font-weight:600}.step h3{font-size:17px;letter-spacing:-.3px;margin-bottom:4px}.step p{font-size:13px;color:var(--sub);line-height:1.6}.step code,.scope code{font-size:12px;color:#ffd8c0}.code{border:1px solid #403d38;border-radius:14px;background:#171716;overflow:hidden}.code-tabs{display:flex;gap:5px;padding:10px;border-bottom:1px solid #35332f}.code-tab{font-size:11px;color:var(--dim);background:none;border:1px solid transparent;padding:6px 10px;border-radius:6px}.code-tab[aria-selected=true]{color:var(--ink);background:#292724;border-color:#50463c}.code pre{margin:0;padding:18px 20px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e4ddd5;overflow-x:auto;white-space:pre}.code pre .k{color:#f1a682}.code pre .c{color:#7f7a73}.author{padding-block:56px 64px;border-top:1px solid var(--line);background:#181817}.author-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}.author p{color:var(--sub);max-width:620px;margin-top:12px;font-size:14px;line-height:1.65}.author-links{display:flex;gap:18px;flex-wrap:wrap}.author-links a{font-size:13px;color:var(--ink);border-bottom:1px solid #56524c;padding-bottom:3px}.author-links a:hover{border-color:var(--accent);color:var(--accent)}
+.hero-foot{padding-right:190px}
+@media(max-width:980px){.hero-foot{padding-right:0}.integrate-grid,.author-grid{grid-template-columns:1fr}.integrate{padding-block:45px}}
 </style>
-<script src="/case-assets/gsap.min.js" defer></script>
 <link rel="stylesheet" href="/assistant-assets/assistant.css">
 </head>
 <body>
 <header class="top wrap">
  <a class="brand" href="/" aria-label="WEMATCH home"><i class="brand-mark" aria-hidden="true"></i><span>wematch<span class="dot">.</span></span></a>
- <nav class="nav" aria-label="Main navigation"><a href="#approach">Approach</a><a href="/presentation">Decision replay</a><a class="nav-cta" href="/case-study">Explore case study</a></nav>
+ <nav class="nav" aria-label="Main navigation"><a href="#approach">How it works</a><a href="#integrate">Integrate</a><a href="/docs">API docs</a><a class="nav-cta" href="/case-study">Case study</a></nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="home-title">
  <div class="hero-grid">
   <div class="hero-copy">
-   <p class="eyebrow">An independent recommendation reliability prototype</p>
-   <h1 id="home-title"><span class="line"><span>Job matches,</span></span><span class="line"><span>backed by</span></span><span class="line"><span class="highlight">evidence.</span></span></h1>
-   <p class="description">An intelligence layer that turns candidate intent, reviewed job facts and persistent preferences into decisions an AI career agent can explain and re-evaluate.</p>
-   <div class="hero-actions"><a id="start-case" class="primary" href="/case-study">Explore the case study <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="#approach">How it works</a></div>
-   <p class="context-note">Built from recorded conversations and reviewed posting captures. Independent prototype; not connected to Elip's production systems.</p>
+   <p class="eyebrow">An intelligence layer for AI job agents</p>
+   <h1 id="home-title"><span class="line"><span>Agents find jobs.</span></span><span class="line"><span>WEMATCH decides</span></span><span class="line"><span class="highlight">what to send.</span></span></h1>
+   <p class="description">A decision layer any job-filtering agent calls before it shows a pick. It remembers what the candidate needs, checks every listing against evidence, never guesses a missing fact, and turns each unknown into a concrete next step.</p>
+   <div class="hero-actions"><a class="primary" href="#integrate">Plug it into your agent <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="/docs">Read the API</a></div>
+   <p class="context-note">REST at <code>/v1</code> and an MCP server at <code>/mcp</code>. The live demo runs on five reviewed internship listings.</p>
   </div>
-  <section class="stage" id="stage" aria-label="Interactive workflow preview">
-   <div class="stage-head"><div><div class="title">The decision workflow</div><p class="sub">Live computation on bounded evidence</p></div><div class="status" id="home-status" role="status"><span class="status-dot"></span><span id="status-text">Connecting</span></div></div>
-   <div class="visual" id="visual">
-    <div class="visual-fallback" aria-hidden="true"></div>
-    <div class="pipeline" aria-hidden="true"><div class="pipe"><b>Candidate intent</b><small>Goals and preferences</small></div><div class="pipe"><b>WEMATCH</b><small>Evidence &amp; policy</small></div><div class="pipe"><b>Computed outcome</b><small>Auditable decision</small></div></div>
-    <span class="schematic">Workflow illustration</span>
-   </div>
+  <section class="stage" id="stage" aria-label="Live layer output">
+   <div class="stage-head"><div><div class="title">The layer, live</div><p class="sub">POST /v1/evaluate on five reviewed listings</p></div><div class="status" id="home-status" role="status"><span class="status-dot"></span><span id="status-text">Connecting</span></div></div>
    <div class="preview">
-    <div class="preview-tabs" role="tablist" aria-label="Preview scenarios">
-     <button class="preview-tab" role="tab" type="button" id="home-tab-rank" data-index="1" aria-selected="true" aria-controls="preview-body">Career direction</button>
-     <button class="preview-tab" role="tab" type="button" id="home-tab-pay" data-index="2" aria-selected="false" aria-controls="preview-body">Compensation</button>
-     <button class="preview-tab" role="tab" type="button" id="home-tab-memory" data-index="6" aria-selected="false" aria-controls="preview-body">Memory</button>
+    <div class="preview-tabs" role="tablist" aria-label="Layer outputs">
+     <button class="preview-tab" role="tab" type="button" id="home-tab-decide" data-key="decide" aria-selected="true" aria-controls="preview-body">Decisions</button>
+     <button class="preview-tab" role="tab" type="button" id="home-tab-act" data-key="act" aria-selected="false" aria-controls="preview-body">Next actions</button>
+     <button class="preview-tab" role="tab" type="button" id="home-tab-memory" data-key="memory" aria-selected="false" aria-controls="preview-body">Memory</button>
     </div>
-    <div class="preview-body" id="preview-body" role="tabpanel" aria-labelledby="home-tab-rank" aria-live="polite"><div class="loading"><i class="spinner" aria-hidden="true"></i>Executing the case-study engine…</div></div>
-    <div class="preview-footer"><span id="preview-meta">GET /api/case-study</span><a id="preview-link" href="/case-study?case=2">Open this case <span aria-hidden="true">›</span></a></div>
+    <div class="preview-body" id="preview-body" role="tabpanel" aria-labelledby="home-tab-decide" aria-live="polite"><div class="loading"><i class="spinner" aria-hidden="true"></i>Calling the layer…</div></div>
+    <div class="preview-footer"><span id="preview-meta">POST /v1/evaluate</span><a href="/docs#/intelligence%20layer/evaluate_picks_v1_evaluate_post">Try it in the API docs <span aria-hidden="true">›</span></a></div>
    </div>
   </section>
  </div>
- <div class="hero-foot"><span class="foot-label">Working prototype · December 2026</span><div class="proof"><div class="proof-item"><strong>7</strong><span>Recorded workflow questions</span></div><div class="proof-item"><strong>220</strong><span>Automated tests passed in local build</span></div><div class="proof-item"><strong>4 → 13</strong><span>Exact semantic cases out of 24, development set</span></div></div></div>
+ <div class="hero-foot"><span class="foot-label">Independent project · December 2026</span><div class="proof"><div class="proof-item"><strong>4</strong><span>Decisions: send, verify, exclude, suppress</span></div><div class="proof-item"><strong>5</strong><span>MCP tools for any LLM agent</span></div><div class="proof-item"><strong id="test-count">250</strong><span>Automated tests</span></div></div></div>
 </section>
 <section class="approach" id="approach"><div class="wrap">
- <div class="approach-head"><h2>Language, evidence and rules.<br>Each has a different job.</h2><p>The existing agent can keep its retrieval and ranking. WEMATCH adds a decision layer that makes the outcomes inspectable.</p></div>
+ <div class="approach-head"><h2>Your agent keeps its search.<br>The layer owns the decision.</h2><p>Retrieval and ranking stay in the host agent. WEMATCH sits between its picks and the candidate, and every outcome comes with the reason and the evidence.</p></div>
  <div class="architecture">
-  <div class="arch-card"><span class="label">Understand</span><h3>Interpret what the person wants.</h3><p>Use structured language interpretation for candidate intent, responsibilities and feedback. Approve preferences before enforcing them.</p><div class="stack">Qwen 2.5 · MiniLM · Local semantic experiments</div></div>
-  <div class="arch-card"><span class="label">Decide</span><h3>Check the facts before ranking.</h3><p>Apply deterministic role policies and preserve uncertainty around compensation, availability and employer requirements.</p><div class="stack">FastAPI · Pydantic · Reviewed evidence</div></div>
-  <div class="arch-card"><span class="label">Remember</span><h3>Keep the decision accountable.</h3><p>Store the candidate's rejection and policy history. Reconcile duplicate vacancies and revalidate a changed listing.</p><div class="stack">SQLite · Canonical identity · Listing review</div></div>
+  <div class="arch-card"><span class="label">Remember</span><h3>Durable candidate policy.</h3><p>Stipend floors per role type, remote needs, interests, skills and ruled-out work survive across sessions. Rejected or applied roles are never recommended again.</p><div class="stack">Policy store · Feedback signals · SQLite</div></div>
+  <div class="arch-card"><span class="label">Decide</span><h3>Evidence before ranking.</h3><p>Hard rules exclude, missing facts become verify instead of a guess, and fit is scored with a skill ontology that reads "no ML duties" as not ML.</p><div class="stack">Deterministic policy · Ontology · Optional MiniLM</div></div>
+  <div class="arch-card"><span class="label">Act</span><h3>Unknowns become next steps.</h3><p>For every verify, the layer plans the shortest path to a send: one drafted employer message, an automatic listing re-check, or a single question for the candidate.</p><div class="stack">Ranked action plans · Drafts · Source checks</div></div>
  </div>
- <p class="scope">The hosted demonstration executes deterministic policy, lexical ranking and controlled replay against bounded evidence. Qwen and MiniLM runs are local experiments, not live cloud inference or independent production benchmarks.</p>
- <div class="hero-actions"><a class="primary" href="/case-study">Explore the seven scenarios <span class="arrow" aria-hidden="true"></span></a></div>
+ <p class="scope">The hosted demo runs deterministic policy and ontology ranking on five reviewed listings. My Qwen 2.5 and MiniLM experiments ran locally and are written up in the repo; the site itself doesn't call a model.</p>
+ <div class="hero-actions"><a class="primary" href="/case-study">See it on real conversations <span class="arrow" aria-hidden="true"></span></a></div>
+</div></section>
+<section class="integrate wrap" id="integrate">
+ <h2>Two ways in. Five minutes.</h2>
+ <div class="integrate-grid">
+  <div class="steps">
+   <div class="step"><b>01</b><div><h3>Save the candidate's policy</h3><p><code>PUT /v1/candidates/{id}/policy</code> or the <code>set_candidate_policy</code> tool. Floors, remote, interests, skills, exclusions.</p></div></div>
+   <div class="step"><b>02</b><div><h3>Evaluate picks before showing them</h3><p><code>POST /v1/evaluate</code> with your agent's picks. Show only <code>deliver</code>; label verify picks as unconfirmed.</p></div></div>
+   <div class="step"><b>03</b><div><h3>Run the next actions</h3><p>Each verify comes with a drafted employer question, a listing re-check or a candidate question, ranked by fit.</p></div></div>
+   <div class="step"><b>04</b><div><h3>Send feedback back</h3><p><code>POST /v1/feedback</code>. Rejections and applications are suppressed in every future batch.</p></div></div>
+  </div>
+  <div class="code">
+   <div class="code-tabs" role="tablist" aria-label="Integration examples"><button class="code-tab" role="tab" type="button" data-code="rest" aria-selected="true">REST</button><button class="code-tab" role="tab" type="button" data-code="mcp" aria-selected="false">MCP client</button><button class="code-tab" role="tab" type="button" data-code="out" aria-selected="false">Response</button></div>
+<pre id="code-rest"><span class="c"># Your agent's picks in, decisions out</span>
+curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/evaluate \
+  -H 'content-type: application/json' -d '{
+  <span class="k">"policy"</span>: {
+    "candidate_id": "c42", "remote_only": true,
+    "floors": {"ai_research": 15000},
+    "interests": ["ml"], "skills": ["pytorch"],
+    "excluded_topics": ["devops"]
+  },
+  <span class="k">"picks"</span>: [{
+    "id": "job-7", "title": "Acme — ML Intern",
+    "description": "Model training in PyTorch",
+    "pay": {"low": 20000, "high": 25000},
+    "remote": null
+  }]
+}'</pre>
+<pre id="code-mcp" hidden><span class="c"># any MCP client config</span>
+{
+  <span class="k">"mcpServers"</span>: {
+    "wematch": {
+      "type": "http",
+      "url": "<span id="origin-2">https://wematch-3cpm.onrender.com</span>/mcp/"
+    }
+  }
+}
+
+<span class="c"># Tools: set_candidate_policy, get_candidate_policy,
+# evaluate_recommendations, explain_decision,
+# record_feedback. Local: python mcp_server.py</span></pre>
+<pre id="code-out" hidden><span class="c"># Trimmed response</span>
+{
+  "summary": {"send": 0, "verify": 1, ...},
+  "decisions": [{
+    "id": "job-7", <span class="k">"decision": "verify"</span>,
+    "fit": ["Matches ML / AI", "Uses PyTorch"],
+    "unknowns": ["India remote permission unknown",
+                 "Current application acceptance unconfirmed"]
+  }],
+  <span class="k">"next_actions"</span>: [{
+    "opportunity_id": "job-7",
+    "steps": [{"type": "ask_employer", "draft": "Hi Acme team,
+      ... Can this role be done fully remotely from India?"},
+      {"type": "check_source", "automatable": true}]
+  }]
+}</pre>
+  </div>
+ </div>
+</section>
+<section class="author"><div class="wrap author-grid">
+ <div><p class="eyebrow">Built by</p><h2>Ashish Ranjan</h2><p>B.Tech CSE at Sikkim Manipal Institute of Technology. I built WEMATCH after using AI job agents and watching them repeat rejected roles, guess missing pay, and forget what I'd told them. So I built the part they were missing.</p></div>
+ <div class="author-links"><a href="https://github.com/Ashish-Ranjan11/WEMATCH">Source on GitHub</a><a href="/docs">API reference</a><a href="/case-study">Case study</a></div>
 </div></section>
 </main>
-<footer class="wrap footer"><span>WEMATCH — an independent engineering demonstration</span><a href="/presentation">Original decision replay</a></footer>
+<footer class="wrap footer"><span>WEMATCH · decision layer for job agents</span><a href="/presentation">Engineering replay</a></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let selected=1,serial=0,controller=null;
+let selected="decide",serial=0,sample=null;
 const tabs=[...document.querySelectorAll(".preview-tab")];
+const LABEL={send:"send",verify:"verify",excluded:"excluded",suppress:"suppressed"};
 function row(title,detail,outcome,kind=""){
  const d=el("div","preview-row"),a=el("div");a.append(el("strong","",title),el("small","",detail));d.append(a,el("span","outcome "+kind,outcome));return d
 }
-function render(t,key){
- const out=$("preview-body"),body=el("div","preview-content"),k=el("div","preview-kicker"),title=el("h3","preview-title");
- if(key===1){k.textContent="Ranking experiment · fixed corpus";title.textContent=t.rows.filter(r=>r.before_rank!==r.after_rank).length+" of "+t.rows.length+" positions changed.";body.append(k,title);for(const r of t.rows.slice(0,2))body.append(row(r.title,"Lexical relevance "+Number(r.lexical_score).toFixed(4),"#"+r.before_rank+" → #"+r.after_rank))}
- else if(key===2){k.textContent="Counterfactual · candidate policy";const count=t.rows.filter(r=>r.before!==r.after).length;title.textContent=count+" decision"+(count===1?"":"s")+" changed under the relaxed floor.";body.append(k,title);const changed=t.rows.filter(r=>r.before!==r.after),others=t.rows.filter(r=>r.before===r.after);for(const r of [...changed,...others].slice(0,2))body.append(row(r.title,"Original: "+r.before,"Now: "+r.after,r.after==="excluded"?"negative":""))}
- else{k.textContent="Controlled regression · synthetic vacancies";const alias=t.rows.filter(r=>r.source_id==="r101"||r.source_id==="r101-alt");title.textContent=alias.filter(r=>r.decision==="suppress").length+" vacancy aliases suppressed together.";body.append(k,title);for(const r of alias)body.append(row(r.title,"Source "+r.source_id,r.decision,"negative"))}
- out.replaceChildren(body);
- if(window.gsap&&!reduce)gsap.fromTo(body,{opacity:0,y:7},{opacity:1,y:0,duration:.38,ease:"power2.out",clearProps:"opacity,transform"});
+async function evaluate(extra){
+ if(!sample){const r=await fetch("/v1/sample",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);sample=await r.json()}
+ const body=JSON.parse(JSON.stringify(sample));if(extra)Object.assign(body.policy,extra);
+ const r=await fetch("/v1/evaluate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()
 }
-function navTabs(key){tabs.forEach(t=>{const on=Number(t.dataset.index)===key;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;if(on)$("preview-body").setAttribute("aria-labelledby",t.id)});$("preview-link").href="/case-study?case="+(key+1)}
+function render(key,data){
+ const body=el("div","preview-content"),k=el("div","preview-kicker"),title=el("h3","preview-title");body.append(k,title);
+ if(key==="decide"){
+  k.textContent="Remote ML · ₹15k+ · PyTorch · no DevOps";
+  title.textContent=data.decisions.length+" picks in. "+data.summary.verify+" need checks, "+data.summary.excluded+" blocked.";
+  for(const d of data.decisions.slice(0,3))body.append(row(d.title,(d.fit[0]||d.conflicts[0]||d.unknowns[0]||""),LABEL[d.decision],d.decision==="excluded"?"negative":d.decision==="verify"?"":"neutral"));
+ }else if(key==="act"){
+  const plans=data.next_actions.filter(a=>a.steps);
+  k.textContent="Verification plan · ranked by fit";
+  title.textContent="Shortest path to a send for "+plans.length+" picks.";
+  for(const a of plans.slice(0,3))body.append(row(a.title,a.steps.map(s=>s.type==="ask_employer"?"Ask employer: "+s.fields.join(", "):s.type==="check_source"?"Re-check listing (automatic)":s.type).join(" · "),a.steps.length+" step"+(a.steps.length>1?"s":"")));
+ }else{
+  const rejected=data.decisions.filter(d=>d.decision==="suppress");
+  k.textContent="After record_feedback: rejected";
+  title.textContent="Rejected roles never come back.";
+  for(const d of rejected)body.append(row(d.title,d.reasons[d.reasons.length-1],"suppressed","negative"));
+  const next=data.decisions.find(d=>d.decision!=="suppress");if(next)body.append(row(next.title,"Moves up to layer rank "+next.layer_rank,LABEL[next.decision]));
+ }
+ $("preview-body").replaceChildren(body);
+}
+function navTabs(key){tabs.forEach(t=>{const on=t.dataset.key===key;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;if(on)$("preview-body").setAttribute("aria-labelledby",t.id)})}
 async function run(key){
- selected=key;navTabs(key);if(controller)controller.abort();controller=new AbortController();const n=++serial;
- $("status-text").textContent="Computing";$("home-status").classList.remove("error");$("preview-body").replaceChildren(el("div","loading","Executing backend…"));$("preview-meta").textContent="GET /api/case-study";
+ selected=key;navTabs(key);const n=++serial;
+ $("status-text").textContent="Computing";$("home-status").classList.remove("error");$("preview-body").replaceChildren(el("div","loading","Calling the layer…"));
  const start=performance.now();
  try{
-  const res=await fetch("/api/case-study?research=10000&engineering=20000",{cache:"no-store",signal:controller.signal});if(!res.ok)throw Error("HTTP "+res.status);
-  const data=await res.json();if(n!==serial)return;if(!Array.isArray(data.turns)||data.turns.length!==7)throw Error("Unexpected response");
-  render(data.turns[key],key);$("status-text").textContent="Executed";$("preview-meta").textContent=Math.round(performance.now()-start)+" ms round trip · "+data.turns[key].rows.length+" outcomes";
+  const data=await evaluate(key==="memory"?{rejected_ids:["vaiu-research"]}:null);if(n!==serial)return;
+  render(key,data);$("status-text").textContent="Live";$("preview-meta").textContent=Math.round(performance.now()-start)+" ms · POST /v1/evaluate";
  }catch(e){
-  if(n!==serial||e.name==="AbortError")return;$("status-text").textContent="Unavailable";$("home-status").classList.add("error");const d=el("div","loading","Backend unavailable.");const b=el("button","retry","Retry");b.type="button";b.onclick=()=>run(key);d.append(b);$("preview-body").replaceChildren(d);
+  if(n!==serial)return;$("status-text").textContent="Waking up";$("home-status").classList.add("error");const d=el("div","loading","The server is starting.");const b=el("button","retry","Retry");b.type="button";b.onclick=()=>run(key);d.append(b);$("preview-body").replaceChildren(d);
  }
 }
-tabs.forEach((t,i)=>{t.onclick=()=>run(Number(t.dataset.index));t.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();let next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;tabs[next].focus();run(Number(tabs[next].dataset.index))})});
-function entrance(){
- if(reduce||!window.gsap)return;
- const tl=gsap.timeline({defaults:{ease:"power3.out"}});
- tl.fromTo(".top",{opacity:0,y:-8},{opacity:1,y:0,duration:.48,clearProps:"opacity,transform"},0)
- .fromTo(".eyebrow",{opacity:0,y:9},{opacity:1,y:0,duration:.5,clearProps:"opacity,transform"},.10)
- .fromTo(".hero-copy h1 .line span",{yPercent:105,opacity:.25},{yPercent:0,opacity:1,duration:.83,stagger:.095,clearProps:"opacity,transform"},.16)
- .fromTo([".description",".hero-actions",".context-note"],{opacity:0,y:13},{opacity:1,y:0,duration:.55,stagger:.08,clearProps:"opacity,transform"},.55)
- .fromTo(".stage",{opacity:0,y:18,scale:.985},{opacity:1,y:0,scale:1,duration:.8,clearProps:"opacity,transform"},.20)
- .fromTo(".hero-foot",{opacity:0,y:9},{opacity:1,y:0,duration:.5,clearProps:"opacity,transform"},.72);
-}
-document.addEventListener("DOMContentLoaded",entrance,{once:true});
-/* The geometry is an illustrative three-stage pipeline, not simulated model internals. */
-if(!reduce){
- import("/case-assets/three.module.min.js").then(T=>{
-  const vis=$("visual");let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"})}catch{return}
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x000000,0);vis.prepend(renderer.domElement);$("stage").classList.add("webgl");
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,100);camera.position.set(0,3.1,8.8);camera.lookAt(0,0,0);
-  const rig=new T.Group();scene.add(rig);const orange=0xf0a17a,soft=0xbca89a;
-  const wire=new T.Mesh(new T.IcosahedronGeometry(1.08,1),new T.MeshBasicMaterial({color:orange,wireframe:true,transparent:true,opacity:.44}));rig.add(wire);
-  const core=new T.Mesh(new T.IcosahedronGeometry(.62,0),new T.MeshBasicMaterial({color:0xc48159,wireframe:true,transparent:true,opacity:.72}));rig.add(core);
-  const haze=new T.Mesh(new T.IcosahedronGeometry(.98,1),new T.MeshBasicMaterial({color:0xa6603d,transparent:true,opacity:.075}));rig.add(haze);
-  const positions=[new T.Vector3(-3.05,-.25,.7),new T.Vector3(3.05,-.25,-.7)];
-  for(const [i,p] of positions.entries()){
-   const n=new T.Mesh(new T.BoxGeometry(.58,.58,.58),new T.MeshBasicMaterial({color:i===0?soft:orange,wireframe:true,transparent:true,opacity:.75}));n.position.copy(p);n.rotation.set(.6,.35,.2);rig.add(n);
-   const pts=[p.clone(),p.clone().multiplyScalar(.72).add(new T.Vector3(0,.35,0)),new T.Vector3(0,0,0)];
-   rig.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:orange,opacity:.35,transparent:true})));
-  }
-  const rings=[];for(let i=0;i<3;i++){const pts=[],n=94;for(let k=0;k<=n;k++){const a=k/n*Math.PI*2,r=1.5+i*.24;pts.push(new T.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}const ring=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:i===1?orange:soft,transparent:true,opacity:i===1?.38:.2}));ring.rotation.set(i*.38,0,i*.62);rig.add(ring);rings.push(ring)}
-  const particles=[];for(let i=0;i<18;i++){const m=new T.Mesh(new T.SphereGeometry(.027,7,5),new T.MeshBasicMaterial({color:i%3===0?orange:soft,transparent:true,opacity:.8}));rig.add(m);particles.push(m)}
-  function resize(){let r=vis.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(1,r.height);camera.position.z=r.width<440?10.8:8.8;camera.updateProjectionMatrix()}
-  new ResizeObserver(resize).observe(vis);resize();
-  let active=true;new IntersectionObserver(entries=>{active=entries[0].isIntersecting}).observe(vis);
-  let start=performance.now();function tick(now){requestAnimationFrame(tick);if(!active||document.hidden)return;let t=(now-start)*.001;wire.rotation.set(t*.17,t*.22,t*.07);core.rotation.set(-t*.16,t*.30,.15);rig.rotation.y=Math.sin(t*.37)*.2;rig.rotation.z=Math.sin(t*.31)*.055;
-   rings.forEach((r,i)=>{r.rotation.y=t*(.05+i*.02);r.rotation.z=i*.62+Math.sin(t*.3+i)*.12});particles.forEach((m,i)=>{let a=t*(.42+(i%3)*.09)+i*.82,r=1.47+(i%3)*.27;m.position.set(Math.cos(a)*r,Math.sin(a*1.4+i)*.65,Math.sin(a)*r)});renderer.render(scene,camera)}
-  requestAnimationFrame(tick)
- }).catch(()=>{/* Static diagram remains visible. */});
-}
+tabs.forEach((t,i)=>{t.onclick=()=>run(t.dataset.key);t.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();let next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;tabs[next].focus();run(tabs[next].dataset.key)})});
+const codeTabs=[...document.querySelectorAll(".code-tab")];
+codeTabs.forEach(t=>t.onclick=()=>{codeTabs.forEach(o=>{const on=o===t;o.setAttribute("aria-selected",String(on));$("code-"+o.dataset.code).hidden=!on})});
+["origin-1","origin-2"].forEach(id=>{$(id).textContent=location.origin});
 run(selected);
 </script>
 <script defer src="/assistant-assets/assistant.js"></script>

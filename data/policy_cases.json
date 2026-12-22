@@ -9,7 +9,7 @@
       "pay": "unpaid",
       "pay_text": "Internship is Non Paid",
       "source": "",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
     },
     {
       "id": "quasys",
@@ -21,8 +21,8 @@
       "role_type": "industry",
       "pay": "explicit_amount",
       "pay_text": "INR₹ 10,000 - 15,000 /month",
-      "source": "https://elip-web-v2.onrender.com/i/VMf8hOPv",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+      "source": "capture:VMf8hOPv",
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. India WFH explicitly reported."
     },
     {
       "id": "ums",
@@ -34,8 +34,8 @@
       "role_type": "industry",
       "pay": "explicit_amount",
       "pay_text": "INR₹ 10,000 - 50,000 /month",
-      "source": "https://elip-web-v2.onrender.com/i/AD4SA56n",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+      "source": "capture:AD4SA56n",
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. India WFH explicitly reported."
     },
     {
       "id": "fortune",
@@ -46,7 +46,7 @@
       "pay": "unknown",
       "pay_text": "Compensation not stated",
       "source": "",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
     },
     {
       "id": "monday",
@@ -57,7 +57,7 @@
       "pay": "paid_unspecified",
       "pay_text": "Stipend subject to interview",
       "source": "",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
     },
     {
       "id": "navi",
@@ -69,8 +69,8 @@
       "role_type": "industry",
       "pay": "explicit_amount",
       "pay_text": "INR₹ 10,000 - 12,000 /month",
-      "source": "https://elip-web-v2.onrender.com/i/GNFRtACW",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. India WFH explicitly reported."
+      "source": "capture:GNFRtACW",
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. India WFH explicitly reported."
     },
     {
       "id": "vaiu",
@@ -80,8 +80,8 @@
       "role_type": "industry",
       "pay": "paid_unspecified",
       "pay_text": "as per industry standards",
-      "source": "https://elip-web-v2.onrender.com/i/y3K0zsAF",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+      "source": "capture:y3K0zsAF",
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
     },
     {
       "id": "pradrix",
@@ -92,7 +92,7 @@
       "pay": "unknown",
       "pay_text": "Compensation not stated",
       "source": "",
-      "evidence_note": "User-supplied Elip transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
+      "evidence_note": "User-supplied host-agent transcript; posting not independently fetched. Remote label reported; geographic permission not independently established."
     }
   ],
   "synthetic": [

@@ -1,18 +1,18 @@
 import json
 from pathlib import Path
 p=Path(__file__).parent/'data/timeline_cases.json'
-def make(id,title,stamp,text,facts,evidence,origin='transcript',source='User-provided Elip conversation, 16 Dec 2026'):
+def make(id,title,stamp,text,facts,evidence,origin='transcript',source='User-provided host-agent conversation, 16 Dec 2026'):
     return dict(listing_id=id,title=title,observed_at=stamp,source=source,origin=origin,text=text,facts=facts,evidence=evidence)
 def amount(lo,hi):return dict(state='amount',currency='INR',period='month',low=lo,high=hi)
 observed=[]
 for id,title,role,pay,deadline,source in [
-('quasysai','QUASYSAI AI/ML Engineer','applied_ai',amount(10000,15000),'2027-01-03','https://elip-web-v2.onrender.com/i/VMf8hOPv'),
-('ums','UMS Full Stack Development','software_engineering',amount(10000,50000),'2027-01-12','https://elip-web-v2.onrender.com/i/AD4SA56n'),
-('naviglobal','NAVIGLOBAL AI Agent Development','applied_ai',amount(10000,12000),'2027-01-02','https://elip-web-v2.onrender.com/i/GNFRtACW'),
+('quasysai','QUASYSAI AI/ML Engineer','applied_ai',amount(10000,15000),'2027-01-03','capture:VMf8hOPv'),
+('ums','UMS Full Stack Development','software_engineering',amount(10000,50000),'2027-01-12','capture:AD4SA56n'),
+('naviglobal','NAVIGLOBAL AI Agent Development','applied_ai',amount(10000,12000),'2027-01-02','capture:GNFRtACW'),
 ('evnek','Evnek AI Intern','applied_ai',dict(state='unpaid'),None,''),
 ('fortune','Fortune Analytics AI Engineer','applied_ai',dict(state='unknown'),None,''),
 ('pradrix','Pradrix AI/ML Engineer','applied_ai',dict(state='unknown'),None,''),
-('vaiu','vaiu.ai AI Engineer','applied_ai',dict(state='unspecified'),None,'https://elip-web-v2.onrender.com/i/y3K0zsAF'),
+('vaiu','vaiu.ai AI Engineer','applied_ai',dict(state='unspecified'),None,'capture:y3K0zsAF'),
 ('monday','Monday Marketing AI Engineering','applied_ai',dict(state='unspecified'),None,'')]:
     # These are structured summaries of the transcript, not employer quotations.
     salary={'unpaid':'unpaid','unknown':'compensation not stated','unspecified':('as per industry standards' if id=='vaiu' else 'stipend subject to interview')}.get(pay['state'])
@@ -21,7 +21,7 @@ for id,title,role,pay,deadline,source in [
     evidence={'role':title,'remote_india':'listed remote in India'}
     if pay['state']!='unknown':evidence['salary']=salary
     if deadline:evidence['deadline']=deadline
-    observed.append(make(id,title,'2026-12-16T18:49:00+05:30',text,dict(role=role,salary=pay,remote_india=True,deadline=deadline,applications=None),evidence,source=source or 'User-provided Elip conversation'))
+    observed.append(make(id,title,'2026-12-16T18:49:00+05:30',text,dict(role=role,salary=pay,remote_india=True,deadline=deadline,applications=None),evidence,source=source or 'User-provided host-agent conversation'))
 def syn(id,day,lo,hi,remote=True,app='open',unknown=False):
     sal='monthly INR '+str(lo)+'–'+str(hi) if not unknown else 'salary omitted'
     text=f'Synthetic fixture: Software Engineering internship. {sal}. India remote: {remote}. Applications {app}.'

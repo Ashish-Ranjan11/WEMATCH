@@ -1,5 +1,5 @@
 {
-  "scope": "Synthetic host batch; not an Elip A/B test. Original supplied product observations are separate from replay data.",
+  "scope": "Synthetic host batch; not a host-agent A/B test. Original supplied product observations are separate from replay data.",
   "request": {
     "candidate": "demo",
     "picks": [

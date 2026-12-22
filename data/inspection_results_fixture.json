@@ -4,7 +4,7 @@
   "total": 9,
   "cases": [
     {
-      "id": "EL-001",
+      "id": "OBS-001",
       "kind": "transcript",
       "pass": true,
       "proposal": {
@@ -38,7 +38,7 @@
       "ms": 0.23
     },
     {
-      "id": "EL-002-policy",
+      "id": "OBS-002-policy",
       "kind": "transcript",
       "pass": true,
       "proposal": {
@@ -149,7 +149,7 @@
       "ms": 0.03
     },
     {
-      "id": "EL-002",
+      "id": "OBS-002",
       "kind": "transcript",
       "pass": true,
       "expected": [
@@ -172,7 +172,7 @@
       "ms": 0.06
     },
     {
-      "id": "EL-004",
+      "id": "OBS-004",
       "kind": "transcript",
       "pass": true,
       "expected": [

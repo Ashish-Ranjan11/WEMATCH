@@ -29,7 +29,7 @@ def run(encoder, model_name):
         rows = [r for r in records if r['method']==method]
         summary[method] = {k: round(mean(r[k] for r in rows),5) for k in ('ndcg_at_k','recall_at_k','conflicts','unknown','returned')}
     return {'model': model_name, 'jobs':len(jobs),'queries':len(cases),'mean_metrics':summary,'per_query':records,
-        'limitations':'Constructed synthetic descriptions and manually assigned relevance labels; not independent validation or Elip output. Verified hybrid removes unknown/conflicting jobs but does not guarantee relevance. Runtime includes all four methods together and excludes model loading.'}
+        'limitations':'Constructed synthetic descriptions and manually assigned relevance labels; not independent validation or host-agent output. Verified hybrid removes unknown/conflicting jobs but does not guarantee relevance. Runtime includes all four methods together and excludes model loading.'}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--model', default=MODEL); args = parser.parse_args()

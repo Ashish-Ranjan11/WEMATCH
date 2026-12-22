@@ -1,4 +1,4 @@
-"""Public, bounded case study: reviewed external evidence, actual engine execution."""
+"""Case study API: seven recorded questions run through the real engine."""
 from fastapi import APIRouter, Query, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse
 from pathlib import Path
@@ -65,7 +65,7 @@ def employer_assessments(by):
             ("english", "Written English", "mandatory", "Clear English", "unknown", ""),
             ("institute", "College background", "preferred", "IIT/NIT students or graduates are preferred", "contradicted", "Candidate reported SMIT, not IIT/NIT.")
         ], "Current public mirrors differ on college wording and include additional requirements; verify before applying. The assessment uses only the recorded wording."),
-        ("knowledge", [], "The reviewed source describes AWS duties but does not establish mandatory candidate qualifications.")
+        ("knowledge", [], "The listing describes AWS duties but doesn't list required qualifications.")
     ]
     out=[]
     for key, reqs, note in records:
@@ -97,31 +97,31 @@ def run_case(research=10000, engineering=20000):
            fix="Audit the responsibility evidence before delivering a match, including previously seen opportunities.",
            engine="goal_recovery.audit",rows=g["rows"],scope=g["scope"]),
       dict(prompt="My resume primarily reflects digital forensics and AI development, but my next career goal is ML systems and infrastructure. Can you prioritize my future interests rather than simply matching my previous experience?",
-           observed="Elip agreed to prioritize the new direction. Its actual internal ranking was not available for comparison.",
-           fix="Re-rank the new reviewed source corpus using a different intent. This is a transparent lexical experiment, not Elip's ranking or MiniLM inference.",
-           engine="matcher.cosine",rows=shifts(old,future),scope="Five reviewed source summaries; no profile mutation."),
+           observed="The host agent agreed to prioritize the new direction. Its actual internal ranking was not available for comparison.",
+           fix="Re-rank the new reviewed source corpus using a different intent. This is a transparent lexical experiment, not the host agent's ranking or MiniLM inference.",
+           engine="matcher.cosine",rows=shifts(old,future),scope="Five reviewed listings. Your profile isn't changed."),
       dict(prompt="Without changing my saved preferences, evaluate how many additional relevant internships would become available if I relaxed each requirement individually. Compare the impact of each change.",
            observed="The recorded answer said it could not provide reliable numeric counts for individual relaxations.",
            fix=f"Recompute the same corpus with engineering pay reduced from ₹{engineering:,} to ₹{max(1,engineering-5000):,}; all other facts stay fixed.",
-           engine="temporal_engine.decision",rows=whatif,scope="Read-only fixed-corpus simulation; no market-wide count, no change saved."),
+           engine="temporal_engine.decision",rows=whatif,scope="What-if on the same five listings. Nothing is saved."),
       dict(prompt="Compare my previous recommendations with the recommendations you would produce if I added Kubernetes and distributed inference experience. Distinguish actual ranking changes from hypothetical skill matches.",
            observed="The answer said it could not run hypothetical-skill ranking.",
            fix="Run a second lexical ranking on the same corpus with the hypothetical keywords. Rankings are relative to this corpus, not full eligibility or employer demand.",
-           engine="matcher.cosine",rows=shifts(future,future+" Kubernetes distributed inference"),scope="Hypothetical skills only. No claim that the candidate possesses them."),
+           engine="matcher.cosine",rows=shifts(future,future+" Kubernetes distributed inference"),scope="Hypothetical skills only; nothing is added to the profile."),
       dict(prompt="Show me relevant internships outside the most common job titles you have previously recommended. Preserve every hard requirement and explain why each newly discovered role fits.",
            observed="The response described three adjacent internships, but no verified stipend or active application status.",
            fix="Use separately collected public posting evidence to evaluate compensation and keep unresolved terms visible.",
-           engine="temporal_engine.decision",rows=rows,scope="Manually reviewed and normalized source evidence. All current application statuses remain unconfirmed."),
+           engine="temporal_engine.decision",rows=rows,scope="Facts reviewed by hand. None of these listings has a confirmed open status yet."),
       dict(prompt="For each of your three best recommendations, independently assess whether I want the role and whether I meet the employer's mandatory eligibility requirements. Separate confirmed facts from unknowns.",
            observed="The recorded answer discussed technical interest and employer requirements, while several facts were missing.",
            fix="Keep candidate-side policy decisions separate from employer-side requirements. Preserve conflicting or incomplete source evidence; do not infer eligibility.",
-           engine="temporal_engine.decision + employer_fit (if installed)",rows=employer_assessments(by),scope="Reviewed employer requirements only; current source conflicts, missing qualifications and application acceptance require verification. Not a hiring guarantee."),
+           engine="temporal_engine.decision + employer_fit (if installed)",rows=employer_assessments(by),scope="Employer requirements as written in the listing. Anything missing or conflicting still needs checking."),
       dict(prompt="For a job that I rejected, can you identify whether the original mismatch arose from my saved preferences, retrieval, ranking, outdated listing data or the explanation?",
-           observed="Elip correctly said internal retrieval and ranking could not be diagnosed without access.",
+           observed="The host agent correctly said internal retrieval and ranking could not be diagnosed without access.",
            fix="Demonstrate which rules actually drove the decisions, and test that rejection of a canonical vacancy persists across aliases and a new database connection.",
-           engine="delivery_demo.run / SQLite / integration.review / listing_monitor",rows=mem+[{"title":"Mock employer listing change","before":m["before"],"pending_review":m["pending"],"after":m["after"],"capture_preserved":m["capture_preserved"]}],scope="Controlled synthetic memory and monitoring replay. No claim that these real employers changed a listing or Elip forgot a rejection.")
+           engine="delivery_demo.run / SQLite / integration.review / listing_monitor",rows=mem+[{"title":"Mock employer listing change","before":m["before"],"pending_review":m["pending"],"after":m["after"],"capture_preserved":m["capture_preserved"]}],scope="Memory and monitoring replay on test data. The listing change is mocked; the employers didn't actually change anything.")
     ]
-    return {"captured":CAPTURE,"floors":{"research":research,"engineering":engineering},"turns":turns,"sources":JOBS,"scope":"Recorded user conversation and separately reviewed public postings; no live Elip access. Real evidence and synthetic controls are explicitly distinguished."}
+    return {"captured":CAPTURE,"floors":{"research":research,"engineering":engineering},"turns":turns,"sources":JOBS,"scope":"My recorded conversation plus public listings I reviewed separately. Test data is labelled as such."}
 
 @router.get("/api/case-study")
 def api_case(research:int=Query(10000,ge=1,le=1000000),engineering:int=Query(20000,ge=1,le=1000000)):
@@ -135,7 +135,7 @@ def case_page():
 @router.get("/case-assets/{asset_name}", include_in_schema=False)
 def case_asset(asset_name: str):
     # Serve only the libraries used by this read-only presentation.
-    if asset_name not in {"gsap.min.js", "three.module.min.js", "inter.woff2", "instrument-sans.woff2"}:
+    if asset_name not in {"gsap.min.js", "inter.woff2", "instrument-sans.woff2"}:
         raise HTTPException(status_code=404)
     return FileResponse(
         Path(__file__).resolve().parent / "static" / "case_assets" / asset_name,

@@ -12,7 +12,7 @@ def setup(tmp_path,monkeypatch):
 
 def test_memory_and_approval(tmp_path,monkeypatch):
     client,sid=setup(tmp_path,monkeypatch)
-    t=client.post('/comparison/message',json={'session':sid,'text':'Reject vacancy r101'}).json()['turn'];assert t['elip'] is None
+    t=client.post('/comparison/message',json={'session':sid,'text':'Reject vacancy r101'}).json()['turn'];assert t['host'] is None
     assert t['result']['approval']; assert not any(x['events'] for x in client.get('/comparison/session/'+sid).json()['state']['history'])
     r=client.post('/comparison/approve',json={'session':sid,'token':t['result']['approval'],'approved':True}).json()
     a={x['id']:x['action'] for x in r['turn']['result']['rows']};assert a['r101']==a['r101-alt']=='suppress';assert a['s202']=='send'
@@ -21,7 +21,7 @@ def test_memory_and_approval(tmp_path,monkeypatch):
 def test_exact_record_and_compare(tmp_path,monkeypatch):
     client,sid=setup(tmp_path,monkeypatch);record=next(x for x in c.RECORDS if x['tool']=='compare')
     before=client.get('/comparison/session/'+sid).json()['state']
-    r=client.post('/comparison/message',json={'session':sid,'text':record['prompt']}).json();assert r['turn']['elip']==record['reply'];assert r['turn']['result']['rows'];assert r['state']==before
+    r=client.post('/comparison/message',json={'session':sid,'text':record['prompt']}).json();assert r['turn']['host']==record['reply'];assert r['turn']['result']['rows'];assert r['state']==before
 
 def test_model_unavailable_no_fake_answer(tmp_path,monkeypatch):
     client,sid=setup(tmp_path,monkeypatch)

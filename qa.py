@@ -1,4 +1,4 @@
-"""Provider-independent candidate recommendation audit. No access to Elip systems."""
+"""Provider-independent candidate recommendation audit. No access to host-agent systems."""
 from collections import Counter
 from math import log2
 from matcher import evaluate, rank

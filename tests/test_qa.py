@@ -27,7 +27,7 @@ def test_endpoints():
     assert c.post('/api/preferences',json={'profile':P,'updates':[{'country':'US'}]}).json()['profile']['paid_only'] is True
     assert c.post('/api/preferences',json={'profile':P,'updates':[{'earliest_start':'nonsense'}]}).status_code==422
     assert c.post('/api/preferences',json={'profile':P,'updates':[{'unrecognized':True}]}).status_code==422
-    assert len(c.post('/api/public-rank',json=P).json()['results'])==4
+    assert len(c.post('/api/public-rank',json=P).json()['results'])==3
 
 def test_public_source_pilot():
-    r=run()['public_source_pilot'];assert r['matches']==r['count']==4
+    r=run()['public_source_pilot'];assert r['matches']==r['count']==3

@@ -9,11 +9,9 @@
     };
 
     const suggestions = [
-        "Find ML systems internships",
+        "Remote ML internship, at least 15k, I know Python and PyTorch",
+        "Backend or data roles, ₹20k minimum",
         "Explain excluded opportunities",
-        "Reduce engineering stipend by ₹5,000",
-        "Check employer eligibility",
-        "Explain rejection memory",
         "How does listing verification work?"
     ];
 
@@ -42,6 +40,11 @@
                     aria-label="Close assistant">×</button>
         </header>
 
+        <div class="wm-profile" aria-live="polite" hidden>
+            <span class="wm-eyebrow">Your requirements</span>
+            <div class="wm-profile-chips"></div>
+        </div>
+
         <div class="wm-messages"
              role="log"
              aria-live="polite"></div>
@@ -52,7 +55,7 @@
             <div class="wm-input-row">
                 <textarea
                     aria-label="Ask Wematch"
-                    placeholder="What are you looking for?"
+                    placeholder="e.g. remote ML internship, 15k+, I know PyTorch"
                     rows="1"
                     maxlength="1500"
                     required></textarea>
@@ -60,8 +63,8 @@
                         aria-label="Send message">↑</button>
             </div>
             <div class="wm-disclaimer">
-                Session-based assistant · Reviewed evidence.
-                Not a live job search.
+                Remembers your requirements for this session ·
+                5 reviewed listings, not a live job search.
             </div>
         </form>
     `;
@@ -73,6 +76,47 @@
     const form = panel.querySelector("form");
     const input = panel.querySelector("textarea");
     const sendButton = panel.querySelector(".wm-send");
+    const profileBar = panel.querySelector(".wm-profile");
+    const profileChips = panel.querySelector(".wm-profile-chips");
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)").matches;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    function renderProfile(chips) {
+        if (!chips || !chips.length) { profileBar.hidden = true; return; }
+        const previous = new Set(
+            [...profileChips.children].map(n => n.textContent));
+        profileChips.replaceChildren();
+        chips.forEach(text => {
+            const chip = create("span", "wm-chip", text);
+            if (!previous.has(text)) chip.classList.add("wm-chip-new");
+            profileChips.append(chip);
+        });
+        profileBar.hidden = false;
+    }
+
+    function typing() {
+        const node = create("div", "wm-message wm-bot wm-typing");
+        node.append(create("div", "wm-bot-label", "WEMATCH"));
+        const dots = create("div", "wm-dots");
+        dots.setAttribute("aria-label", "Wematch is thinking");
+        dots.append(create("span"), create("span"), create("span"));
+        node.append(dots);
+        messages.append(node);
+        messages.scrollTop = messages.scrollHeight;
+        return node;
+    }
+
+    async function stream(node, text) {
+        if (reducedMotion) { node.textContent = text; return; }
+        const words = text.split(/(\s+)/);
+        const step = Math.max(1, Math.ceil(words.length / 90));
+        for (let i = 0; i < words.length; i += step) {
+            node.textContent += words.slice(i, i + step).join("");
+            messages.scrollTop = messages.scrollHeight;
+            await sleep(14);
+        }
+    }
 
     
     let conversationState = {
@@ -511,6 +555,10 @@
                 card.append(statusNode);
             }
 
+            (row.fit || []).forEach(reason => {
+                card.append(create("p", "wm-fit", "✓ " + reason));
+            });
+
             if (row.duties) {
                 card.append(create(
                     "p", "wm-duty", row.duties
@@ -570,6 +618,11 @@
 
             evidence.append(raw);
             card.append(evidence);
+            if (!reducedMotion) {
+                card.classList.add("wm-enter");
+                card.style.animationDelay =
+                    (parent.querySelectorAll(".wm-opportunity").length * 70) + "ms";
+            }
             parent.append(card);
         });
     }
@@ -586,9 +639,8 @@
         addMessage(message, true);
         input.value = "";
 
-        const pending = addMessage(
-            "Reviewing your requirements…"
-        );
+        const pending = typing();
+        const started = performance.now();
 
         try {
             const response = await fetch(
@@ -613,9 +665,22 @@
 
             conversationState = data.state;
 
+            // Keep the indicator visible briefly so instant replies don't flash.
+            const elapsed = performance.now() - started;
+            if (elapsed < 350) await sleep(350 - elapsed);
             pending.remove();
 
-            const answer = addMessage(data.answer);
+            renderProfile(data.profile);
+
+            const answer = addMessage("");
+            if (data.understood && data.understood.length) {
+                const row = create("div", "wm-understood");
+                row.append(create("span", "wm-understood-label", "Understood"));
+                data.understood.forEach(t =>
+                    row.append(create("span", "wm-chip wm-chip-new", t)));
+                answer.insertBefore(row, answer.lastChild);
+            }
+            await stream(answer.lastChild, data.answer);
 
             inlineCards(answer, data.cards);
 
@@ -631,8 +696,8 @@
             pending.remove();
 
             addMessage(
-                "I couldn't complete that evaluation. " +
-                "Please try again."
+                "That request didn't go through (the demo server may " +
+                "still be waking up). Try sending it again."
             );
         } finally {
             busy = false;
@@ -655,8 +720,10 @@
     });
 
     addMessage(
-        "Explore how WEMATCH evaluates opportunities, " +
-        "interprets preferences and verifies recommendation evidence."
+        "Tell me what you're looking for in plain words: role, " +
+        "minimum stipend, remote or onsite, your skills. I'll remember " +
+        "it as we talk and explain every decision. Follow up with things " +
+        "like \"no devops\" or \"why is the first one verify?\""
     );
 
     showSuggestions(suggestions);
@@ -676,7 +743,7 @@
 
         <div class="wm-comparison">
             <article>
-                <div class="wm-eyebrow">Observed / Elip</div>
+                <div class="wm-eyebrow">Observed / Host agent</div>
                 <h3>The engineering gap</h3>
                 <p id="wm-observation"></p>
             </article>
@@ -694,7 +761,7 @@
             <p id="wm-scope" class="wm-disclaimer"></p>
             <p class="wm-disclaimer">
                 Independent implementation based on observed
-                product conversations, not private Elip architecture.
+                product conversations, not private host-agent architecture.
             </p>
         </details>
 

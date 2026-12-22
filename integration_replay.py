@@ -31,7 +31,7 @@ def run(path):
     checks['context_isolation']='June' not in next(r['reason'] for r in after['deliver'] if r['match_id']=='r101')
     checks['host_order']=[r['match_id'] for r in after['deliver']]==['r101','s303']
     checks['unrelated_engineering_retained']=any(r['match_id']=='s303' for r in final['deliver'])
-    return {'scope':'Synthetic host batch; not an Elip A/B test. Original supplied product observations are separate from replay data.','request':batch.model_dump(),'before':before,'after_policy':after,'after_application':final,'checks':checks,'passed':sum(checks.values()),'total':len(checks),'other_workflows':extended_replay()}
+    return {'scope':'Synthetic host batch; not a host-agent A/B test. Original supplied product observations are separate from replay data.','request':batch.model_dump(),'before':before,'after_policy':after,'after_application':final,'checks':checks,'passed':sum(checks.values()),'total':len(checks),'other_workflows':extended_replay()}
 
 if __name__=='__main__':
     with TemporaryDirectory() as d:r=run(d)

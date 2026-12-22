@@ -1,5 +1,5 @@
 """Evidence-backed, user-confirmed preference memory for a candidate-side agent.
-No access to Elip. Local Ollama is optional; fixture mode never calls a model.
+No access to the host agent. Local Ollama is optional; fixture mode never calls a model.
 """
 import hashlib
 import json

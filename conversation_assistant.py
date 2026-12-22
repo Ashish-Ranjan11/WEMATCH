@@ -9,6 +9,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from assistant_api import ChatRequest, chat
+import chat_brain as brain
 from case_study import policies
 from matcher import cosine
 
@@ -20,6 +21,12 @@ class ConversationState(BaseModel):
     engineering_floor: int = Field(default=20000, ge=1, le=1000000)
     last_query: str = Field(default="", max_length=1500)
     last_intent: str = Field(default="", max_length=80)
+    interests: list[str] = Field(default_factory=list, max_length=12)
+    skills: list[str] = Field(default_factory=list, max_length=24)
+    excluded_topics: list[str] = Field(default_factory=list, max_length=12)
+    excluded_ids: list[str] = Field(default_factory=list, max_length=12)
+    remote_only: bool | None = None
+    last_shown: list[str] = Field(default_factory=list, max_length=12)
 
 
 class ConversationRequest(BaseModel):
@@ -202,284 +209,258 @@ def opportunity(row):
 
 @router.post("/api/assistant/conversation")
 def conversation(request: ConversationRequest):
-
     state = request.state.model_copy(deep=True)
+    delta = brain.parse_turn(request.message, state)
 
-    intent, interpreter = interpret(
-        request.message, state
-    )
+    if delta["act"] == "reset":
+        state = ConversationState()
+        return respond(state, "reset", "deterministic",
+                       "Cleared. Tell me what kind of role you want, your "
+                       "minimum stipend, remote or onsite, and your skills.",
+                       suggestions=STARTERS)
+    if delta["act"] in ("greet", "help"):
+        return respond(state, delta["act"], "deterministic", (
+            "Hey! Tell me what you're after in one line, for example: "
+            "\"remote ML internship, at least 15k, I know Python and "
+            "PyTorch\". I'll check it against 5 reviewed listings and "
+            "explain every send, verify or exclude decision. You can "
+            "follow up with things like \"no devops\", \"why is the first "
+            "one verify?\" or \"what if my floor were 12k?\"."),
+            suggestions=STARTERS)
+    if delta["act"] == "all":
+        state.excluded_topics, state.excluded_ids, state.interests = [], [], []
+        return search(state, "", ["filters cleared (pay floor and remote kept)"],
+                      "deterministic")
+    if delta["act"] == "thanks":
+        return respond(state, "thanks", "deterministic",
+                       "Anytime. Want me to narrow it further or explain "
+                       "a decision?", suggestions=follow_ups(state))
+
+    notes = brain.merge(state, delta)
+    intent, interpreter = interpret(request.message, state)
+    q = request.message.lower()
 
     employer = detect_employer(request.message)
-
-    if employer and any(
-        word in request.message.lower()
-        for word in (
-            "why", "explain", "eligib",
-            "qualif", "requirement", "excluded"
-        )
-    ):
+    if employer and re.search(r"eligib|qualif|requirement", q):
         intent = Intent(action="eligibility")
-        interpreter = "deterministic"
 
-    rows = policies(
-        state.research_floor,
-        state.engineering_floor
-    )
+    if delta["act"] == "detail" and intent.action not in (
+            "counterfactual", "eligibility"):
+        return detail(state, delta["refs"], notes)
 
-    cards = []
-    reasoning = []
-    suggestions = []
-    answer = ""
+    preference_turn = bool(notes) and intent.action in (
+        "search", "preferences", "memory", "verification")
+    if preference_turn or intent.action in ("search", "preferences"):
+        return search(state, request.message, notes, interpreter,
+                      delta["hide_refs"])
+
+    rows = policies(state.research_floor, state.engineering_floor)
+    cards, reasoning, suggestions, answer = [], [], [], ""
 
     if intent.action == "excluded":
-
-        selected = [
-            row for row in rows
-            if row["decision"] == "excluded"
-        ]
-
-        cards = [opportunity(row) for row in selected]
-
+        selected = [brain.apply_profile(r, state) for r in rows]
+        selected = [r for r in selected if r["decision"] == "excluded"]
+        cards = [brain.card(r, salary_text) for r in selected]
         answer = (
-            f"{len(selected)} of the five reviewed opportunities "
-            "conflict with your current requirements. "
-            f"Your engineering stipend floor is "
-            f"₹{state.engineering_floor:,}/month and your "
-            f"research floor is ₹{state.research_floor:,}/month."
-        )
-
-        reasoning = [
-            "Retrieve session-specific requirements.",
-            "Evaluate reviewed salary bounds.",
-            "Identify explicit policy conflicts.",
-            "Preserve unknown application and eligibility facts."
-        ]
-
-        suggestions = [
-            "Reduce engineering stipend by ₹5,000",
-            "Show research opportunities instead",
-            "Explain verification requirements"
-        ]
+            f"{len(selected)} of the five reviewed opportunities conflict "
+            "with your requirements. " + " ".join(
+                f"{brain.short(r)}: {r['conflicts'][0].lower()}."
+                for r in selected if r["conflicts"]))
+        reasoning = ["Retrieve session-specific requirements.",
+                     "Evaluate reviewed salary bounds and work mode.",
+                     "Identify explicit policy conflicts.",
+                     "Preserve unknown application and eligibility facts."]
+        suggestions = [f"What if my floor were ₹{max(1000, state.engineering_floor - 5000):,}?",
+                       "Show my best matches", "Check employer eligibility"]
 
     elif intent.action == "counterfactual":
-
-        amount = intent.amount or 5000
-
-        target = (
-            intent.track
-            if intent.track != "all"
-            else "engineering"
-        )
-
-        new_r = state.research_floor
-        new_e = state.engineering_floor
-
-        old_floor = (
-            new_r if target == "research" else new_e
-        )
-
-        if target == "research":
-            new_r = max(1, new_r - amount)
-            new_floor = new_r
-        else:
-            new_e = max(1, new_e - amount)
-            new_floor = new_e
-
-        updated = policies(new_r, new_e)
-
-        previous = {
-            row["id"]: row for row in rows
-        }
-
-        for row in updated:
+        amounts = brain.parse_amounts(q) or [intent.amount or 5000]
+        amount = amounts[0]
+        target = intent.track if intent.track != "all" else "engineering"
+        old_floor = getattr(state, f"{target}_floor")
+        set_to = not re.search(r"\bby\b", q) and re.search(
+            r"\b(to|were|was|is|at|of)\b\s*(₹|rs\.?|inr)?\s*\d", q)
+        new_floor = amount if set_to else max(1, old_floor - amount)
+        new_r = new_floor if target == "research" else state.research_floor
+        new_e = new_floor if target == "engineering" else state.engineering_floor
+        previous = {r["id"]: brain.apply_profile(r, state) for r in rows}
+        for row in policies(new_r, new_e):
+            row = brain.apply_profile(row, state)
             before = previous[row["id"]]["decision"]
-
             if before != row["decision"]:
-                card = opportunity(row)
-                card["before"] = before
-                cards.append(card)
-
-        answer = (
-            f"Reducing your {target} stipend requirement "
-            f"from ₹{old_floor:,} to ₹{new_floor:,}/month "
-            f"changes {len(cards)} of the five reviewed decisions. "
-            "Your session preferences have not been changed."
-        )
-
-        reasoning = [
-            "Keep the reviewed corpus fixed.",
-            "Change one hypothetical requirement.",
-            "Execute the existing policy engine.",
-            "Compare the resulting decision transitions."
-        ]
-
-        suggestions = [
-            f"Set my {target} stipend to ₹{new_floor:,}",
-            "Show excluded opportunities",
-            "Check employer eligibility"
-        ]
-
-    elif intent.action == "preferences":
-
-        if intent.track == "all" or not intent.amount:
-
-            answer = (
-                "Should I update your AI research stipend "
-                "or software engineering stipend?"
-            )
-
-            suggestions = [
-                "Set my research stipend to ₹10,000",
-                "Set my engineering stipend to ₹20,000"
-            ]
-
-        else:
-
-            if intent.track == "research":
-                state.research_floor = intent.amount
-            else:
-                state.engineering_floor = intent.amount
-
-            answer = (
-                f"I've updated your {intent.track} stipend "
-                f"to ₹{intent.amount:,}/month for this session. "
-                "This is not a permanent database update."
-            )
-
-            cards = [
-                opportunity(row)
-                for row in policies(
-                    state.research_floor,
-                    state.engineering_floor
-                )
-            ]
-
-            suggestions = [
-                "Show excluded opportunities",
-                "Find ML systems internships",
-                "Check employer eligibility"
-            ]
-
-            reasoning = [
-                "Apply the explicit session preference.",
-                "Recompute policy decisions.",
-                "Preserve reviewed evidence."
-            ]
+                c = brain.card(row, salary_text)
+                c["before"] = before
+                cards.append(c)
+        answer = (f"If your {target} floor were ₹{new_floor:,}/month instead "
+                  f"of ₹{old_floor:,}, {len(cards)} of the five reviewed "
+                  "decisions would change." + (
+                      "" if cards else " Nothing moves: the remaining roles "
+                      "are blocked by missing evidence, not pay.") +
+                  " I haven't changed your actual preferences.")
+        reasoning = ["Keep the reviewed corpus fixed.",
+                     "Change one hypothetical requirement.",
+                     "Execute the existing policy engine.",
+                     "Compare the resulting decision transitions."]
+        suggestions = [f"Set my {target} stipend to ₹{new_floor:,}",
+                       "Show my best matches", "Check employer eligibility"]
 
     elif intent.action == "eligibility":
-
-        data = explain_eligibility(
-            request.message,
-            state.research_floor,
-            state.engineering_floor
-        )
-
-        answer = data["answer"]
-        cards = data["cards"]
-        reasoning = data["reasoning"]
-        suggestions = data["suggestions"]
-
-    elif intent.action in (
-        "memory", "verification"
-    ):
-
-        commands = {
-            "eligibility": "Check employer eligibility",
-            "memory": "Explain rejection memory",
-            "verification": "How does listing verification work?"
-        }
-
-        # Reuse the existing backend.
-        data = chat(ChatRequest(
-            message=commands[intent.action],
-            research_floor=state.research_floor,
-            engineering_floor=state.engineering_floor
-        ))
-
-        answer = data["answer"]
-        reasoning = data["reasoning"]
-        cards = data["results"]
-
-        suggestions = [
-            "Find ML systems internships",
-            "Show excluded opportunities",
-            "Reduce engineering stipend by ₹5,000"
-        ]
+        data = explain_eligibility(request.message, state.research_floor,
+                                   state.engineering_floor)
+        answer, cards = data["answer"], data["cards"]
+        reasoning, suggestions = data["reasoning"], data["suggestions"]
 
     else:
+        commands = {"memory": "Explain rejection memory",
+                    "verification": "How does listing verification work?"}
+        data = chat(ChatRequest(
+            message=commands.get(intent.action, request.message),
+            research_floor=state.research_floor,
+            engineering_floor=state.engineering_floor))
+        answer, reasoning, cards = data["answer"], data["reasoning"], data["results"]
+        suggestions = ["Show my best matches", "Show excluded opportunities",
+                       "What if my engineering floor were ₹15,000?"]
 
-        query = intent.query or request.message
+    return respond(state, intent.action, interpreter, answer, cards,
+                   reasoning, suggestions)
 
-        candidates = rows
 
-        if intent.track == "research":
-            candidates = [
-                row for row in rows
-                if row["track"] == "ai_research"
-            ]
+ORDER_KEY = {"send": 0, "verify": 1, "excluded": 2}
 
-        elif intent.track == "engineering":
-            candidates = [
-                row for row in rows
-                if row["track"] == "software_engineering"
-            ]
+STARTERS = [
+    "Remote ML internship, at least 15k, I know Python and PyTorch",
+    "Backend or data roles, ₹20k minimum",
+    "Explain excluded opportunities",
+    "How does listing verification work?",
+]
 
-        ranked = sorted(
-            candidates,
-            key=lambda row: (
-                -cosine(query, row["duties"]),
-                row["id"]
-            )
-        )
 
-        relevant = [
-            row for row in ranked
-            if cosine(query, row["duties"]) > 0
-        ]
-
-        selected = relevant or ranked
-
-        cards = [
-            opportunity(row)
-            for row in selected[:5]
-        ]
-
-        answer = (
-            f"I found {len(relevant)} opportunities with "
-            "overlapping responsibility terms in the reviewed corpus. "
-            "These are lexical matches, not verified recommendations."
-        )
-
-        if not relevant:
-            answer += (
-                " No direct lexical match was established; "
-                "the displayed roles are alternatives for inspection."
-            )
-
-        reasoning = [
-            "Interpret the candidate's search intent.",
-            "Compare against reviewed job responsibilities.",
-            "Rank using cosine similarity.",
-            "Preserve independent eligibility decisions."
-        ]
-
-        suggestions = [
-            "Explain excluded opportunities",
-            "Show research opportunities instead",
-            "Check employer eligibility"
-        ]
-
-        state.last_query = query
-
-    state.last_intent = intent.action
-
+def respond(state, intent, interpreter, answer, cards=(), reasoning=(),
+            suggestions=(), understood=None):
+    state.last_intent = intent
     return {
-        "answer": answer,
-        "cards": cards,
-        "reasoning": reasoning,
-        "suggestions": suggestions,
-        "state": state.model_dump(),
-        "interpreter": interpreter,
-        "intent": intent.action,
-        "scope": "Reviewed corpus and isolated session simulation."
+        "answer": answer, "cards": list(cards), "reasoning": list(reasoning),
+        "suggestions": list(suggestions) or follow_ups(state),
+        "state": state.model_dump(), "interpreter": interpreter,
+        "intent": intent, "understood": understood or [],
+        "profile": brain.profile_chips(state),
+        "scope": "Demo listings, this session only.",
     }
+
+
+def follow_ups(state, top=None):
+    out = []
+    if top is not None and top["decision"] == "verify":
+        out.append(f"Why is {brain.short(top)} marked verify?")
+    elif top is not None and top["decision"] == "excluded":
+        out.append(f"What if my floor were ₹{max(1000, min(state.research_floor, state.engineering_floor) - 5000):,}?")
+    if top is not None:
+        out.append(f"Not interested in {brain.short(top)}")
+    if not state.remote_only:
+        out.append("Only remote roles")
+    if "devops" not in state.excluded_topics and "devops" not in state.interests:
+        out.append("No DevOps")
+    out.append("Show excluded opportunities")
+    return out[:4]
+
+
+def search(state, message, notes, interpreter, hidden_now=()):
+    rows = policies(state.research_floor, state.engineering_floor)
+    shown, hidden = brain.rank(rows, state, message)
+    relevant = [r for r in shown if r["_score"] > 0.05]
+    focus = relevant or shown
+    viable = [r for r in focus if r["decision"] != "excluded"]
+    out_of_floor = [r for r in focus if r["decision"] == "excluded"]
+    picks = (viable[:3] + out_of_floor)[:3] if viable else focus[:3]
+
+    parts = []
+    if notes:
+        parts.append("Got it: " + ", ".join(notes) + ".")
+    if hidden_now:
+        names = sorted({brain.short(r) for r, _ in hidden if r["id"] in hidden_now})
+        if names:
+            parts.append("Hidden " + " and ".join(names) + " for this session.")
+
+    if not shown:
+        parts.append("Everything in the reviewed set is ruled out by your "
+                     "current filters. Try \"show everything again\" or loosen one.")
+    elif not state.interests and not state.skills and not relevant:
+        parts.append("Here's the reviewed set ordered by decision. Tell me the "
+                     "kind of work you want and I'll rank it for you.")
+        picks = sorted(shown, key=lambda r: ORDER_KEY.get(r["decision"], 9))[:5]
+    elif viable:
+        best = viable[0]
+        why = (" (" + best["fit"][0] + ")") if best.get("fit") else ""
+        parts.append(f"Best match: {best['title']}{why}. Not a clean send yet, "
+                     f"because {brain.decision_phrase(best)}."
+                     if best["decision"] != "send" else
+                     f"Best match: {best['title']}{why}, and {brain.decision_phrase(best)}.")
+        for other in viable[1:3]:
+            if other.get("fit"):
+                parts.append(f"{other['title']} is a partial fit "
+                             f"({other['fit'][0]}), but "
+                             f"{brain.decision_phrase(other)}.")
+    else:
+        parts.append("Nothing relevant clears your requirements right now. "
+                     "The closest roles are excluded on pay, shown below so "
+                     "you can see why.")
+
+    left_out = [(r, "below your pay floor") for r in shown
+                if r not in picks and r["decision"] == "excluded"]
+    left_out += [(r, "not related to what you asked") for r in shown
+                 if r not in picks and r["decision"] != "excluded"
+                 and relevant and r not in relevant]
+    left_out += [(r, why) for r, why in hidden if r["id"] not in hidden_now]
+    if left_out:
+        parts.append("Left out: " + "; ".join(
+            f"{brain.short(r)} ({why})" for r, why in left_out[:4]) + ".")
+    parts.append("(The demo only has 5 listings, so this shows how decisions "
+                 "are made, not a real search.)")
+
+    state.last_shown = [r["id"] for r in picks]
+    state.last_query = message
+    return respond(
+        state, "search", interpreter, " ".join(parts),
+        [brain.card(r, salary_text) for r in picks],
+        ["Extract stipend, work mode, skills, interests and exclusions "
+         "from the message.",
+         "Merge them into the session profile.",
+         "Run the deterministic policy engine on reviewed evidence.",
+         "Drop excluded topics and hidden roles; rank by topic and skill "
+         "fit with negation-aware duty tagging.",
+         "Explain every shown and left-out decision."],
+        follow_ups(state, picks[0] if picks else None), understood=notes)
+
+
+def detail(state, refs, notes):
+    rows = {r["id"]: brain.apply_profile(r, state)
+            for r in policies(state.research_floor, state.engineering_floor)}
+    picked = [rows[i] for i in refs if i in rows][:2]
+    parts = []
+    for row in picked:
+        _, reasons = brain.fit(row, state)
+        row["fit"] = reasons
+        pay = salary_text(row)
+        line = f"{row['title']} ({pay}): {row['duties']} "
+        line += ("Fit: " + "; ".join(reasons) + ". ") if reasons else ""
+        line += "Decision: " + row["decision"] + ". "
+        if row["conflicts"]:
+            line += "Conflict: " + "; ".join(row["conflicts"]).lower() + ". "
+        if row["unknowns"]:
+            line += ("Still unknown: " + "; ".join(row["unknowns"]).lower() + ". ")
+            if row["decision"] == "verify":
+                line += "Unknowns go to verification; they're never treated as a yes or a no. "
+        if row.get("note"):
+            line += "Evidence note: " + row["note"]
+        parts.append(line.strip())
+    if not parts:
+        parts = ["Which role do you mean? Name the company or say \"the first one\"."]
+    state.last_shown = [r["id"] for r in picked] or state.last_shown
+    top = picked[0] if picked else None
+    return respond(
+        state, "detail", "deterministic", " ".join(parts),
+        [brain.card(r, salary_text) for r in picked],
+        ["Resolve the referenced role from the conversation.",
+         "Re-run the policy engine with the session profile.",
+         "Report fit, conflicts, unknowns and source notes."],
+        follow_ups(state, top), understood=notes)

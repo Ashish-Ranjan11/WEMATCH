@@ -1,5 +1,5 @@
 {
-  "scope": "Synthetic host picks; not an Elip production test. All policy actions are explicitly selected demo approvals. No live model inference.",
+  "scope": "Synthetic host picks; not a host-agent production test. All policy actions are explicitly selected demo approvals. No live model inference.",
   "controls": {
     "research_floor": 10000,
     "software_floor": 20000,

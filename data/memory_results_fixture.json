@@ -195,5 +195,5 @@
       "ms": 0.92
     }
   ],
-  "limitations": "Authored demonstration scenarios; fixture proposals are scripted and do not measure LLM extraction. Ollama mode simulates accepting every model edit for evaluation only, not the interactive confirmation workflow. No real candidate or Elip data."
+  "limitations": "Authored demonstration scenarios; fixture proposals are scripted and do not measure LLM extraction. Ollama mode simulates accepting every model edit for evaluation only, not the interactive confirmation workflow. No real candidate or host-agent data."
 }

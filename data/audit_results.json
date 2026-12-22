@@ -212,13 +212,11 @@
   },
   "public_source_pilot": {
     "expected": {
-      "elip": "verify",
       "orangewood": "excluded",
       "runanywhere": "verify",
       "unbound": "excluded"
     },
     "actual": {
-      "elip": "verify",
       "runanywhere": "verify",
       "orangewood": "excluded",
       "unbound": "excluded"
@@ -226,5 +224,5 @@
     "matches": 4,
     "count": 4
   },
-  "limitations": "Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or Elip output used."
+  "limitations": "Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or host-agent output used."
 }

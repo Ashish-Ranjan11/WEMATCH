@@ -8,6 +8,6 @@ report={}
 for group,jobs in fixtures.items():
     result=evaluate_all(Policy(),[Job.model_validate(j) for j in jobs]); actual={r['id']:r['decision'] for r in result['results']}
     report[group]={'counts':result['counts'],'matches':sum(actual.get(k)==v for k,v in expected[group].items()),'total':len(expected[group]),'actual':actual}
-report['limitations']='Transcript-derived facts are unverified snapshots. Synthetic labels encode specified policy. No live Elip integration or live LLM used; no general eligibility claim.'
+report['limitations']='Transcript-derived facts are unverified snapshots. Synthetic labels encode specified policy. No live host-agent integration or live LLM used; no general eligibility claim.'
 (root/'data/policy_results.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))

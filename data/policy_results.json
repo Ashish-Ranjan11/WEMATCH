@@ -39,5 +39,5 @@
       "remote-us": "excluded"
     }
   },
-  "limitations": "Transcript-derived facts are unverified snapshots. Synthetic labels encode specified policy. No live Elip integration or live LLM used; no general eligibility claim."
+  "limitations": "Transcript-derived facts are unverified snapshots. Synthetic labels encode specified policy. No live host-agent integration or live LLM used; no general eligibility claim."
 }
