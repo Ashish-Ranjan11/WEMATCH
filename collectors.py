@@ -10,13 +10,16 @@ import json
 import re
 from urllib.request import Request, urlopen
 
+from security import scrub_surrogates
+
 UA = "WEMATCH listing collector (+https://github.com/Ashish-Ranjan11/WEMATCH)"
 
 
 def get_json(url, timeout=30):
     req = Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     with urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+        # a stray "\ud800" escape in a feed would break hashing and the db write
+        return scrub_surrogates(json.loads(r.read().decode("utf-8")))
 
 
 def text_of(markup):

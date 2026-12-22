@@ -25,3 +25,6 @@ data/operational.sqlite3*
 *.pem
 *.key
 .DS_Store
+
+# fixture-reader runs of reliability/run.py
+reliability/results_fixture_*

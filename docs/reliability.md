@@ -30,8 +30,9 @@ The cases come from failures that the research turned up in real products: remot
 | `reliability/heldout.json` | 30 | a separate writer who never saw the code |
 | `reliability/heldout2.json` | 40 | a second blind writer, harder and messier wording |
 | `reliability/heldout3.json` | 50 | a third blind writer, written to look like an ordinary week of listings |
+| `reliability/edge_cases.json` | 56 | me, from bugs found by two edge-case passes (bad dates, pay of 0, "up to" pay, extra fields, then fees hidden behind a "no fee" line, US-only lines about other teams, and model quotes whose sentence flips after the quote). A development set, not blind |
 
-Only a set's first run counts as blind. Once I fix rules after looking at a set's failures, that set becomes a regression test and its later scores don't count.
+`edge_cases.json` runs at 0 WEMATCH errors, but I wrote it while fixing those exact bugs, so it's a regression test and I don't quote a ratio for it. Only a set's first run counts as blind. Once I fix rules after looking at a set's failures, that set becomes a regression test and its later scores don't count.
 
 ## Results
 
@@ -78,7 +79,9 @@ Until round 3 the layer trusted whatever structured fields an agent sent and onl
 - A clear pay figure in the listing beats the agent's number. The disagreement is kept in the reasons.
 - If the listing talks about pay or money but never confirms the agent's figure, the figure is dropped and the pick goes to verify. If the listing doesn't mention pay at all, the agent's structured field stands.
 - An office requirement in the text beats a remote tag. "Hybrid optional", "remote, Karnataka residents only" and an onsite tag over text that says remote all go to verify.
-- A remote tag on its own doesn't establish that someone in India can take the job. The location or the text has to say so.
+- A remote tag on its own doesn't establish that someone in India can take the job. The location or the text has to say so. The location is read even when the pick has no description (until round 4 an empty description skipped it, so `remote: true` with "Remote - US" could be sent). A location that keeps the remote role in another country, like "Remote - US", is excluded.
+- Pay with only a maximum ("up to ₹X") is a ceiling, not the stipend: excluded if it's below the floor, verify otherwise.
+- An `applications` value the agent sends is still taken as stated. The runner passes each case's board freshness that way, and treating an agent's "open" as unconfirmed would have changed decisions in the blind sets after their first run, so it stays as it was. Since round 4 the decision is labelled honestly instead: `freshness` is `"agent_reported"` and a reason line says the open state wasn't checked on the employer's job board. That label changed no decision in any set, in either mode. Picks with no value need the board check by default.
 - Fees, "position filled", experience requirements and risky apply links found in the text are added even if the agent's fields are clean.
 
 ## Adjudicated labels
@@ -97,6 +100,7 @@ python reliability/run.py heldout3.json    # held-out set 3
 python reliability/run.py                  # development set
 python reliability/run.py heldout.json     # held-out set 1
 python reliability/run.py heldout2.json    # held-out set 2
+python reliability/run.py edge_cases.json  # edge cases (development set)
 ```
 
 Results are written next to the case files as `results_<file>`.
@@ -108,6 +112,46 @@ Results are written next to the case files as `results_<file>`.
 - Pay conversion uses fixed rates.
 - All of the sets are written in English by AI writers asked to imitate real postings. Real listings will still surprise it.
 
+## Model reader (not blind)
+
+Rules stay as the first pass, because they're fast, free and explainable. When they leave a fact unknown that matters for this candidate (pay, remote from India, internship, a fee, "position filled", years of experience), `model_reader.py` can ask a model to read the listing. It's off unless `WEMATCH_READER` is set.
+
+How a model fact gets used:
+
+1. Only the fields the rules left unknown and the policy cares about are asked for. Fee, filled and experience are only asked when cheap trigger words are in the text. Most picks never reach the model.
+2. One call per pick, temperature 0, JSON out. Each fact must come with a quote from the listing.
+3. Code then checks every fact. The quote has to be at least 12 characters and appear in the listing (after normalising case, spaces, quote marks and dashes), and the value has to come back out of the quote with our own regexes: `pay_from_text` gives the same monthly figure within 10%, a remote quote contains a work-mode term, and so on. Anything that fails is dropped and counted as `rejected`.
+4. A model fact only fills an unknown. It never overrides a rule. If it contradicts one, the pick goes to verify with both sentences quoted.
+5. Timeouts, HTTP errors, quota errors and bad JSON fall back to the rules for that pick and are counted as `failed`. The request still succeeds.
+
+Every decision now carries `evidence` (field, value, quote, source), and the response has a `reader` block with calls, used, rejected and failed counts. Reasons say "(read by model)" where a model fact was used.
+
+### Fixture method
+
+Tests and CI never call a real model. `reliability/reader_fixtures.json` holds recorded responses keyed by a hash of each listing's title and text, and `--reader fixture` replays them. The file includes bad answers on purpose: a quote that isn't in the listing, a real quote with the wrong value, malformed JSON, a timeout and HTTP errors. These are all checked to be dropped or counted as failures.
+
+`reliability/reader_cases.json` is a small development set with wording the rules miss (pay in words, unusual remote phrasing). **I wrote it while building the reader, and the fixtures were written for it, so it is not blind.** It shows the checking works end to end. It says nothing about how often a real model gets a real listing right.
+
+These numbers come from replaying the recorded, hand-written fixture answers, not from a live model run.
+
+| Run | WEMATCH errors, rules only | WEMATCH errors, fixture reader | Model calls | Facts used | Facts rejected | Calls failed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cases.json` (24 cases) | 0 | 0 | 4 | 0 | 1 | 0 |
+| `heldout.json` (30) | 0 | 0 | 6 | 1 | 1 | 0 |
+| `heldout2.json` (40) | 0 | 0 | 6 | 0 | 2 | 1 |
+| `heldout3.json` (50) | 0 | 0 | 8 | 0 | 0 | 3 |
+| `edge_cases.json` (56, not blind) | 0 | 0 | 18 | 5 | 9 | 0 |
+| `reader_cases.json` (10, not blind) | 8 | 0 | 10 | 9 | 0 | 0 |
+
+On the four main sets the reader changes nothing: every case was already at its gold decision, and the bad fixture answers (wrong quotes, wrong values, timeouts, HTTP errors) are dropped or counted as failed without moving a decision. On `reader_cases.json` the rules alone leave 3 sendable picks in verify, send 3 that should be excluded (a fee, a filled role and an experience bar written in words they don't parse) and leave 2 more in verify that should be excluded (pay below the floor and an onsite requirement, both in wording they can't read). With the fixture answers all 10 reach gold.
+
+```bash
+python reliability/run.py heldout3.json --reader fixture
+python reliability/run.py reader_cases.json --reader fixture
+```
+
+Fixture runs are written to `results_fixture_<file>` so they don't overwrite the rules-only results. `run.py` exits with 1 if WEMATCH makes any error, which is what CI checks.
+
 ## Next
 
-Rules stay as the first pass, because they're fast, free and explainable. For listings where the rules abstain or see something odd, a model reads the text and returns facts with a quote for each one. The code checks that every quote is really in the listing before using the fact, so the model can't add anything that isn't there. That pass gets its own blind set before any number goes on the site.
+The reader needs its own blind set, written by someone who hasn't seen the code, and run once with a live free-tier key. Until then there's no reader number on the site.

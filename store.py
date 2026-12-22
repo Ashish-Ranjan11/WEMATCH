@@ -12,6 +12,8 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from security import current_tenant
+
 SCHEMA = [
     """CREATE TABLE IF NOT EXISTS listings (
         id TEXT PRIMARY KEY,
@@ -48,10 +50,15 @@ SCHEMA = [
         listings INTEGER NOT NULL,
         error TEXT
     )""",
-    "CREATE TABLE IF NOT EXISTS policies (cid TEXT PRIMARY KEY, body TEXT NOT NULL)",
+    # policies are per tenant; the old single-tenant `policies` table is
+    # copied in as tenant "public" by Store.migrate()
+    """CREATE TABLE IF NOT EXISTS tenant_policies (
+        tenant TEXT NOT NULL, cid TEXT NOT NULL, body TEXT NOT NULL,
+        PRIMARY KEY (tenant, cid)
+    )""",
     """CREATE TABLE IF NOT EXISTS feedback (
         cid TEXT NOT NULL, oid TEXT NOT NULL, signal TEXT NOT NULL,
-        reason TEXT, at TEXT NOT NULL
+        reason TEXT, at TEXT NOT NULL, tenant TEXT NOT NULL DEFAULT 'public'
     )""",
 ]
 
@@ -69,41 +76,118 @@ class Store:
         with self.tx() as db:
             for stmt in SCHEMA:
                 db.execute(stmt)
+        self.migrate()
+
+    def _has_table(self, db, name):
+        if self.pg:
+            return db.execute("SELECT 1 FROM information_schema.tables WHERE table_schema=current_schema()"
+                              " AND table_name=?", (name,)).fetchone() is not None
+        return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                          (name,)).fetchone() is not None
+
+    def _has_column(self, db, table, column):
+        if self.pg:
+            return db.execute("SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema()"
+                              " AND table_name=? AND column_name=?",
+                              (table, column)).fetchone() is not None
+        return any(r[1] == column for r in db.execute(f"PRAGMA table_info({table})").fetchall())
+
+    def migrate(self):
+        """Bring a pre-tenant database up to date. Safe to run every startup.
+
+        Rows written before tenants existed belong to "public". The old
+        policies table is renamed rather than dropped, so nothing is lost.
+        """
+        with self.tx() as db:
+            if not self._has_column(db, "feedback", "tenant"):
+                db.execute("ALTER TABLE feedback ADD COLUMN tenant TEXT NOT NULL DEFAULT 'public'")
+            if self._has_table(db, "policies"):
+                db.execute("INSERT INTO tenant_policies (tenant, cid, body)"
+                           " SELECT 'public', cid, body FROM policies p WHERE NOT EXISTS"
+                           " (SELECT 1 FROM tenant_policies t WHERE t.tenant='public' AND t.cid=p.cid)")
+                if self._has_table(db, "policies_v0"):
+                    db.execute("DROP TABLE policies")
+                else:
+                    db.execute("ALTER TABLE policies RENAME TO policies_v0")
 
     @contextmanager
-    def tx(self):
+    def tx(self, immediate=False):
+        """One transaction. immediate=True takes SQLite's write lock up front
+        (BEGIN IMMEDIATE), so a read-modify-write can't interleave with another
+        writer, in this process or another one."""
         if self.pg:
             import psycopg
             with psycopg.connect(self.url, autocommit=False, connect_timeout=10) as conn:
                 yield _PG(conn)
         else:
             with self.lock:
-                conn = sqlite3.connect(self.path)
+                conn = sqlite3.connect(self.path, timeout=30)
                 try:
+                    if immediate:
+                        conn.isolation_level = None
+                        conn.execute("BEGIN IMMEDIATE")
                     yield conn
                     conn.commit()
+                except BaseException:
+                    conn.rollback()
+                    raise
                 finally:
                     conn.close()
 
     # ---------------------------------------------------------- policies
+    # Policies and feedback belong to the tenant of the current request
+    # (security.current_tenant(), "public" outside a request). Listings are shared.
     def get_policy(self, cid):
         with self.tx() as db:
-            row = db.execute("SELECT body FROM policies WHERE cid=?", (cid,)).fetchone()
+            row = db.execute("SELECT body FROM tenant_policies WHERE tenant=? AND cid=?",
+                             (current_tenant(), cid)).fetchone()
         return json.loads(row[0]) if row else None
 
     def put_policy(self, cid, body):
-        with self.tx() as db:
-            db.execute("DELETE FROM policies WHERE cid=?", (cid,))
-            db.execute("INSERT INTO policies VALUES (?,?)", (cid, json.dumps(body)))
+        self.update_policy(cid, lambda stored: body)
+
+    def update_policy(self, cid, change, feedback=None):
+        """Read, change and write one policy in a single transaction.
+
+        change(stored body or None) returns the body to save. Two writers on
+        the same candidate queue up instead of both reading the old body and
+        the second one wiping out the first (a lost rejection would send a
+        pick the candidate already turned down). SQLite takes the write lock
+        with BEGIN IMMEDIATE; Postgres takes a transaction-scoped advisory
+        lock on (tenant, cid), which also covers a candidate with no row yet,
+        and then locks the row with SELECT ... FOR UPDATE.
+
+        feedback=(oid, signal, reason) adds the history row in the same
+        transaction. Returns the saved body.
+        """
+        tenant = current_tenant()
+        with self.tx(immediate=True) as db:
+            if self.pg:
+                db.execute("SELECT pg_advisory_xact_lock(hashtext(?))", (f"policy|{tenant}|{cid}",))
+                row = db.execute("SELECT body FROM tenant_policies WHERE tenant=? AND cid=? FOR UPDATE",
+                                 (tenant, cid)).fetchone()
+            else:
+                row = db.execute("SELECT body FROM tenant_policies WHERE tenant=? AND cid=?",
+                                 (tenant, cid)).fetchone()
+            body = change(json.loads(row[0]) if row else None)
+            db.execute("DELETE FROM tenant_policies WHERE tenant=? AND cid=?", (tenant, cid))
+            db.execute("INSERT INTO tenant_policies (tenant, cid, body) VALUES (?,?,?)",
+                       (tenant, cid, json.dumps(body)))
+            if feedback:
+                oid, signal, reason = feedback
+                db.execute("INSERT INTO feedback (cid, oid, signal, reason, at, tenant) VALUES (?,?,?,?,?,?)",
+                           (cid, oid, signal, reason, now(), tenant))
+        return body
 
     def add_feedback(self, cid, oid, signal, reason):
         with self.tx() as db:
-            db.execute("INSERT INTO feedback VALUES (?,?,?,?,?)", (cid, oid, signal, reason, now()))
+            db.execute("INSERT INTO feedback (cid, oid, signal, reason, at, tenant) VALUES (?,?,?,?,?,?)",
+                       (cid, oid, signal, reason, now(), current_tenant()))
 
     def history(self, cid):
         with self.tx() as db:
-            rows = db.execute("SELECT oid, signal, reason, at FROM feedback WHERE cid=? ORDER BY at",
-                              (cid,)).fetchall()
+            rows = db.execute("SELECT oid, signal, reason, at FROM feedback WHERE tenant=? AND cid=? ORDER BY at",
+                              (current_tenant(), cid)).fetchall()
         return [dict(zip(("opportunity_id", "signal", "reason", "at"), r)) for r in rows]
 
     # ---------------------------------------------------------- listings

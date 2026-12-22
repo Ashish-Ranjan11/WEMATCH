@@ -31,7 +31,7 @@
 .search-meta{font-size:12px;color:var(--dim);margin:14px 2px 8px}
 .results{display:grid;gap:8px}
 .result{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:6px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#171716;align-items:start}
-.result-head{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:16px;padding:0 16px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.result-head{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:16px;padding:0 16px 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .agent-says{font-size:12px;color:var(--sub);padding-top:3px}
 .tally{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 14px;font-size:13px;color:var(--sub)}
 .tally strong{display:block;font-family:var(--heading);font-size:26px;color:var(--ink);font-weight:600;letter-spacing:-.5px}
@@ -43,7 +43,7 @@
 .result .badge{justify-self:start}
 .result .why{grid-column:1/-1;font-size:13px;color:var(--sub);line-height:1.55}
 .result .why b{font-weight:500;color:var(--ink)}
-.badge{align-self:start;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid #4a4640;color:var(--sub);text-transform:lowercase}
+.badge{align-self:start;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #4a4640;color:var(--sub);text-transform:lowercase}
 .badge.send{border-color:#5f8f62;color:#a8d4aa}
 .badge.verify{border-color:#8a6d3b;color:#e7c27d}
 .badge.excluded,.badge.suppress{border-color:#5a3a35;color:#d79a8f}
@@ -55,26 +55,71 @@
 .tested td.num{text-align:right;font-variant-numeric:tabular-nums}
 .tested td.ratio{color:var(--accent);font-weight:600}
 @media(max-width:980px){.search-form{grid-template-columns:1fr 1fr}.search-form input[type=text]{grid-column:1/-1}.tested-grid{grid-template-columns:1fr}}
+.rectify-sec{padding-block:70px 80px;border-top:1px solid var(--line)}
+.rectify-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.col-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 2px 8px}
+.agent-panel{border:1px solid #403d38;border-radius:14px;background:#171716;padding:14px 16px}
+.agent-panel .preview-kicker{margin-top:14px}
+.agent-panel .preview-kicker:first-child{margin-top:0}
+.said{font-size:13px;color:var(--sub);border-left:1px solid var(--accent);padding:2px 0 2px 10px;margin:8px 0 4px}
+.fixes{display:grid;gap:8px}
+.fixes .result .outcome{justify-self:start;align-self:start}
+.quote{grid-column:1/-1;font-size:12px;color:var(--ink);border-left:1px solid #50463c;padding-left:10px}
+.quote small{color:var(--dim);margin-left:6px;font-size:12px}
+.quote small.model{color:var(--accent)}
+.gap-card{padding:14px 16px;border:1px dashed #56524c;border-radius:12px;font-size:13px;color:var(--sub)}
+.gap-card b{font-weight:500;color:var(--ink)}
+.gap-card code{font-size:12px;color:#ffd8c0}
+.should{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.should .badge,.job-head .badge{text-transform:none}.job-head .badge{white-space:nowrap}@media(max-width:540px){.wm-prefix{display:none}}
+.rectify-form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.rectify-form label{white-space:normal;flex-direction:column;align-items:stretch;gap:6px}
+.rectify-form label code{font-size:12px;color:#ffd8c0}
+.rectify-form textarea{background:#121211;border:1px solid #3a3733;border-radius:9px;color:var(--ink);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;padding:11px 12px;min-height:150px;resize:vertical;width:100%}
+.rectify-form textarea:focus-visible,.search-form input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:980px){.rectify-grid{grid-template-columns:1fr}.rectify-form{grid-template-columns:1fr}}
+@media(max-width:540px){.rectify-sec{padding-block:45px}}
+.job{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#171716;min-width:0}
+.job-head{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.job-head>div{min-width:0}
+.job h3{font-size:15px;letter-spacing:-.2px;font-weight:600;overflow-wrap:anywhere}
+.job .where{font-size:12px;color:var(--dim);margin-top:3px}
+.fix-line{margin-top:11px;padding-top:11px;border-top:1px solid #2e2d2a}
+.fix-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
+.fix-tags .todo{font-size:12px;color:var(--accent)}
+.fix-line p{font-size:13px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
+.fix-line p b{font-weight:500;color:var(--ink)}
+.fix-line .quote,.job>.quote{margin-top:6px}
+.job>.quote{margin-top:11px}
+.agent-rank{display:none;font-size:12px;color:var(--dim);margin-top:3px}
+@media(max-width:780px){.agent-rank{display:block}}
+.preview-row .outcome,.outcome{font-size:12px}
+/* nothing in the sample card or the Rectify columns goes below 12px, phone included */
+.stage-head .sub,.status,.preview-tab,.preview-kicker,.preview-row,.preview-row small,.preview-footer,.preview-footer a,.context-note,.proof .proof-item span,.foot-label,.col-label,.said,.quote,.agent-rank{font-size:12px}
+@media(max-width:540px){.preview-tab{padding:6px 8px}.preview-row small{line-height:1.45}}
+
+/* phones: nothing under 12px */
+@media(max-width:540px){.context-note,.stage-head .sub,.status,.pipe small,.pipe b,.schematic,.preview-tab,.preview-kicker,.preview-row small,.outcome,.preview-footer,.preview-footer a,.retry,.foot-label,.proof .proof-item+p,.proof .proof-item span,.arch-card .label,.arch-card .stack,.scope,.footer,.nav .nav-cta,.eyebrow,.preview-row,.code-tab{font-size:12px}}
 </style>
 <link rel="stylesheet" href="/assistant-assets/assistant.css">
 </head>
 <body>
 <header class="top wrap">
  <a class="brand" href="/" aria-label="WEMATCH home"><i class="brand-mark" aria-hidden="true"></i><span>wematch<span class="dot">.</span></span></a>
- <nav class="nav" aria-label="Main navigation"><a href="#search">Live demo</a><a href="#approach">How it works</a><a href="#integrate">Integrate</a><a href="/docs">API docs</a><a class="nav-cta" href="/case-study">Case study</a></nav>
+ <nav class="nav" aria-label="Main navigation"><a href="#search">Live demo</a><a href="#rectify">Rectify</a><a href="#approach">How it works</a><a href="#integrate">Integrate</a><a href="/docs">API docs</a><a class="nav-cta" href="/case-study">Case study</a></nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="home-title">
  <div class="hero-grid">
   <div class="hero-copy">
-   <p class="eyebrow">An intelligence layer for AI job agents</p>
+   <p class="eyebrow">For people building AI job agents</p>
    <h1 id="home-title"><span class="line"><span>Agents find jobs.</span></span><span class="line"><span>WEMATCH decides</span></span><span class="line"><span class="highlight">what to send.</span></span></h1>
    <p class="description">A decision layer any job-filtering agent calls before it shows a pick. It remembers what the candidate needs, checks every listing against evidence, never guesses a missing fact, and turns each unknown into a concrete next step.</p>
-   <div class="hero-actions"><a class="primary" href="#search">See it on live listings <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="#integrate">Plug it into your agent</a></div>
-   <p class="context-note">REST at <code>/v1</code> and an MCP server at <code>/mcp</code>. The demo below runs on live postings from Indian startups' job boards.</p>
+   <div class="hero-actions"><a class="primary" href="#search">Try the demo <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="#integrate">Plug it into your agent</a></div>
+   <p class="context-note">REST at <code>/v1</code> and an MCP server at <code>/mcp</code>. The search demo further down uses postings collected from Indian startups' job boards. The sample card always runs on the same five listings, which I checked by hand.</p>
   </div>
-  <section class="stage" id="stage" aria-label="Live layer output">
-   <div class="stage-head"><div><div class="title">The layer, live</div><p class="sub">POST /v1/evaluate on five reviewed listings</p></div><div class="status" id="home-status" role="status"><span class="status-dot"></span><span id="status-text">Connecting</span></div></div>
+  <section class="stage" id="stage" aria-label="Example layer output">
+   <div class="stage-head"><div><div class="title">One real call to the layer</div><p class="sub">POST /v1/evaluate on five fixed sample listings</p></div><div class="status" id="home-status" role="status"><span class="status-dot"></span><span id="status-text">Calling</span></div></div>
    <div class="preview">
     <div class="preview-tabs" role="tablist" aria-label="Layer outputs">
      <button class="preview-tab" role="tab" type="button" id="home-tab-decide" data-key="decide" aria-selected="true" aria-controls="preview-body">Decisions</button>
@@ -82,26 +127,26 @@
      <button class="preview-tab" role="tab" type="button" id="home-tab-memory" data-key="memory" aria-selected="false" aria-controls="preview-body">Memory</button>
     </div>
     <div class="preview-body" id="preview-body" role="tabpanel" aria-labelledby="home-tab-decide" aria-live="polite"><div class="loading"><i class="spinner" aria-hidden="true"></i>Calling the layer…</div></div>
-    <div class="preview-footer"><span id="preview-meta">POST /v1/evaluate</span><a href="/docs#/intelligence%20layer/evaluate_picks_v1_evaluate_post">Try it in the API docs <span aria-hidden="true">›</span></a></div>
+    <div class="preview-footer"><span id="preview-meta">POST /v1/evaluate</span><a href="/docs#/decision%20layer/evaluate_picks_v1_evaluate_post">Try it in the API docs <span aria-hidden="true">›</span></a></div>
    </div>
   </section>
  </div>
- <div class="hero-foot"><span class="foot-label">Independent project · December 2026</span><div class="proof"><div class="proof-item"><strong>4</strong><span>Decisions: send, verify, exclude, suppress</span></div><div class="proof-item"><strong>6</strong><span>MCP tools for any LLM agent</span></div><div class="proof-item"><strong id="test-count">265</strong><span>Automated tests</span></div></div></div>
+ <div class="hero-foot"><span class="foot-label">Independent project · December 2026</span><div class="proof"><div class="proof-item"><strong>4</strong><span>Decisions: send, verify, excluded, suppress</span></div><div class="proof-item"><strong>8</strong><span>MCP tools for any LLM agent</span></div><div class="proof-item"><strong id="test-count">500+</strong><span>Automated tests</span></div></div></div>
 </section>
 <section class="approach" id="approach"><div class="wrap">
- <div class="approach-head"><h2>Your agent keeps its search.<br>The layer owns the decision.</h2><p>Retrieval and ranking stay in the host agent. WEMATCH sits between its picks and the candidate, and every outcome comes with the reason and the evidence.</p></div>
+ <div class="approach-head"><h2>Your agent still does the search.<br>WEMATCH checks each pick.</h2><p>Finding and ranking jobs stays in your agent. WEMATCH runs between its picks and the candidate. Every decision comes back with its reason and, when the layer read a fact from the posting's text, the line it used.</p></div>
  <div class="architecture">
-  <div class="arch-card"><span class="label">Remember</span><h3>Durable candidate policy.</h3><p>Stipend floors per role type, remote needs, interests, skills and ruled-out work survive across sessions. Rejected or applied roles are never recommended again.</p><div class="stack">Policy store · Feedback signals · SQLite</div></div>
+  <div class="arch-card"><span class="label">Remember</span><h3>Durable candidate policy.</h3><p>Stipend floors per role type, remote needs, interests, skills and ruled-out work survive across sessions. A role the candidate rejected or applied to stays out of later batches, and so do its reposts. A different role at the same company still gets checked on its own.</p><div class="stack">Policy store · Feedback signals · SQLite</div></div>
   <div class="arch-card"><span class="label">Decide</span><h3>Evidence before ranking.</h3><p>Hard rules exclude, missing facts become verify instead of a guess, and fit is scored with a skill ontology that reads "no ML duties" as not ML.</p><div class="stack">Deterministic policy · Ontology · Optional MiniLM</div></div>
   <div class="arch-card"><span class="label">Act</span><h3>Unknowns become next steps.</h3><p>For every verify, the layer plans the shortest path to a send: one drafted employer message, an automatic listing re-check, or a single question for the candidate.</p><div class="stack">Ranked action plans · Drafts · Source checks</div></div>
  </div>
- <p class="scope">The hosted demo runs deterministic policy and ontology ranking on five reviewed listings. My Qwen 2.5 and MiniLM experiments ran locally and are written up in the repo; the site itself doesn't call a model.</p>
+ <p class="scope">Decisions come from fixed rules and a skill ontology. The sample card and Rectify use five listings I checked by hand; the live demo uses collected postings. An optional model reader can fill facts the rules leave unknown, and a fact is only used if its quote is found in the listing; <code>/health</code> says whether it is switched on. My Qwen 2.5 and MiniLM experiments ran locally and are written up in the repo.</p>
  <div class="hero-actions"><a class="primary" href="/case-study">See it on real conversations <span class="arrow" aria-hidden="true"></span></a></div>
 </div></section>
 <section class="search-sec wrap" id="search" aria-labelledby="search-title">
  <div class="search-head">
-  <div><p class="eyebrow">Live demo</p><h2 id="search-title">An ordinary agent picks. The layer decides.</h2>
-  <p>A plain keyword agent, the way most job agents work today, matches your words and trusts the board's tags. It runs on live postings from Indian startups' job boards. WEMATCH then reviews every one of its picks against what you set here.</p></div>
+  <div><p class="eyebrow">Live demo</p><h2 id="search-title">A keyword agent picks, then WEMATCH checks the picks.</h2>
+  <p>The agent here is a plain keyword matcher that trusts the board's tags, like a lot of job agents today. It searches postings collected from Indian startups' job boards. WEMATCH then checks each of its picks against what you set below. The demo reads the topics in your search as the candidate's interests, and treats clearly unrelated work as off-topic, so an ML search doesn't pass a DevOps role.</p></div>
  </div>
  <form class="search-form" id="search-form">
   <input type="text" id="q" placeholder="What the student asks for, e.g. ML internship" aria-label="What the student asks for">
@@ -114,23 +159,41 @@
  <div class="tally" id="tally"></div>
  <div class="results" id="results"></div>
 </section>
+<section class="rectify-sec wrap" id="rectify" aria-labelledby="rectify-title">
+ <div class="search-head">
+  <div><p class="eyebrow">Rectify</p><h2 id="rectify-title">Already shown? Check what the agent said.</h2>
+  <p>Send what your agent showed, applied to or hid, what it told the candidate, and the chat. WEMATCH returns each mistake with the fix, plus the line of the listing behind it when there is one. Below is an example agent answer on the five demo listings.</p></div>
+ </div>
+ <div class="search-meta" id="rectify-meta" aria-live="polite"></div>
+ <div class="tally" id="rectify-summary"></div>
+ <div class="rectify-grid">
+  <div><p class="col-label">Agent's answer</p><div class="agent-panel" id="rectify-agent"><div class="loading">Loading the example…</div></div></div>
+  <div><p class="col-label">Corrections</p><div class="fixes" id="rectify-fixes" aria-busy="true"></div></div>
+ </div>
+ <form class="search-form rectify-form" id="rectify-form">
+  <label for="rectify-input"><span>Your agent's output, as a <code>POST /v1/audit</code> body. Edit the example or paste your own.</span><textarea id="rectify-input" spellcheck="false" autocomplete="off"></textarea></label>
+  <button type="submit" id="rectify-run">Run the audit</button>
+ </form>
+</section>
 <section class="integrate wrap" id="integrate">
- <h2>Two ways in. Five minutes.</h2>
+ <h2>Connect over REST or MCP</h2>
  <div class="integrate-grid">
   <div class="steps">
    <div class="step"><b>01</b><div><h3>Save the candidate's policy</h3><p><code>PUT /v1/candidates/{id}/policy</code> or the <code>set_candidate_policy</code> tool. Floors, remote, interests, skills, exclusions.</p></div></div>
    <div class="step"><b>02</b><div><h3>Evaluate picks before showing them</h3><p><code>POST /v1/evaluate</code> with your agent's picks. Show only <code>deliver</code>; label verify picks as unconfirmed.</p></div></div>
    <div class="step"><b>03</b><div><h3>Run the next actions</h3><p>Each verify comes with a drafted employer question, a listing re-check or a candidate question, ranked by fit.</p></div></div>
-   <div class="step"><b>04</b><div><h3>Send feedback back</h3><p><code>POST /v1/feedback</code>. Rejections and applications are suppressed in every future batch.</p></div></div>
+   <div class="step"><b>04</b><div><h3>Send feedback back</h3><p><code>POST /v1/feedback</code>. That role and its reposts are suppressed in later batches. Saving the policy again doesn't clear them.</p></div></div>
+   <div class="step"><b>05</b><div><h3>Audit what already went out</h3><p><code>POST /v1/audit</code> or <code>audit_agent_output</code> for past answers. Results from open job sources go through <code>guard_upstream_results</code> before they are shown.</p></div></div>
   </div>
   <div class="code">
    <div class="code-tabs" role="tablist" aria-label="Integration examples"><button class="code-tab" role="tab" type="button" data-code="rest" aria-selected="true">REST</button><button class="code-tab" role="tab" type="button" data-code="mcp" aria-selected="false">MCP client</button><button class="code-tab" role="tab" type="button" data-code="out" aria-selected="false">Response</button></div>
-<pre id="code-rest"><span class="c"># Your agent's picks in, decisions out</span>
+<pre id="code-rest"><span class="c"># Your agent's picks in, decisions out.
+# With an API key, add -H 'x-api-key: wm_...'</span>
 curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/evaluate \
   -H 'content-type: application/json' -d '{
   <span class="k">"policy"</span>: {
     "candidate_id": "c42", "remote_only": true,
-    "floors": {"ai_research": 15000},
+    "floors": {"applied_ai": 15000},
     "interests": ["ml"], "skills": ["pytorch"],
     "excluded_topics": ["devops"]
   },
@@ -153,23 +216,65 @@ curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/eva
 
 <span class="c"># Tools: set_candidate_policy, get_candidate_policy,
 # evaluate_recommendations, search_listings,
-# explain_decision, record_feedback.
+# explain_decision, record_feedback,
+# audit_agent_output, guard_upstream_results.
 # Local: python mcp_server.py</span></pre>
-<pre id="code-out" hidden><span class="c"># Trimmed response</span>
+<pre id="code-out" hidden><span class="c"># What the API returns for the REST example.
+# Trimmed: as_of and reader left out, decisions[0] shows 10 of its fields.</span>
 {
-  "summary": {"send": 0, "verify": 1, ...},
-  "decisions": [{
-    "id": "job-7", <span class="k">"decision": "verify"</span>,
-    "fit": ["Matches ML / AI", "Uses PyTorch"],
-    "unknowns": ["India remote permission unknown",
-                 "Current application acceptance unconfirmed"]
-  }],
-  <span class="k">"next_actions"</span>: [{
-    "opportunity_id": "job-7",
-    "steps": [{"type": "ask_employer", "draft": "Hi Acme team,
-      ... Can this role be done fully remotely from India?"},
-      {"type": "check_source", "automatable": true}]
-  }]
+  "candidate_id": "c42",
+  "floors": {
+    "ai_research": { "floor": 10000, "floor_source": "default" },
+    "software_engineering": { "floor": 20000, "floor_source": "default" },
+    "applied_ai": { "floor": 15000, "floor_source": "saved" },
+    "other": { "floor": null, "floor_source": "default" }
+  },
+  "summary": { "send": 0, "verify": 1, "excluded": 0, "suppress": 0 },
+  "deliver": [],
+  "decisions": [
+    {
+      "id": "job-7",
+      "title": "Acme — ML Intern",
+      "track": "applied_ai",
+      <span class="k">"decision": "verify"</span>,
+      "fit": [
+        "Matches ML / AI",
+        "Uses PyTorch"
+      ],
+      "floor": 15000,
+      "floor_source": "saved",
+      "freshness": "unknown",
+      "conflicts": [],
+      "unknowns": [
+        "Doesn't say if remote work from India is allowed",
+        "Not seen on the company's own job board recently"
+      ]
+    }
+  ],
+  <span class="k">"next_actions"</span>: [
+    {
+      "opportunity_id": "job-7",
+      "title": "Acme — ML Intern",
+      "fit_score": 1.35,
+      "steps": [
+        {
+          "type": "ask_employer",
+          "fields": ["remote"],
+          "automatable": false,
+          "draft": "Hi Acme team, I'm interested in the ML Intern role. Can this role be done fully remotely from India? Thanks!"
+        },
+        {
+          "type": "check_source",
+          "fields": ["applications"],
+          "automatable": false,
+          "detail": "Re-fetch the listing and confirm it still accepts applications"
+        }
+      ],
+      "manual_steps": 2,
+      "impact": "2 steps to make Acme — ML Intern sendable",
+      "priority": 1
+    }
+  ]
 }</pre>
   </div>
  </div>
@@ -180,11 +285,11 @@ curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/eva
  <div class="tested-grid">
   <div>
    <p>I built test cases from failures documented in real job agents and boards: remote tags on office jobs, US-only "remote" roles, annual stipends stored as monthly, rejected jobs coming back, fees charged to students. The same agent runs each case with and without WEMATCH.</p>
-   <p>Three test sets were written by separate writers who never saw the code. Only each set's first run counts; after that it becomes a regression test.</p>
-   <p>The ratio falls as the wording gets less familiar, which is why the next step is a model pass for the cases rules can't read. <a class="textlink" href="https://github.com/Ashish-Ranjan11/WEMATCH/blob/main/docs/reliability.md">Method and every case</a></p>
+   <p>The three blind sets were written separately by AI models that never saw the code, each asked to imitate real postings. Only each set's first run counts; after that it becomes a regression test.</p>
+   <p>The ratio falls as the wording gets less familiar. That's why there is now an optional model pass for wording the rules can't read. It hasn't had a blind run yet, so it has no number here. <a class="textlink" href="https://github.com/Ashish-Ranjan11/WEMATCH/blob/main/docs/reliability.md">Method and every case</a></p>
   </div>
   <table>
-   <thead><tr><th>Blind set</th><th class="num">Agent alone</th><th class="num">With WEMATCH</th><th class="num">Fewer errors</th></tr></thead>
+   <thead><tr><th>Blind set, first run</th><th class="num">Agent alone</th><th class="num">With WEMATCH</th><th class="num">Fewer errors</th></tr></thead>
    <tbody>
     <tr><td>Set 1 · 30 cases</td><td class="num">20</td><td class="num">8</td><td class="num ratio">2.5×</td></tr>
     <tr><td>Set 2 · 40 harder cases</td><td class="num">28</td><td class="num">13</td><td class="num ratio">2.2×</td></tr>
@@ -206,29 +311,58 @@ const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.classNam
 let selected="decide",serial=0,sample=null;
 const tabs=[...document.querySelectorAll(".preview-tab")];
 const LABEL={send:"send",verify:"verify",excluded:"excluded",suppress:"suppressed"};
+const plural=(n,word,many)=>n+" "+(n===1?word:(many||word+"s"));
 function row(title,detail,outcome,kind=""){
  const d=el("div","preview-row"),a=el("div");a.append(el("strong","",title),el("small","",detail));d.append(a,el("span","outcome "+kind,outcome));return d
 }
+// fetch with a timeout; HTTP errors keep their status so 429 isn't mistaken for a cold start
+async function api(url,opts={},ms=60000){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);
+ try{
+  const r=await fetch(url,{...opts,signal:ctl.signal});
+  if(!r.ok){const err=Error("HTTP "+r.status);err.status=r.status;err.body=await r.json().catch(()=>null);throw err}
+  return await r.json();
+ }finally{clearTimeout(timer)}
+}
+const post=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+const BUSY="Too many requests right now, try again in a few seconds.";
+function failText(e){
+ if(e&&e.status===429)return BUSY;
+ if(e&&e.status)return "The server returned an error (HTTP "+e.status+"). Try again.";
+ return "The server is waking up. Try again in a moment.";
+}
 async function evaluate(extra){
- if(!sample){const r=await fetch("/v1/sample",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);sample=await r.json()}
+ if(!sample)sample=await api("/v1/sample",{cache:"no-store"});
  const body=JSON.parse(JSON.stringify(sample));if(extra)Object.assign(body.policy,extra);
- const r=await fetch("/v1/evaluate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()
+ return post("/v1/evaluate",body);
+}
+// the line under a decision says why it landed there: a blocked row shows what
+// blocks it, a check-first row what's missing, a pass what fits. The live demo
+// below uses the same order.
+function leadFor(d,blockedText,fitText){
+ const last=a=>(a||[])[(a||[]).length-1];
+ if(d.decision==="excluded")return (blockedText?blockedText(d.conflicts[0]):d.conflicts[0])||last(d.reasons)||"";
+ if(d.decision==="verify")return d.unknowns[0]||"";
+ if(d.decision==="suppress")return last(d.reasons)||"";
+ return fitText?fitText(d):(d.fit[0]||"Everything asked for is stated in the posting");
 }
 function render(key,data){
  const body=el("div","preview-content"),k=el("div","preview-kicker"),title=el("h3","preview-title");body.append(k,title);
  if(key==="decide"){
   k.textContent="Remote ML · ₹15k+ · PyTorch · no DevOps";
-  title.textContent=data.decisions.length+" picks in. "+data.summary.verify+" need checks, "+data.summary.excluded+" blocked.";
-  for(const d of data.decisions.slice(0,3))body.append(row(d.title,(d.fit[0]||d.conflicts[0]||d.unknowns[0]||""),LABEL[d.decision],d.decision==="excluded"?"negative":d.decision==="verify"?"":"neutral"));
+  const s=data.summary,parts=[];
+  if(s.send)parts.push(s.send+" ready to send");if(s.verify)parts.push(s.verify+(s.verify===1?" needs a check":" need checks"));if(s.excluded)parts.push(s.excluded+" blocked");
+  title.textContent=plural(data.decisions.length,"pick")+" in. "+parts.join(", ")+".";
+  for(const d of data.decisions)body.append(row(d.title,leadFor(d),LABEL[d.decision],d.decision==="excluded"?"negative":d.decision==="verify"?"":"neutral"));
  }else if(key==="act"){
   const plans=data.next_actions.filter(a=>a.steps);
   k.textContent="Verification plan · ranked by fit";
-  title.textContent="Shortest path to a send for "+plans.length+" picks.";
-  for(const a of plans.slice(0,3))body.append(row(a.title,a.steps.map(s=>s.type==="ask_employer"?"Ask employer: "+s.fields.join(", "):s.type==="check_source"?"Re-check listing (automatic)":s.type).join(" · "),a.steps.length+" step"+(a.steps.length>1?"s":"")));
+  title.textContent="Shortest path to a send for "+plural(plans.length,"pick")+".";
+  for(const a of plans.slice(0,3))body.append(row(a.title,a.steps.map(s=>s.type==="ask_employer"?"Ask employer: "+s.fields.join(", "):s.type==="check_source"?(s.automatable?"Re-check listing (automatic)":"Re-check listing"):s.type).join(" · "),plural(a.steps.length,"step")));
  }else{
   const rejected=data.decisions.filter(d=>d.decision==="suppress");
   k.textContent="After record_feedback: rejected";
-  title.textContent="Rejected roles never come back.";
+  title.textContent="A rejected role and its reposts stay out.";
   for(const d of rejected)body.append(row(d.title,d.reasons[d.reasons.length-1],"suppressed","negative"));
   const next=data.decisions.find(d=>d.decision!=="suppress");if(next)body.append(row(next.title,"Moves up to layer rank "+next.layer_rank,LABEL[next.decision]));
  }
@@ -241,9 +375,9 @@ async function run(key){
  const start=performance.now();
  try{
   const data=await evaluate(key==="memory"?{rejected_ids:["vaiu-research"]}:null);if(n!==serial)return;
-  render(key,data);$("status-text").textContent="Live";$("preview-meta").textContent=Math.round(performance.now()-start)+" ms · POST /v1/evaluate";
+  render(key,data);$("status-text").textContent="Sample data";$("preview-meta").textContent=Math.round(performance.now()-start)+" ms · POST /v1/evaluate";
  }catch(e){
-  if(n!==serial)return;$("status-text").textContent="Waking up";$("home-status").classList.add("error");const d=el("div","loading","The server is starting.");const b=el("button","retry","Retry");b.type="button";b.onclick=()=>run(key);d.append(b);$("preview-body").replaceChildren(d);
+  if(n!==serial)return;$("status-text").textContent=e.status===429?"Busy":e.status?"Error":"Waking up";$("home-status").classList.add("error");const d=el("div","loading",e.status?failText(e):"The server is starting.");const b=el("button","retry","Retry");b.type="button";b.onclick=()=>run(key);d.append(b);$("preview-body").replaceChildren(d);
  }
 }
 tabs.forEach((t,i)=>{t.onclick=()=>run(t.dataset.key);t.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();let next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;tabs[next].focus();run(tabs[next].dataset.key)})});
@@ -253,39 +387,243 @@ codeTabs.forEach(t=>t.onclick=()=>{codeTabs.forEach(o=>{const on=o===t;o.setAttr
 run(selected);
 
 const LABELS={send:"pass",verify:"check first",excluded:"blocked",suppress:"blocked"};
+// same topic words as chat_brain.TOPICS, so the search words can become interests
+const TOPIC_WORDS={
+ ml:["ml","machine learning","deep learning","model training","pytorch","tensorflow","inference","neural","computer vision","nlp","llm","llms","genai","gen ai","ai/ml","ai"],
+ research:["research","researcher"],
+ data:["data","etl","sql","pipeline","pipelines","database","analytics","data engineer","data engineering"],
+ agents:["agent","agents","voice agent","agentic"],
+ web:["web","frontend","front-end","react","mern","full stack","fullstack","full-stack","javascript","node","nextjs"],
+ backend:["backend","back-end","api","apis","server","fastapi","django","flask"],
+ devops:["devops","dev ops","aws","cloud","infrastructure","infra","kubernetes","k8s","sre"]};
+const TOPIC_NAME={ml:"ML / AI",research:"research",data:"data engineering",agents:"AI agents",web:"web development",backend:"backend",devops:"DevOps / cloud"};
+// topics close enough that a search for one shouldn't treat the other as
+// off-topic. Kept symmetric, so "backend" and "ML" read each other the same way.
+const NEAR={ml:["research","data","agents"],research:["ml","data"],data:["ml","backend"],agents:["ml","backend","web"],web:["backend","agents"],backend:["web","data","agents","devops"],devops:["backend"]};
+// phrases that mean more than one topic; the label is what the student typed
+const ALIASES=[{words:["data science","data scientist","data sci"],topics:["data","ml"],label:"data science"}];
+const esc=w=>w.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");
+const hasWord=(text,w)=>new RegExp("(^|[^a-z0-9])"+esc(w)+"($|[^a-z0-9])").test(text);
+function topicsIn(text){return Object.keys(TOPIC_WORDS).filter(t=>TOPIC_WORDS[t].some(w=>hasWord(text,w)))}
+function interestsFor(query){
+ let text=query.toLowerCase();const labels=[],interests=[];
+ for(const a of ALIASES)if(a.words.some(w=>hasWord(text,w))){labels.push(a.label);interests.push(...a.topics);for(const w of a.words)text=text.split(w).join(" ")}
+ for(const t of topicsIn(text))if(!interests.includes(t)){interests.push(t);labels.push(TOPIC_NAME[t])}
+ if(!interests.length)return {interests:[],excluded_topics:[],about:""};
+ const near=new Set(interests.flatMap(t=>NEAR[t]||[]));
+ return {interests,excluded_topics:Object.keys(TOPIC_WORDS).filter(t=>!interests.includes(t)&&!near.has(t)),about:labels.join(" and "),alias:labels.length&&ALIASES.some(a=>labels.includes(a.label))?labels[0]:""};
+}
+// the engine phrases a topic exclusion as the candidate's own rule; in this demo
+// the exclusion is only our reading of the search, so say that instead
+const OFF_TOPIC=/^Candidate ruled out (.+)$/;
+function demoConflict(c,about){const m=OFF_TOPIC.exec(c||"");return m?`Your search is about ${about}, so ${m[1]} roles count as off-topic here`:c}
+function demoFit(d,topics){
+ const f=d.fit[0];
+ if(f&&topics.alias&&f.startsWith("Matches "))return "Matches "+topics.alias+(d.fit[1]?" · "+d.fit[1]:"");
+ if(f)return f+(d.fit[1]?" · "+d.fit[1]:"");
+ if(topics.about)return `Passes every check, but the posting doesn't mention ${topics.about}`;
+ return "Everything asked for is stated in the posting";
+}
+// words worth searching for; "internship" and friends are filters, not topics
+const FILLER=new Set(["a","an","the","and","or","for","in","of","to","with","job","jobs","role","roles","work","intern","interns","internship","internships","remote","position","opening","openings"]);
+function wordsOf(q){return q.toLowerCase().split(/[^a-z0-9+#.]+/).filter(w=>w.length>1&&!FILLER.has(w))}
+function matchesAny(q,picks){const words=wordsOf(q);if(!words.length)return true;const text=picks.map(d=>JSON.stringify(d).toLowerCase()).join(" ");return words.some(w=>hasWord(text,w))}
 function ago(iso){if(!iso)return"";const m=Math.round((Date.now()-new Date(iso))/60000);return m<60?m+" min ago":Math.round(m/60)+" h ago"}
 async function doSearch(e){
  if(e)e.preventDefault();
  const floor=Math.max(0,parseInt($("floor").value||"0",10));
- const body={query:$("q").value.trim(),limit:12,policy:{candidate_id:"site-visitor",remote_only:$("remote").checked,internships_only:$("interns").checked,
-  floors:{ai_research:floor,applied_ai:floor,software_engineering:floor,other:floor}}};
+ const query=$("q").value.trim(),topics=interestsFor(query);
+ if(!/[a-z0-9]/i.test(query)){$("results").replaceChildren();$("tally").replaceChildren();$("search-meta").textContent="Type what the student is looking for first, for example ML internship or backend.";$("q").focus();return}
+ const body={query,limit:12,policy:{candidate_id:"site-visitor",remote_only:$("remote").checked,internships_only:$("interns").checked,
+  floors:{ai_research:floor,applied_ai:floor,software_engineering:floor,other:floor},interests:topics.interests,excluded_topics:topics.excluded_topics}};
  $("go").disabled=true;$("search-meta").textContent="The agent is picking…";$("results").replaceChildren();$("tally").replaceChildren();
  try{
-  const [r,st]=await Promise.all([fetch("/v1/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}),fetch("/v1/listings/stats")]);
-  if(!r.ok)throw Error(r.status);
-  const data=await r.json(),stats=st.ok?await st.json():{};
+  const [data,stats]=await Promise.all([post("/v1/search",body),api("/v1/listings/stats").catch(()=>({}))]);
   if(!stats.listings){$("search-meta").textContent="Listings are still being collected after the server woke up. Try again in a minute.";return}
-  const picks=[...data.decisions].sort((a,b)=>a.host_rank-b.host_rank);
+  let picks=[...data.decisions].sort((a,b)=>a.host_rank-b.host_rank);
+  // an older server hands back every listing when none of the words match;
+  // don't present that as the agent's picks
+  if(picks.length&&!topics.interests.length&&!matchesAny(query,picks))picks=[];
+  if(!picks.length){$("search-meta").textContent=`No listings matched those words. The agent searched ${data.searched||stats.listings} open postings and found nothing to pick, so there was nothing for WEMATCH to check. Try a role or a skill, like backend or PyTorch.`;return}
   const s=data.summary||{};
-  $("search-meta").textContent=`Live feed: ${data.searched} open postings, collected ${ago(stats.last_collected)}. The agent picked its top ${picks.length}.`;
+  let meta=`Live feed: ${data.searched} open postings, collected ${ago(stats.last_collected)}. The agent picked its top ${picks.length}.`;
+  if(topics.about)meta+=` Read as a search for ${topics.about}.`+(topics.excluded_topics.length?` Treated as off-topic: ${topics.excluded_topics.map(t=>TOPIC_NAME[t]).join(", ")}.`:"");
+  $("search-meta").textContent=meta;
   const t=(n,label)=>{const d=el("div");d.append(el("strong","",String(n)),document.createTextNode(label));return d};
   $("tally").append(t(picks.length," shown by the agent"),t(s.send||0," pass the layer"),t(s.verify||0," need a check first"),t((s.excluded||0)+(s.suppress||0)," blocked"));
   if(picks.length){const h=el("div","result-head");h.append(el("span","","Agent's pick"),el("span","","Agent"),el("span","","WEMATCH"));$("results").append(h)}
   for(const d of picks){
    const card=el("article","result"),left=el("div"),h=el("h3"),a=el("a","",d.title);
-   a.href=d.source||"#";a.target="_blank";a.rel="noopener";h.append(a);left.append(h);
+   a.href=d.source||"#";a.target="_blank";a.rel="noopener";h.append(a);left.append(h,el("p","agent-rank","Agent's #"+d.host_rank));
    const why=el("div","why");
-   const lead=d.decision==="excluded"?d.conflicts[0]:d.decision==="verify"?d.unknowns[0]:d.decision==="suppress"?d.reasons[d.reasons.length-1]:(d.fit[0]||"Everything asked for is stated in the posting");
+   const lead=leadFor(d,c=>demoConflict(c,topics.about),x=>demoFit(x,topics));
    why.append(el("b","",lead||""));
    if(d.decision==="verify"&&d.unknowns.length>1)why.append(document.createTextNode(" · "+d.unknowns.slice(1,3).join(" · ")));
    card.append(left,el("span","agent-says","#"+d.host_rank+" · shown"),el("span","badge "+d.decision,LABELS[d.decision]||d.decision),why);
    $("results").append(card);
   }
-  if(!picks.length)$("search-meta").textContent+=" Nothing matched those words.";
- }catch(err){$("search-meta").textContent="The server is waking up. Try again in a moment."}
+ }catch(err){$("search-meta").textContent=failText(err)}
  finally{$("go").disabled=false}
 }
 $("search-form").addEventListener("submit",doSearch);
+
+// Rectify: audit an agent's past answer
+const ERROR_LABEL={harmful:"harmful",unflagged:"unflagged",missed:"missed",claim_contradicted:"wrong claim",claim_unsupported:"unsupported claim"};
+const ERROR_BADGE={harmful:"excluded",unflagged:"verify",missed:"send",claim_contradicted:"excluded",claim_unsupported:"verify"};
+const FIX_LABEL={withdraw:"withdraw it",label_unconfirmed:"label unconfirmed",restore:"show it",correct_claim:"correct the claim",stop_applying:"stop applying"};
+const ACTION_LABEL={shown:"shown",applied:"applied",saved:"saved",hidden:"hidden"};
+const GROUP_LABEL={shown:"Shown to the candidate",applied:"Applied for",saved:"Saved for later",hidden:"Left out"};
+const rupees=n=>"₹"+Number(n).toLocaleString("en-IN");
+function payText(v){
+ if(typeof v==="number")return rupees(v)+"/month";
+ if(v&&typeof v==="object"){
+  if(v.unpaid)return "unpaid";
+  const cur=!v.currency||v.currency==="INR"?rupees:n=>v.currency+" "+Number(n).toLocaleString("en-IN");
+  const amount=v.high&&v.high!==v.low?cur(v.low)+"–"+cur(v.high).replace("₹",""):cur(v.low??v.high);
+  return amount+"/"+(v.period||"month");
+ }
+ return String(v);
+}
+function claimText(field,value){
+ if(value===null||value===undefined||value==="")return "";
+ if(field==="pay")return payText(value);
+ if(field==="remote")return value===true||value==="true"?"remote":"not remote";
+ if(field==="applications")return "applications "+value;
+ if(field==="deadline")return "deadline "+value;
+ if(field==="text")return "“"+value+"”";
+ return String(value);
+}
+function claims(obj){return Object.entries(obj||{}).filter(([k])=>k!=="action").map(([k,v])=>claimText(k,v)).filter(Boolean).join(" · ")}
+function renderAgent(req){
+ const box=$("rectify-agent"),out=[];
+ const said=(req.transcript||[]).filter(t=>t.role==="user");
+ if(said.length){out.push(el("p","preview-kicker","The candidate said"));for(const t of said.slice(-3))out.push(el("p","said",t.content))}
+ for(const action of ["shown","applied","saved","hidden"]){
+  const items=(req.items||[]).filter(i=>(i.agent_action||"shown")===action);if(!items.length)continue;
+  out.push(el("p","preview-kicker",GROUP_LABEL[action]));
+  for(const i of items)out.push(row(i.title||i.id,claims(i.agent_claims)||"no claims",ACTION_LABEL[action],action==="hidden"?"neutral":""));
+ }
+ if(!out.length)out.push(el("p","said","Nothing in this request."));
+ box.replaceChildren(...out);
+}
+function quoteLine(q,source){const p=el("p","quote","“"+q+"”");p.append(el("small",source==="model"?"model":"",source==="model"?"read by model":"from the listing"));return p}
+const ACTION_VERB={shown:"shown",applied:"applied for",saved:"saved",hidden:"left out"};
+const BOARD_UNKNOWN=/job board/i;
+// one sentence per mistake. The API's own "why" is used where it fits; the
+// fallback builds the line from the correction's fields (older servers)
+function mistakeText(c){
+ if(c.why){
+  const why=c.why.replace(/\.?$/,".");
+  if(c.error==="harmful")return [c.agent_action==="applied"?"Was applied for, but it fails the candidate's policy: ":"Shouldn't have been "+(ACTION_VERB[c.agent_action]||c.agent_action)+": ",why];
+  if(c.error!=="unflagged"||c.agent_action==="shown")return [why,""];
+ }
+ return mistakeFromFields(c);
+}
+const sentence=t=>t?t.charAt(0).toLowerCase()+t.slice(1).replace(/\.?$/,"."):"";
+function mistakeFromFields(c){
+ const firstUnknown=sentence((c.unknowns||[]).find(u=>!BOARD_UNKNOWN.test(u))||(c.unknowns||[])[0]||"");
+ const conflict=(c.conflicts||[])[0]||(c.reasons||[])[0]||"";
+ if(c.error==="harmful")return c.agent_action==="applied"?["Was applied for, but it fails the candidate's policy: ",conflict]:["Shouldn't have been "+(ACTION_VERB[c.agent_action]||c.agent_action)+": ",conflict];
+ if(c.error==="unflagged")return ["Was "+(ACTION_VERB[c.agent_action]||c.agent_action)+" as if it were confirmed. Still unknown: ",firstUnknown];
+ if(c.error==="missed")return c.decision==="send"?["Left out, but it meets everything the candidate asked for.",""]:["Left out, but nothing rules it out. Still to check: ",firstUnknown];
+ const [field,said]=Object.entries(c.agent_said||{}).find(([k])=>k!=="action")||["",""];
+ const fix=(c.corrected||{})[field]||{};
+ const saidText=claimText(field,said)||String(said);
+ if(c.error==="claim_contradicted")return ["The agent said "+saidText+". ","The listing says "+claimText(field,fix.value)+"."];
+ if(c.error==="claim_unsupported")return ["The agent said "+saidText+". ",(fix.why||"The listing doesn't say this")+"."];
+ return [conflict||firstUnknown,""];
+}
+function renderJob(group,ids){
+ const first=group[0],card=el("article","job"),head=el("div","job-head"),left=el("div");
+ left.append(el("h3","",first.title||ids[first.opportunity_id]||first.opportunity_id));
+ left.append(el("p","where","Agent: "+(ACTION_LABEL[first.agent_action]||first.agent_action)+" · "+group.length+" mistake"+(group.length>1?"s":"")));
+ const verdict=el("span","badge "+first.decision);verdict.append(el("span","wm-prefix","WEMATCH: "),document.createTextNode(LABELS[first.decision]||first.decision));
+ head.append(left,verdict);
+ card.append(head);
+ const shown=new Set();
+ for(const c of group){
+  const line=el("div","fix-line"),tags=el("div","fix-tags");
+  tags.append(el("span","badge "+(ERROR_BADGE[c.error]||""),ERROR_LABEL[c.error]||c.error),el("span","todo","→ "+(FIX_LABEL[c.fix]||c.fix)));
+  const [lead,rest]=mistakeText(c),p=el("p");p.append(document.createTextNode(lead));if(rest)p.append(el("b","",rest));
+  line.append(tags,p);
+  for(const v of Object.values(c.corrected||{})){if(v&&v.quote&&!shown.has(v.quote)){shown.add(v.quote);line.append(quoteLine(v.quote,v.source||"rule"))}}
+  card.append(line);
+ }
+ for(const c of group)for(const e of c.evidence||[]){if(e.quote&&!shown.has(e.quote)){shown.add(e.quote);card.append(quoteLine(e.quote,e.source))}}
+ if(group.some(c=>c.would_fail_stated_constraint))card.append(el("p","quote","It also fails something the candidate said in the chat (see the note below)."));
+ const note=group.map(c=>c.note_to_candidate).find(Boolean);
+ if(note)card.append(el("p","quote","Note for the candidate: "+note));
+ return card;
+}
+function renderAudit(data){
+ const s=data.summary||{},t=(n,label)=>{const d=el("div");d.append(el("strong","",String(n||0)),document.createTextNode(label));return d};
+ $("rectify-summary").replaceChildren(t(s.items_audited," items checked"),t(s.harmful," harmful"),t(s.unflagged," unflagged"),t(s.missed," missed"),t((s.claim_contradicted||0)+(s.claim_unsupported||0)," wrong or unsupported claims"));
+ const titles={};for(const i of (lastBody&&lastBody.items)||[])titles[i.id]=i.title;
+ for(const c of data.corrections||[])if(c.title)titles[c.opportunity_id]=c.title;
+ const groups=new Map();for(const c of data.corrections||[]){if(!groups.has(c.opportunity_id))groups.set(c.opportunity_id,[]);groups.get(c.opportunity_id).push(c)}
+ const fixes=[...groups.values()].map(g=>renderJob(g,titles));
+ const failing=(data.would_fail_stated_constraint||[]).map(id=>titles[id]||id);
+ for(const g of data.policy_gaps||[]){
+  const d=el("div","gap-card");d.append(el("b","","Said in chat, missing from the saved policy: "),document.createTextNode("“"+g.user_said+"” "));
+  const code=el("code","",Array.isArray(g.saved)?g.field+": add "+[].concat(g.stated).join(", "):g.field+": "+(g.saved==null?"not set":g.saved)+" → "+g.stated);d.append(code,document.createTextNode(". Suggested, not applied."));
+  if(failing.length)d.append(el("p","quote","Picks that pass the saved policy but fail this: "+failing.join(", ")));
+  fixes.push(d);
+ }
+ const list=data.corrected_list||[];
+ if(list.length){const d=el("div","gap-card");d.append(el("b","","What the agent should have shown, in order"));const w=el("div","should");
+  for(const i of list)w.append(el("span","badge "+i.decision,(i.title||titles[i.id]||i.id)+(i.label?" · "+i.label:"")));d.append(w);fixes.push(d)}
+ if(!fixes.length)fixes.push(el("div","gap-card","No mistakes found."));
+ $("rectify-fixes").replaceChildren(...fixes);
+ const rate=Math.round((s.error_rate||0)*100);
+ const n=(data.corrections||[]).length;
+ $("rectify-meta").textContent=`${rate}% of items had at least one mistake: ${n} mistake${n===1?"":"s"} across ${groups.size} job${groups.size===1?"":"s"}.`;
+}
+let lastBody=null;
+// an error replaces the last result instead of sitting above it
+function clearAudit(){$("rectify-summary").replaceChildren();$("rectify-fixes").replaceChildren()}
+// the API's 422 detail in a sentence a person can act on
+function friendlyDetail(d){
+ if(typeof d==="string")return d.replace(/\.?$/,".");
+ if(!Array.isArray(d))return "The request wasn't accepted.";
+ const lines=d.slice(0,3).map(x=>{
+  const path=(x.loc||[]).filter(p=>p!=="body").join(".")||"the body";
+  const msg=String(x.msg||"isn't valid");
+  if(x.type==="too_short"&&path==="items")return "Add at least one item to check.";
+  if(x.type==="too_long")return path+" has too many entries ("+msg.replace(/^List should have /,"").replace(/ after validation.*$/,"")+").";
+  if(x.type==="missing")return path+" is missing.";
+  if(x.type==="extra_forbidden")return path+" isn't a field the audit knows.";
+  if(x.type==="json_invalid")return "That isn't valid JSON.";
+  if(x.type==="too_many_errors")return msg.charAt(0).toUpperCase()+msg.slice(1)+".";
+  return path+": "+msg.charAt(0).toLowerCase()+msg.slice(1).replace(/\.?$/,".");
+ });
+ return lines.join(" ")+(d.length>3?" ("+(d.length-3)+" more)":"");
+}
+async function runAudit(body){
+ $("rectify-run").disabled=true;$("rectify-fixes").setAttribute("aria-busy","true");$("rectify-meta").textContent="Checking the agent's answer…";
+ try{
+  renderAgent(body);lastBody=body;
+  renderAudit(await post("/v1/audit",body));
+ }catch(e){
+  clearAudit();
+  const d=e.body&&e.body.detail;
+  if(e.status&&e.status!==429&&d)$("rectify-meta").textContent="The audit couldn't run. "+friendlyDetail(d);
+  else $("rectify-meta").textContent=failText(e);
+ }
+ finally{$("rectify-run").disabled=false;$("rectify-fixes").setAttribute("aria-busy","false")}
+}
+async function loadRectify(){
+ try{
+  const body=await api("/v1/audit/sample",{cache:"no-store"});$("rectify-input").value=JSON.stringify(body,null,2);await runAudit(body);
+ }catch(e){$("rectify-meta").textContent=e.status?failText(e):"The example didn't load. The server may be waking up, so reload in a moment."}
+}
+$("rectify-form").addEventListener("submit",e=>{
+ e.preventDefault();let body;
+ try{body=JSON.parse($("rectify-input").value)}catch(err){clearAudit();$("rectify-meta").textContent="That isn't valid JSON: "+err.message;return}
+ if(!body||!Array.isArray(body.items)){clearAudit();$("rectify-meta").textContent="The body needs an items list.";return}
+ if(!body.items.length){clearAudit();$("rectify-meta").textContent="The audit couldn't run. Add at least one item to check.";return}
+ runAudit(body);
+});
+loadRectify();
 </script>
 <script defer src="/assistant-assets/assistant.js"></script>
 </body>

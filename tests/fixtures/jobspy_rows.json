@@ -1,0 +1,53 @@
+[
+  {
+    "id": "in-8f2c1a",
+    "site": "indeed",
+    "job_url": "https://in.indeed.com/viewjob?jk=8f2c1a",
+    "job_url_direct": "https://careers.acmeanalytics.example/jobs/ml-intern",
+    "title": "Machine Learning Intern",
+    "company": "Acme Analytics",
+    "location": "Bengaluru, Karnataka, India",
+    "date_posted": "2026-12-15",
+    "job_type": "internship",
+    "interval": "yearly",
+    "min_amount": 360000,
+    "max_amount": 360000,
+    "currency": "INR",
+    "is_remote": true,
+    "description": "Train and evaluate PyTorch models for demand forecasting.\nFully remote, open to candidates anywhere in India."
+  },
+  {
+    "id": "li-3390114",
+    "site": "linkedin",
+    "job_url": "https://www.linkedin.com/jobs/view/3390114",
+    "job_url_direct": null,
+    "title": "Machine Learning Engineering Intern",
+    "company": "Brightline Labs",
+    "location": "Remote, US",
+    "date_posted": "2026-12-14",
+    "job_type": "internship",
+    "interval": "hourly",
+    "min_amount": 30,
+    "max_amount": 35,
+    "currency": "USD",
+    "is_remote": true,
+    "description": "Build and evaluate deep learning models in Python. This is a remote role, but you must be authorized to work in the United States."
+  },
+  {
+    "id": "gl-77ab",
+    "site": "glassdoor",
+    "job_url": "https://www.glassdoor.co.in/job-listing/77ab",
+    "job_url_direct": null,
+    "title": "ML Data Labelling Intern",
+    "company": "QuickHire Solutions",
+    "location": "Remote",
+    "date_posted": "2026-12-16",
+    "job_type": "internship",
+    "interval": "monthly",
+    "min_amount": 15000,
+    "max_amount": 15000,
+    "currency": "INR",
+    "is_remote": true,
+    "description": "Work from home data labelling for our ML models, open to students anywhere in India. Stipend ₹15,000 per month. Selected candidates pay a refundable security deposit of ₹2,000 before onboarding."
+  }
+]

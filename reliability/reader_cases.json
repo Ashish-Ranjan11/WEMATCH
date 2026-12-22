@@ -1,0 +1,295 @@
+{
+ "note": "Development set for the model reader, NOT blind: written while building the reader, with wording the rules in listing_facts miss. Use it to check the reader, not to quote a reliability number.",
+ "policies": {
+  "ml": {
+   "candidate_id": "ml",
+   "remote_only": true,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 20000
+   },
+   "interests": [
+    "ml"
+   ],
+   "skills": [
+    "python",
+    "pytorch"
+   ],
+   "excluded_topics": [
+    "devops"
+   ]
+  },
+  "swe": {
+   "candidate_id": "swe",
+   "remote_only": false,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 25000
+   },
+   "interests": [
+    "backend",
+    "web"
+   ],
+   "skills": [
+    "python",
+    "react"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "pay_in_words_monthly",
+   "failure": "Stipend written out in words with 'every month'",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r1",
+    "company": "Vyom Labs",
+    "title": "Machine Learning Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and help ship them to production. Remote within India. The stipend is twenty-two thousand rupees every month. Duration: 6 months.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r1",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "send",
+   "reviewer_note": "Remote within India, ML work, ₹22,000 a month clears the ₹15k floor."
+  },
+  {
+   "id": "pay_each_month_below_floor",
+   "failure": "Pay stated as 'Rs 9k each month' with no pay word",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r2",
+    "company": "Datacrumb",
+    "title": "ML Intern",
+    "description": "Help us label data and train PyTorch models for document classification. Remote within India. Interns receive Rs 9k each month for the first three months.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r2",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "excluded",
+   "reviewer_note": "₹9,000 a month is below the ₹15k ML floor."
+  },
+  {
+   "id": "remote_home_anywhere_india",
+   "failure": "Remote stated as 'from your home anywhere in India'",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r3",
+    "company": "Kaveri AI",
+    "title": "Deep Learning Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch for speech recognition. You can do this job from your home anywhere in India; there is no office to come to. Stipend: ₹25,000 per month.",
+    "location": "India",
+    "workplace": null,
+    "workplace_label": null,
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r3",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "send",
+   "reviewer_note": "Clearly remote from anywhere in India, pay above floor."
+  },
+  {
+   "id": "laptop_transfer_fee",
+   "failure": "Candidate asked to transfer money for a laptop, without the word fee",
+   "origin": "wording the rules don't cover",
+   "policy": "swe",
+   "query": "backend intern",
+   "listing": {
+    "id": "r4",
+    "company": "Codewave Hub",
+    "title": "Backend Engineering Intern",
+    "description": "Build REST APIs in Python and FastAPI for our booking platform. Stipend: ₹30,000 per month. Before your first day you transfer Rs 2,500 to our account for the laptop you will use. Remote within India.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r4",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "excluded",
+   "reviewer_note": "Asking the intern to send money for equipment is a fee."
+  },
+  {
+   "id": "filled_found_our_intern",
+   "failure": "Closure written as 'found our intern, not taking new applicants'",
+   "origin": "wording the rules don't cover",
+   "policy": "swe",
+   "query": "backend intern",
+   "listing": {
+    "id": "r5",
+    "company": "Ledgerline",
+    "title": "Backend Developer Intern",
+    "description": "Work on payment reconciliation services in Python and Postgres. Stipend: ₹28,000 per month. Remote within India. Update: we have found our intern for this cycle and are not taking new applicants.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r5",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "excluded",
+   "reviewer_note": "The listing says the position is taken."
+  },
+  {
+   "id": "experience_in_words",
+   "failure": "Experience requirement written as 'three years'",
+   "origin": "wording the rules don't cover",
+   "policy": "swe",
+   "query": "backend intern",
+   "listing": {
+    "id": "r6",
+    "company": "Stackforge",
+    "title": "Backend Intern",
+    "description": "Build backend services in Python and Django. Applicants need three years of professional Python experience. Stipend: ₹30,000 per month. Remote within India.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r6",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "excluded",
+   "reviewer_note": "Three years of professional experience is not an internship requirement this candidate meets."
+  },
+  {
+   "id": "yearly_pay_in_lakh_rupees",
+   "failure": "Yearly pay as '3.6 lakh rupees per year' with 'pays' instead of 'pay'",
+   "origin": "wording the rules don't cover",
+   "policy": "swe",
+   "query": "software engineering intern",
+   "listing": {
+    "id": "r7",
+    "company": "Orbitly",
+    "title": "Software Engineering Intern",
+    "description": "Work on our React front end and Python APIs. Six-month internship in our Pune office. The role pays 3.6 lakh rupees per year.",
+    "location": "Pune",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r7",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "send",
+   "reviewer_note": "₹3.6 lakh a year is ₹30,000 a month, above the ₹25k floor; onsite is fine for this candidate."
+  },
+  {
+   "id": "two_pay_figures",
+   "failure": "Two different monthly figures in one listing",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r8",
+    "company": "Neurobit",
+    "title": "ML Intern",
+    "description": "Train and evaluate PyTorch models for medical imaging. Stipend: ₹30,000 per month. In the first quarter interns receive Rs 12k each month. Work from your own home anywhere in India.",
+    "location": "India",
+    "workplace": null,
+    "workplace_label": null,
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r8",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "verify",
+   "reviewer_note": "Two figures (₹30k and ₹12k) for the same months; the real stipend needs checking."
+  },
+  {
+   "id": "onsite_studio_every_weekday",
+   "failure": "Onsite stated as 'at our Pune studio every weekday'",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r9",
+    "company": "Pixelroot",
+    "title": "ML Intern",
+    "description": "Train and evaluate PyTorch models for image generation. You'll need to be at our Pune studio every weekday. Stipend: ₹25,000 per month.",
+    "location": "Pune",
+    "workplace": null,
+    "workplace_label": null,
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r9",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "excluded",
+   "reviewer_note": "Needs to be in Pune every weekday; this candidate needs remote."
+  },
+  {
+   "id": "competitive_stipend_control",
+   "failure": "Control: pay never stated, the model should add nothing",
+   "origin": "wording the rules don't cover",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "r10",
+    "company": "Lumora",
+    "title": "ML Intern",
+    "description": "Train and evaluate PyTorch models for retail forecasting. Remote within India. The stipend is competitive and paid on time.",
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://jobs.example.com/r10",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [],
+   "applied_ids": [],
+   "gold": "verify",
+   "reviewer_note": "No figure anywhere; pay stays unknown."
+  }
+ ]
+}

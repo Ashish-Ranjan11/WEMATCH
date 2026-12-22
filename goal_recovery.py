@@ -57,7 +57,7 @@ def assess(doc,goals):
 
 def audit(batch):
     rows=[assess(d,batch.goals) for d in batch.documents]
-    return {'scope':'Bounded capability vocabulary; supplied excerpts only. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.', 'goals':batch.goals,'rows':rows,'counts':{'delivered':sum(r['delivered'] for r in rows),'delivered_unsupported':sum(r['delivered'] and r['relevance']=='not_supported' for r in rows),'recovery_supported':sum(not r['delivered'] and r['relevance']=='supported' for r in rows),'recovery_investigate':sum(not r['delivered'] and r['relevance']=='investigate' for r in rows)}}
+    return {'scope':'Only checks a fixed list of four ML skills, and only in the excerpts given. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.', 'goals':batch.goals,'rows':rows,'counts':{'delivered':sum(r['delivered'] for r in rows),'delivered_unsupported':sum(r['delivered'] and r['relevance']=='not_supported' for r in rows),'recovery_supported':sum(not r['delivered'] and r['relevance']=='supported' for r in rows),'recovery_investigate':sum(not r['delivered'] and r['relevance']=='investigate' for r in rows)}}
 
 class RegistryRequest(Strict):
     candidate:str=Field(min_length=1,max_length=100)

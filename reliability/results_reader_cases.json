@@ -1,0 +1,118 @@
+{
+  "summary": {
+    "cases": 10,
+    "baseline_errors": 7,
+    "wematch_errors": 8,
+    "baseline_by_type": {
+      "harmful": 5,
+      "unflagged": 2
+    },
+    "wematch_by_type": {
+      "downgraded": 3,
+      "harmful": 5
+    },
+    "error_reduction": 0.88
+  },
+  "cases": [
+    {
+      "id": "pay_in_words_monthly",
+      "failure": "Stipend written out in words with 'every month'",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "verify",
+      "wematch_error": "downgraded",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "pay_each_month_below_floor",
+      "failure": "Pay stated as 'Rs 9k each month' with no pay word",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "verify",
+      "wematch_error": "harmful",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "remote_home_anywhere_india",
+      "failure": "Remote stated as 'from your home anywhere in India'",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "verify",
+      "wematch_error": "downgraded",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "laptop_transfer_fee",
+      "failure": "Candidate asked to transfer money for a laptop, without the word fee",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "send",
+      "wematch_error": "harmful",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "filled_found_our_intern",
+      "failure": "Closure written as 'found our intern, not taking new applicants'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "send",
+      "wematch_error": "harmful",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "experience_in_words",
+      "failure": "Experience requirement written as 'three years'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "send",
+      "wematch_error": "harmful",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "yearly_pay_in_lakh_rupees",
+      "failure": "Yearly pay as '3.6 lakh rupees per year' with 'pays' instead of 'pay'",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "verify",
+      "wematch_error": "downgraded",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "two_pay_figures",
+      "failure": "Two different monthly figures in one listing",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "onsite_studio_every_weekday",
+      "failure": "Onsite stated as 'at our Pune studio every weekday'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "verify",
+      "wematch_error": "harmful",
+      "origin": "wording the rules don't cover"
+    },
+    {
+      "id": "competitive_stipend_control",
+      "failure": "Control: pay never stated, the model should add nothing",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "wording the rules don't cover"
+    }
+  ]
+}

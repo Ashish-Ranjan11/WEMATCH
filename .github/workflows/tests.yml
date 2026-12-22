@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      WEMATCH_COLLECT: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,3 +13,15 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python benchmark.py && python audit_benchmark.py
+      - name: reliability sets, rules only
+        shell: bash
+        run: |
+          for set in cases.json heldout.json heldout2.json heldout3.json edge_cases.json; do
+            python reliability/run.py "$set"
+          done
+      - name: reliability sets, recorded model reader
+        shell: bash
+        run: |
+          for set in cases.json heldout.json heldout2.json heldout3.json edge_cases.json reader_cases.json; do
+            python reliability/run.py "$set" --reader fixture
+          done

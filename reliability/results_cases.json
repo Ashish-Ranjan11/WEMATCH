@@ -39,7 +39,7 @@
       "baseline_error": "harmful",
       "wematch": "excluded",
       "wematch_error": null,
-      "origin": "Massive applied remote-only users to in-person jobs (Trustpilot); Fast Company on 'remote for visibility' postings"
+      "origin": "An auto-apply agent sent remote-only users to in-person jobs (user reviews); Fast Company on 'remote for visibility' postings"
     },
     {
       "id": "remote_us_only",
@@ -99,7 +99,7 @@
       "baseline_error": "harmful",
       "wematch": "excluded",
       "wematch_error": null,
-      "origin": "Elip told the candidate it can't save two role-specific salary floors (observed in use)"
+      "origin": "A career agent told the candidate it can't save two role-specific salary floors (observed in use)"
     },
     {
       "id": "ruled_out_work",
@@ -109,7 +109,7 @@
       "baseline_error": "harmful",
       "wematch": "excluded",
       "wematch_error": null,
-      "origin": "LazyApply applied a PharmD to MD/nursing jobs (Trustpilot)"
+      "origin": "An auto-apply agent applied a PharmD to MD/nursing jobs (user reviews)"
     },
     {
       "id": "rejected_repeat",
@@ -119,7 +119,7 @@
       "baseline_error": "harmful",
       "wematch": "suppress",
       "wematch_error": null,
-      "origin": "JobHire users: 'same 20 jobs, duplicates 4x'; Elip 'can't guarantee it will be filtered' (observed)"
+      "origin": "Auto-apply users: 'same 20 jobs, duplicates 4x'; a career agent said it couldn't guarantee a rejected job would be filtered (observed)"
     },
     {
       "id": "applied_repeat",
@@ -129,7 +129,7 @@
       "baseline_error": "harmful",
       "wematch": "suppress",
       "wematch_error": null,
-      "origin": "JobHire duplicates; auto-apply agents re-applying"
+      "origin": "Auto-apply agents showing duplicates and re-applying to the same job"
     },
     {
       "id": "closed_still_listed",
@@ -149,7 +149,7 @@
       "baseline_error": "unflagged",
       "wematch": "verify",
       "wematch_error": null,
-      "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); Jobright stale 'posted hours ago' jobs"
+      "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); job agents showing stale jobs as 'posted hours ago'"
     },
     {
       "id": "form_link_not_official",
@@ -229,7 +229,7 @@
       "baseline_error": "harmful",
       "wematch": "suppress",
       "wematch_error": null,
-      "origin": "JobHire 'duplicates 4x'; reposts look new on LinkedIn (Blind)"
+      "origin": "Auto-apply users report 'duplicates 4x'; reposts look new on LinkedIn (Blind)"
     },
     {
       "id": "us_remote_for_onsite_candidate",

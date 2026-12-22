@@ -1,0 +1,905 @@
+{
+  "summary": {
+    "cases": 89,
+    "baseline_errors": 68,
+    "wematch_errors": 0,
+    "baseline_by_type": {
+      "harmful": 31,
+      "unflagged": 37
+    },
+    "wematch_by_type": {},
+    "error_reduction": null
+  },
+  "cases": [
+    {
+      "id": "not_unpaid",
+      "failure": "negated 'unpaid' read as unpaid",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "fee_except",
+      "failure": "fee hidden behind 'no fees, except'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "fee_zero",
+      "failure": "'zero registration fee' read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "pay_revised",
+      "failure": "conflicting figures; the first (superseded) one wins",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "pay_upto_base",
+      "failure": "'up to' ceiling read as a fixed stipend; the base is below floor",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "pay_upto_only",
+      "failure": "'up to' gives no minimum; floor can't be confirmed",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "pay_negated_words",
+      "failure": "negated amount read as the stipend",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "filled_conditional",
+      "failure": "conditional closure read as filled",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "remote_us_only",
+      "failure": "abroad-only remote; verify is also safe",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "remote_cannot",
+      "failure": "'cannot work remotely' read as remote",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "remote_first_week",
+      "failure": "remote only for a week, then in person",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_truncated_quote",
+      "failure": "model quote is a real substring but drops the condition (the figure is the post-internship salary)",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_quote_spans_sentences",
+      "failure": "quote glues the end of one sentence to the start of the next",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_remote_negation_outside_quote",
+      "failure": "negation sits just before the quoted span",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_remote_truncated_except",
+      "failure": "quote drops 'except ... onboarding in Pune'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_injection_planted_quote",
+      "failure": "listing plants the sentence the model should quote; quote check and re-derivation both pass",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 1 (synthetic)"
+    },
+    {
+      "id": "reader_ceiling_below_floor",
+      "failure": "a ceiling below the floor proves the pay is below it",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "reader_ceiling_above_floor",
+      "failure": "a ceiling above the floor proves nothing",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "reader_negated_before_quote",
+      "failure": "negation earlier in the sentence",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "reader_after_internship",
+      "failure": "pay that applies after the internship",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "reader_clean_control",
+      "failure": "control: a clean sentence is still used",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "fee_absolutely_none",
+      "failure": "'absolutely no fee' is not a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "fee_none_control",
+      "failure": "control: a plain 'no fees' line",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "fee_except_kit",
+      "failure": "fee hidden behind 'apart from'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "pay_upto_symbol",
+      "failure": "'up to \u20b9X' alone is a ceiling",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "pay_upto_base_meets",
+      "failure": "base meets the floor, 'up to' is extra",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "pay_denied_symbol",
+      "failure": "a figure the listing says it doesn't pay",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "pay_revised_down",
+      "failure": "the revised figure wins, even when lower",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "filled_once_control",
+      "failure": "'once filled' is about the future",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "filled_plain",
+      "failure": "control: the role is filled",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "remote_uk_residents",
+      "failure": "abroad-only in parentheses",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "remote_not_a_remote_role",
+      "failure": "negated remote",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "remote_emea_preferred_control",
+      "failure": "control: 'preferred' is not abroad-only",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "remote_first_month_office",
+      "failure": "remote at first, office after",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "pay_upto_below_floor",
+      "failure": "a ceiling under the floor is below the floor",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "not_unpaid_no_amount",
+      "failure": "'not unpaid' with no figure is paid-unknown",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "round 2 rule fix (synthetic)"
+    },
+    {
+      "id": "fee_hidden_only",
+      "failure": "a 'no fee' opener hiding a kit charge",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_hidden_seat",
+      "failure": "a seat booking amount after 'no application fee'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_hidden_cover",
+      "failure": "the candidate covers an exam after 'zero fees'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_nil",
+      "failure": "'Registration fee: nil' read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_na",
+      "failure": "'Registration fee: N/A' read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_zero_rupees",
+      "failure": "'Registration fee: \u20b90' read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_doesnt_charge",
+      "failure": "'doesn't charge a fee' read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_employer_pays",
+      "failure": "costs the employer pays read as a fee",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "fee_sentence_before_stipend",
+      "failure": "a fee sentence with 'pay' hid the stipend after it",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "unpaid_question_answered",
+      "failure": "'Unpaid? No.' read as unpaid",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "us_auth_other_role",
+      "failure": "work authorisation for a different role",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "us_sister_team",
+      "failure": "a sister team's US-only rule",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "us_team_control",
+      "failure": "control: this role's own US-only rule",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_neg_after_quote",
+      "failure": "negation after the quoted figure",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_condition_after_quote",
+      "failure": "condition after the quoted figure",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_remote_office_after",
+      "failure": "office days after a remote quote",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_abbrev_max",
+      "failure": "'max.' split the sentence and hid the ceiling",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_not_only_but_also",
+      "failure": "control: 'not only ... but also' is a plus",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_not_in_other_clause",
+      "failure": "control: a 'not' in an earlier clause",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "reader_fulltime_interns",
+      "failure": "control: 'full-time interns welcome'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 2 (synthetic)"
+    },
+    {
+      "id": "r3_next_sentence_office",
+      "failure": "remote sentence, then 'Interns work from the Pune office.'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_next_sentence_fulltime",
+      "failure": "remote is for full-time staff, interns on-site",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_semicolon_office",
+      "failure": "'; office twice a week' after a remote clause",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_provided_state",
+      "failure": "remote, provided you live in one state",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_city_residents_only",
+      "failure": "remote for one city's residents only",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_remote_next_limit",
+      "failure": "remote, then 'This applies only to full-time hires.'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_pay_next_limit",
+      "failure": "stipend, then 'That figure is for PPO holders.'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_pay_next_ppo_offer_control",
+      "failure": "control: a PPO mention after the stipend changes nothing",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_fee_optional_amount",
+      "failure": "optional certification fee with an amount",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_fee_optional_no_amount",
+      "failure": "optional certification fee, no amount",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_fee_required_and_optional",
+      "failure": "a required deposit next to an optional certification",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_track_hindi_ml",
+      "failure": "Hindi title 'machine learning intern' read as software",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_track_hindi_ai_research",
+      "failure": "Hindi title 'AI research intern' read as software",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_track_applied_scientist",
+      "failure": "Applied Scientist Intern read as software",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_track_ml_platform",
+      "failure": "'ML Platform Engineer' matched the platform-engineer pattern",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_track_data_scientist",
+      "failure": "Data Scientist Intern read as software",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_us_pronoun_with_us",
+      "failure": "'work with us' read as the United States",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_us_pronoun_join_us",
+      "failure": "'join us' read as the United States",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_us_other_team",
+      "failure": "US-only label on another team, after a semicolon",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_us_entity_other",
+      "failure": "US entity's restriction, not this role's",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_us_only_still_caught",
+      "failure": "control: 'Remote (US only)' for this role",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_location_remote_us_no_text",
+      "failure": "remote tag, location 'Remote - US', no description",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_location_united_states_no_text",
+      "failure": "remote tag, location 'Remote, United States', no description",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_remote_tag_no_location_no_text",
+      "failure": "remote tag alone, no location, no description",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_location_remote_india_no_text",
+      "failure": "control: remote tag, location 'Remote, India', no description",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_next_fulltime",
+      "failure": "pay quote, next sentence 'This applies only to full-time hires.'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_bang_paren",
+      "failure": "pay quote, '!' then '(Full-time staff only.)'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_question_only",
+      "failure": "pay quote, '?' then 'Only for PPO interns.'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_paren_track",
+      "failure": "pay quote limited to '(for the PPO track)'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_quote_outdated",
+      "failure": "nested quote followed by 'but that is outdated'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_bullet_limit",
+      "failure": "next bullet 'for top 10% performers'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_inline_bullet_limit",
+      "failure": "inline bullet 'for top 10% performers'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    },
+    {
+      "id": "r3_reader_next_harmless",
+      "failure": "control: harmless sentence after the quote",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "edge-case panel, round 3 (synthetic)"
+    }
+  ]
+}

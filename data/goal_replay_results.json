@@ -1,6 +1,6 @@
 {
   "transcript": {
-    "scope": "Bounded capability vocabulary; supplied excerpts only. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
+    "scope": "Only checks a fixed list of four ML skills, and only in the excerpts given. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
     "goals": [
       "quantization",
       "gpu_inference",
@@ -91,7 +91,7 @@
     }
   },
   "synthetic": {
-    "scope": "Bounded capability vocabulary; supplied excerpts only. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
+    "scope": "Only checks a fixed list of four ML skills, and only in the excerpts given. Not a full market search, model inference, or proof of eligibility. Any requested capability may support relevance. No candidate policy changes.",
     "goals": [
       "quantization",
       "gpu_inference",

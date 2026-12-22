@@ -1,0 +1,45 @@
+# Render blueprint for the public site, /v1 and /mcp on the free plan.
+# Values marked sync: false are set in the Render dashboard, never here.
+services:
+  - type: web
+    name: wematch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # No --proxy-headers: with --forwarded-allow-ips="*" uvicorn takes the
+    # left-most X-Forwarded-For entry, which the client writes itself, so
+    # every request could pick its own rate-limit bucket. Render's proxy
+    # appends the address it saw and keeps the rest, so security.py reads
+    # the right-most entry instead (WEMATCH_TRUSTED_HOPS=1 below). If Render
+    # ever adds a second proxy hop, raise it to 2.
+    startCommand: uvicorn pitch_app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL
+        sync: false
+      - key: WEMATCH_COLLECT
+        value: "1"
+      - key: WEMATCH_API_KEYS
+        sync: false
+      - key: WEMATCH_READER
+        value: "off"
+      - key: WEMATCH_READER_MODEL
+        sync: false
+      - key: WEMATCH_READER_MAX_CALLS
+        value: "10"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WEMATCH_TRUSTED_HOPS
+        value: "1"
+      - key: WEMATCH_RATE_PUBLIC
+        value: "120"
+      - key: WEMATCH_RATE_KEYED
+        value: "600"
+      - key: WEMATCH_RATE_MODEL_PUBLIC
+        value: "20"
+      - key: WEMATCH_RATE_MODEL_KEYED
+        value: "200"

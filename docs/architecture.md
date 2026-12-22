@@ -25,7 +25,7 @@ I kept language understanding and policy enforcement apart on purpose. A model, 
 - Pay not stated, a range that crosses the floor, unknown remote permission or unconfirmed open status: **verify**
 - Otherwise: **send**
 
-Per-track floors matter more than they look. ₹15,000 can pass for an AI research role (floor ₹10,000) and fail for software engineering (floor ₹20,000).
+Per-track floors matter more than they look. ₹15,000 can pass for an AI research role (floor ₹10,000) and fail for software engineering (floor ₹20,000). The four tracks (`ai_research`, `applied_ai`, `software_engineering`, `other`), how a title lands in one and the default floors are in [integration.md](integration.md#tracks).
 
 **The layer** (`layer.py`). Wraps the decision with what the candidate said: remote-only, ruled-out topics, and rejected or applied IDs. It adds fit scoring, then plans verification. Remote permission is only checked when the candidate actually needs remote.
 
@@ -33,7 +33,7 @@ Per-track floors matter more than they look. ₹15,000 can pass for an AI resear
 
 **Verification plans.** For each `verify`, the open unknowns are grouped into steps: `ask_employer` (pay, remote, currency, with a drafted message), `check_source` (open status, automatic when there's a source URL) and `ask_candidate` (a missing floor, merged across picks of the same track). Picks with better fit come first.
 
-**Memory.** `PolicyStore` keeps policies and a feedback log in SQLite. `rejected` and `applied` signals add the ID to the policy, which suppresses it in every later batch.
+**Memory.** `PolicyStore` keeps policies and a feedback log in SQLite. `rejected` and `applied` signals add the ID, the normalised title and a company-plus-work signature to the policy, which suppresses that role and its reposts in later batches. A different role at the same company still gets evaluated. Saving the policy again keeps these lists; only feedback changes them.
 
 ## Older modules the workspace still uses
 
@@ -52,4 +52,4 @@ These came first and are where most of the ideas were tested. `app.py` mounts th
 
 ## The site
 
-`pitch_app.py` serves the home page, the case study, `/v1`, `/docs` and `/mcp`. The MCP sub-app is rebuilt on every startup because its session manager can only run once per instance. The chat (`conversation_assistant.py` + `chat_brain.py`) pulls every constraint it can out of a message (pay in "15k" or "1.5 lakh" form, remote, skills, interests, "no devops", "the first one") and keeps them in the session state the browser sends back with each turn.
+`pitch_app.py` serves the home page, the case study, `/v1`, `/docs` and `/mcp`. The MCP sub-app is rebuilt on every startup because its session manager can only run once per instance. `security.py` wraps the whole app as plain ASGI middleware: for `/v1` and `/mcp` it checks the optional API key, applies rate limits and the body cap, and sets the tenant in a contextvar. `store.py` reads that contextvar, so policies and feedback are scoped per tenant for REST and MCP without the layer knowing about tenants. The chat (`conversation_assistant.py` + `chat_brain.py`) pulls every constraint it can out of a message (pay in "15k" or "1.5 lakh" form, remote, skills, interests, "no devops", "the first one") and keeps them in the session state the browser sends back with each turn.

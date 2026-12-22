@@ -2,7 +2,7 @@
   "synthetic_combinations": 432,
   "decision_mismatches": [],
   "unsafe_auto_recommendations": 0,
-  "runtime_ms": 7.29,
+  "runtime_ms": 6.3,
   "controlled_relevance": {
     "lexical": {
       "ndcg_at_k": 0.0,
@@ -221,8 +221,8 @@
       "orangewood": "excluded",
       "unbound": "excluded"
     },
-    "matches": 4,
-    "count": 4
+    "matches": 3,
+    "count": 3
   },
-  "limitations": "Synthetic expectations encode declared policy; four manually structured public examples are not an independent holdout. No LLM or host-agent output used."
+  "limitations": "Synthetic expectations encode declared policy; the 3 manually structured public examples are not an independent holdout. No LLM or host-agent output used."
 }

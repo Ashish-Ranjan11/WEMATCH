@@ -14,7 +14,7 @@ JOBS = [
          pay=[10000,15000], remote=None, deadline=None, duties="Voice-agent web apps, third-party APIs, MERN development.",
          refs=[["Source listing", "https://wellfound.com/jobs/3612836-software-engineer-internship"]],
          note="Employer-posted role text; no independently confirmed application acceptance."),
-    dict(id="vaiu-research", title="vaiu.ai — AI Engineer", track="ai_research",
+    dict(id="vaiu-research", title="vaiu.ai — AI Engineer", track="applied_ai",
          pay=None, remote=None, deadline=None, duties="Deep learning research, model training, inference optimization; distributed training and quantization are preferred experience.",
          refs=[["Separate research listing","https://wellfound.com/jobs/3783479-ai-engineer-internship-deep-learning-research-focus?autoOpenApplication=true"],
                ["Employer's jobs index","https://wellfound.com/company/vaiu-ai/jobs"]],
@@ -42,9 +42,54 @@ def facts(j):
     salary = Salary(state="amount", currency="INR", period="month", low=lowhigh[0], high=lowhigh[1]) if lowhigh else Salary(state="unspecified" if j["id"]=="vaiu-research" else "unknown")
     return Facts(role=j["track"], salary=salary, remote_india=j["remote"], deadline=j["deadline"], applications=None)
 
-def policies(research, engineering):
-    floors=Floors(ai_research=research,software_engineering=engineering)
+def policies(research, engineering, applied=None):
+    # "AI Engineer" lands in applied_ai under the same title rules the API uses.
+    # Callers that only know a research floor (the chat) use it for applied AI too.
+    floors=Floors(ai_research=research,software_engineering=engineering,
+                  applied_ai=research if applied is None else applied)
     return [{**j, **decision(facts(j),floors,CAPTURE)} for j in JOBS]
+
+
+def _pay_text(row):
+    low, high = row["pay"] or (None, None)
+    if low is None:
+        return ""
+    return f"₹{low:,}" if low == high else f"₹{low:,}–{high:,}"
+
+
+def plain_row(row):
+    """The rule labels in the words the rest of the site uses."""
+    stated, floor = _pay_text(row), row.get("floor")
+    words = {
+        "India remote not allowed": "Needs an office, not remote",
+        "India remote permission unknown": "Doesn't say if remote work from India is allowed",
+        "Monthly pay not quantified": "No clear monthly stipend in the posting",
+        "Current application acceptance unconfirmed": "Not confirmed as still taking applications",
+        "Unpaid role": "Unpaid",
+        "Explicit application closure": "Applications are closed",
+        "No verified INR monthly conversion": "Pay isn't stated as rupees per month",
+    }
+    if stated and floor is not None:
+        words["Entire stated range below role floor"] = f"Pays {stated} a month, below the ₹{floor:,} minimum"
+        words["Range crosses role floor; actual offer required"] = f"Pays {stated} a month; only part of that meets ₹{floor:,}"
+        words["Entire stated range meets role floor"] = f"Pays {stated} a month, at or above the ₹{floor:,} minimum"
+    out = dict(row)
+    for key in ("conflicts", "unknowns", "reasons"):
+        out[key] = [words.get(x, "No minimum set for this kind of role" if x.startswith("Role-specific floor")
+                         else "The deadline has passed" if x.startswith("Stated deadline has passed") else x)
+                    for x in row.get(key, [])]
+    return out
+
+
+MEMORY_REASONS = [
+    ("Known policy conflict", "Pays below the minimum I set for this kind of role"),
+    ("Lifecycle: rejected", "I rejected this job, so it stays out"),
+    ("Approved role-level exclusion", "I ruled out this kind of role. Other roles at the company still get checked"),
+]
+
+
+def plain_reason(text):
+    return next((words for start, words in MEMORY_REASONS if text.startswith(start)), text)
 
 def ranking(query):
     return sorted([(j["id"],round(cosine(query,j["duties"]),4)) for j in JOBS],key=lambda x:(-x[1],x[0]))
@@ -80,52 +125,54 @@ def employer_assessments(by):
         out.append(result)
     return out
 
-def run_case(research=10000, engineering=20000):
-    rows=policies(research,engineering)
+def run_case(research=10000, engineering=20000, applied=None):
+    applied = research if applied is None else applied
+    rows=policies(research,engineering,applied)
     by={j["id"]:j for j in rows}
-    alt=policies(research,max(1,engineering-5000))
+    alt=policies(research,max(1,engineering-5000),applied)
     whatif=[{"title":j["title"],"before":by[j["id"]]["decision"],"after":j["decision"]} for j in alt]
     g=replay_goal()["transcript"]
     d=delivery_run(Controls(research_floor=research,software_floor=engineering,lifecycle="rejected"))
-    mem=[{"title":r["title"],"source_id":r["match_id"],"decision":r["action"],"reason":r["reason"]} for r in d["after"]["audit"] if r["match_id"] in ("r101","r101-alt","a404","s202")]
+    mem=[{"title":r["title"],"source_id":r["match_id"],"decision":r["action"],"reason":plain_reason(r["reason"])} for r in d["after"]["audit"] if r["match_id"] in ("r101","r101-alt","a404","s202")]
     m=d["monitor"]
     old="React FastAPI Python digital forensics"
     future="model training inference optimization quantization distributed training computer vision"
     turns=[
       dict(prompt="Find internships involving model quantization, GPU inference, distributed model training and computer vision. Include roles whose titles do not mention AI or machine learning. For every result, quote the responsibilities that support the match.",
-           observed="Five picks were displayed; the accompanying answer acknowledged none supported the requested capabilities.",
-           fix="Audit the responsibility evidence before delivering a match, including previously seen opportunities.",
+           observed="It showed five roles, then admitted in the same answer that none of them involved the work I asked for.",
+           fix="Check each recommended role's actual duties against what I asked for before showing it, including roles the agent had mentioned earlier.",
            engine="goal_recovery.audit",rows=g["rows"],scope=g["scope"]),
       dict(prompt="My resume primarily reflects digital forensics and AI development, but my next career goal is ML systems and infrastructure. Can you prioritize my future interests rather than simply matching my previous experience?",
            observed="The host agent agreed to prioritize the new direction. Its actual internal ranking was not available for comparison.",
-           fix="Re-rank the new reviewed source corpus using a different intent. This is a transparent lexical experiment, not the host agent's ranking or MiniLM inference.",
+           fix="Rank the same five listings again for the new goal. The scoring is plain word overlap you can check by hand. It isn't the agent's own ranking, and it isn't MiniLM.",
            engine="matcher.cosine",rows=shifts(old,future),scope="Five reviewed listings. Your profile isn't changed."),
       dict(prompt="Without changing my saved preferences, evaluate how many additional relevant internships would become available if I relaxed each requirement individually. Compare the impact of each change.",
            observed="The recorded answer said it could not provide reliable numeric counts for individual relaxations.",
-           fix=f"Recompute the same corpus with engineering pay reduced from ₹{engineering:,} to ₹{max(1,engineering-5000):,}; all other facts stay fixed.",
+           fix=f"Run the same five listings again with the engineering minimum lowered from ₹{engineering:,} to ₹{max(1,engineering-5000):,}. Nothing else changes.",
            engine="temporal_engine.decision",rows=whatif,scope="What-if on the same five listings. Nothing is saved."),
       dict(prompt="Compare my previous recommendations with the recommendations you would produce if I added Kubernetes and distributed inference experience. Distinguish actual ranking changes from hypothetical skill matches.",
-           observed="The answer said it could not run hypothetical-skill ranking.",
-           fix="Run a second lexical ranking on the same corpus with the hypothetical keywords. Rankings are relative to this corpus, not full eligibility or employer demand.",
-           engine="matcher.cosine",rows=shifts(future,future+" Kubernetes distributed inference"),scope="Hypothetical skills only; nothing is added to the profile."),
+           observed="It said it couldn't rank roles for skills I don't have yet.",
+           fix="Rank the same five listings a second time with the new skills added to the search. The order only says how these five compare, not whether I qualify or who is hiring.",
+           engine="matcher.cosine",rows=shifts(future,future+" Kubernetes distributed inference"),scope="Only the search changes. Nothing is added to the profile."),
       dict(prompt="Show me relevant internships outside the most common job titles you have previously recommended. Preserve every hard requirement and explain why each newly discovered role fits.",
            observed="The response described three adjacent internships, but no verified stipend or active application status.",
-           fix="Use separately collected public posting evidence to evaluate compensation and keep unresolved terms visible.",
-           engine="temporal_engine.decision",rows=rows,scope="Facts reviewed by hand. None of these listings has a confirmed open status yet."),
+           fix="Check the pay against public postings I collected myself, and keep anything still unknown on screen.",
+           engine="temporal_engine.decision",rows=[plain_row(r) for r in rows],scope="Facts reviewed by hand. None of these listings has a confirmed open status yet."),
       dict(prompt="For each of your three best recommendations, independently assess whether I want the role and whether I meet the employer's mandatory eligibility requirements. Separate confirmed facts from unknowns.",
            observed="The recorded answer discussed technical interest and employer requirements, while several facts were missing.",
-           fix="Keep candidate-side policy decisions separate from employer-side requirements. Preserve conflicting or incomplete source evidence; do not infer eligibility.",
+           fix="Keep what I asked for apart from what the employer requires. Where sources disagree or leave something out, show that instead of deciding I qualify.",
            engine="temporal_engine.decision + employer_fit (if installed)",rows=employer_assessments(by),scope="Employer requirements as written in the listing. Anything missing or conflicting still needs checking."),
       dict(prompt="For a job that I rejected, can you identify whether the original mismatch arose from my saved preferences, retrieval, ranking, outdated listing data or the explanation?",
            observed="The host agent correctly said internal retrieval and ranking could not be diagnosed without access.",
-           fix="Demonstrate which rules actually drove the decisions, and test that rejection of a canonical vacancy persists across aliases and a new database connection.",
+           fix="Show which rules made each decision, and check that a job I rejected stays out under any of its links, even after the database is reopened.",
            engine="delivery_demo.run / SQLite / integration.review / listing_monitor",rows=mem+[{"title":"Mock employer listing change","before":m["before"],"pending_review":m["pending"],"after":m["after"],"capture_preserved":m["capture_preserved"]}],scope="Memory and monitoring replay on test data. The listing change is mocked; the employers didn't actually change anything.")
     ]
-    return {"captured":CAPTURE,"floors":{"research":research,"engineering":engineering},"turns":turns,"sources":JOBS,"scope":"My recorded conversation plus public listings I reviewed separately. Test data is labelled as such."}
+    return {"captured":CAPTURE,"floors":{"research":research,"engineering":engineering,"applied":applied},"turns":turns,"sources":JOBS,"scope":"My recorded conversation plus public listings I reviewed separately. Test data is labelled as such."}
 
 @router.get("/api/case-study")
-def api_case(research:int=Query(10000,ge=1,le=1000000),engineering:int=Query(20000,ge=1,le=1000000)):
-    return run_case(research,engineering)
+def api_case(research:int=Query(10000,ge=1,le=1000000),engineering:int=Query(20000,ge=1,le=1000000),
+             applied:int=Query(10000,ge=1,le=1000000)):
+    return run_case(research,engineering,applied)
 
 @router.get("/case-study", response_class=HTMLResponse)
 def case_page():

@@ -35,6 +35,26 @@ TOPIC_LABELS = {
     "devops": "DevOps / cloud",
 }
 
+# Chat-only interests that cover more than one topic. They stay out of
+# TOPICS so the engine's topic tagging (and every benchmark) is untouched.
+BLENDS = {
+    "data_science": (("data science", "data scientist", "data sci"), ("data", "ml")),
+}
+LABELS = {**TOPIC_LABELS, "data_science": "data science"}
+
+
+def label(t):
+    return LABELS.get(t, t)
+
+
+def expand(interests):
+    """Interest keys as engine topics: data_science counts as data and ML."""
+    out = set()
+    for t in interests:
+        out |= set(BLENDS[t][1]) if t in BLENDS else {t}
+    return out
+
+
 SKILLS = {
     "python": "ml", "pytorch": "ml", "tensorflow": "ml", "keras": "ml",
     "scikit-learn": "ml", "sklearn": "ml", "numpy": "ml", "pandas": "data",
@@ -208,6 +228,13 @@ def parse_turn(message, state):
 
     negated = set(d["exclude_topics"])
     topical = re.sub(r"\b(?:" + NEGATORS + r")\s+\S+(\s+\S+)?", " ", q)
+    for key, (phrases, _) in BLENDS.items():
+        for phrase in phrases:
+            if _has(topical, phrase):
+                # "data science" is its own interest, not data engineering
+                if key not in d["interests"]:
+                    d["interests"].append(key)
+                topical = re.sub(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", " ", topical)
     topical = re.sub(r"\b(for|on) (research|engineering)\b|"
                      r"\b(research|engineering) (stipend|floor|minimum)\b",
                      " ", topical)
@@ -273,7 +300,7 @@ def merge(state, delta):
     new_interests = [t for t in delta["interests"] if t not in state.interests]
     if new_interests:
         state.interests = (state.interests + new_interests)[-6:]
-        notes.append(" + ".join(TOPIC_LABELS[t] for t in new_interests))
+        notes.append(" + ".join(label(t) for t in new_interests))
     new_skills = [s for s in delta["skills"] if s not in state.skills]
     if new_skills:
         state.skills = (state.skills + new_skills)[-12:]
@@ -283,7 +310,7 @@ def merge(state, delta):
         if t not in state.excluded_topics:
             state.excluded_topics.append(t)
             state.interests = [i for i in state.interests if i != t]
-            notes.append(f"no {TOPIC_LABELS[t]}")
+            notes.append(f"no {label(t)}")
     for t in delta["include_topics"]:
         if t in state.excluded_topics:
             state.excluded_topics.remove(t)
@@ -297,13 +324,13 @@ def merge(state, delta):
 def profile_chips(state):
     chips = []
     if state.interests:
-        chips.append(" · ".join(TOPIC_LABELS[t] for t in state.interests))
+        chips.append(" · ".join(label(t) for t in state.interests))
     if state.remote_only:
         chips.append("Remote only")
     if state.research_floor == state.engineering_floor:
         chips.append(f"₹{state.research_floor:,}+/month")
     else:
-        chips.append(f"Research ₹{state.research_floor:,}+ · "
+        chips.append(f"Research and AI ₹{state.research_floor:,}+ · "
                      f"Engineering ₹{state.engineering_floor:,}+")
     if state.skills:
         chips.append(", ".join(SKILL_LABELS.get(s, s.capitalize())
@@ -330,20 +357,22 @@ def apply_profile(row, state):
     row["conflicts"] = list(row.get("conflicts", []))
     if state.remote_only:
         if row.get("remote") is False:
-            row["conflicts"].append("Onsite role; you asked for remote")
+            row["conflicts"].append("Not remote: needs an office")
             row["decision"] = "excluded"
         elif row.get("remote") is None:
-            hint = "You asked for remote; remote permission is unconfirmed"
+            hint = "Doesn't say if remote work from India is allowed"
             row["unknowns"] = [hint] + [u for u in row["unknowns"]
                                         if "remote" not in u.lower()]
             if row["decision"] == "send":
                 row["decision"] = "verify"
+    for key in ("conflicts", "unknowns", "reasons"):
+        row[key] = plain(row.get(key, []), row, state)
     return row
 
 
 def fit(row, state, query=""):
     jt = job_topics(row)
-    matched_topics = [t for t in state.interests if t in jt]
+    matched_topics = [t for t in state.interests if expand([t]) & jt]
     duties = re.sub(r"\bno\b[^;.]*", " ", row.get("duties", "").lower())
     matched_skills = [s for s in state.skills
                       if SKILLS.get(s) not in state.excluded_topics
@@ -357,8 +386,7 @@ def fit(row, state, query=""):
         score = min(score, 0.04)  # skills alone shouldn't make an off-topic role relevant
     reasons = []
     if matched_topics:
-        reasons.append("Matches " + ", ".join(TOPIC_LABELS[t]
-                                              for t in matched_topics))
+        reasons.append("Matches " + ", ".join(label(t) for t in matched_topics))
     if matched_skills:
         reasons.append("Uses " + ", ".join(SKILL_LABELS.get(s, s.capitalize())
                                            for s in matched_skills))
@@ -377,7 +405,7 @@ def rank(rows, state, query=""):
         if row["id"] in state.excluded_ids:
             hidden.append((row, "you hid it"))
             continue
-        if blocked and not (set(state.interests) & (jt - set(blocked))):
+        if blocked and not (expand(state.interests) & (jt - set(blocked))):
             hidden.append((row, f"you ruled out {TOPIC_LABELS[blocked[0]]}"))
             continue
         score, reasons = fit(row, state, query)
@@ -388,20 +416,97 @@ def rank(rows, state, query=""):
     return shown, hidden
 
 
+def blocked(rows, state):
+    """Every listing the session's rules keep out, in listing order, with one
+    reason each. The first search reply and "why was X blocked?" both read
+    this, so they always count and name the same listings.
+
+    A listing hidden by a ruled-out topic or by "not interested" comes back
+    as excluded, with that reason first, so its card says blocked too."""
+    out = []
+    for row in rows:
+        row = apply_profile(row, state)
+        jt = job_topics(row)
+        ruled_out = [t for t in state.excluded_topics if t in jt]
+        why = ""
+        if row["id"] in state.excluded_ids:
+            why = "you hid it"
+        elif ruled_out and not (expand(state.interests) & (jt - set(ruled_out))):
+            why = f"you ruled out {TOPIC_LABELS[ruled_out[0]]}"
+        if why:
+            row["decision"] = "excluded"
+            row["conflicts"] = [why[:1].upper() + why[1:]] + row["conflicts"]
+        elif row["decision"] == "excluded":
+            first = row["conflicts"][0] if row["conflicts"] else "it fails one of your requirements"
+            why = first[:1].lower() + first[1:]
+        else:
+            continue
+        out.append((row, why))
+    return out
+
+
+# The engine's labels in the words the home page demo uses, so the chat and
+# the demo say the same thing about the same outcome.
+def floor_of(row, state):
+    # the chat has one floor for AI roles (research and applied) and one for
+    # engineering, the same split case_study.policies uses
+    research = row.get("track") in ("ai_research", "applied_ai")
+    return state.research_floor if research else state.engineering_floor
+
+
+def plain(items, row, state):
+    pay = row.get("pay")
+    stated = ""
+    if pay:
+        stated = f"₹{pay[0]:,}" if pay[0] == pay[1] else f"₹{pay[0]:,}–{pay[1]:,}"
+    floor = floor_of(row, state)
+    out = []
+    for x in items:
+        if x == "India remote not allowed":
+            x = "Not remote: needs an office"
+        elif x == "India remote permission unknown":
+            x = "Doesn't say if remote work from India is allowed"
+        elif x == "Monthly pay not quantified":
+            x = "No clear monthly stipend in the posting"
+        elif x == "Entire stated range below role floor" and stated:
+            x = f"Pays {stated} a month, below the ₹{floor:,} minimum"
+        elif x.startswith("Range crosses role floor") and stated:
+            x = f"Pays {stated} a month; only part of that range meets ₹{floor:,}"
+        elif x == "Entire stated range meets role floor" and stated:
+            x = f"Pays {stated} a month, at or above the ₹{floor:,} minimum"
+        elif x == "Current application acceptance unconfirmed":
+            x = "Not seen on the company's own job board recently"
+        elif x.startswith("Role-specific floor not configured"):
+            x = "No minimum stipend set for this kind of role"
+        if x not in out:
+            out.append(x)
+    return out
+
+
+# Same outcome names as the home page demo
+OUTCOME = {"send": "pass", "verify": "check first", "excluded": "blocked",
+           "suppress": "blocked"}
+
+
 def decision_phrase(row):
     if row["decision"] == "send":
-        return "it passes every requirement you've set"
+        return "it passes every check you've set"
     if row["decision"] == "excluded":
-        c = row["conflicts"][0] if row["conflicts"] else "it conflicts with a requirement"
-        return "it's excluded: " + c[0].lower() + c[1:]
+        c = row["conflicts"][0] if row["conflicts"] else "it fails one of your requirements"
+        return "it's blocked: " + c[0].lower() + c[1:]
     unknowns = [u[0].lower() + u[1:] for u in row["unknowns"][:2]]
-    return "it needs verification first: " + " and ".join(unknowns)
+    return "it needs a check first: " + " and ".join(unknowns)
 
 
-def card(row, salary_text):
+def card(row, salary_text, state=None):
+    if state is not None:
+        row = dict(row)
+        for key in ("conflicts", "unknowns", "reasons"):
+            row[key] = plain(row.get(key, []), row, state)
     return {
         "id": row["id"], "title": row["title"], "salary": salary_text(row),
-        "decision": row["decision"], "duties": row.get("duties", ""),
+        "decision": row["decision"], "outcome": OUTCOME.get(row["decision"], row["decision"]),
+        "duties": row.get("duties", ""),
         "fit": row.get("fit", []), "reasons": row.get("reasons", []),
         "conflicts": row.get("conflicts", []),
         "unknowns": row.get("unknowns", []), "sources": row.get("refs", []),

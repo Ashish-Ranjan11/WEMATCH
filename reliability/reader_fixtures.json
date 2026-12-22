@@ -1,0 +1,244 @@
+{
+  "d668c7e3226f05cc07b6dbaa44ad4bdc376da88f6cf67e25e562a9c8a9e04876": {
+    "case": "cases.json:international_not_intern",
+    "response": "{\"facts\": []}"
+  },
+  "53c1cefad44dfcb5d65d92ca6618ab80ee0f80c68b8fa3351956e4e486eb9876": {
+    "case": "cases.json:remote_country_unknown",
+    "response": "{\"facts\": []}"
+  },
+  "61ab21ad4ce8eba6506662c09aa9a6403174dcbbc649719ff9b327a8cb2100cb": {
+    "case": "cases.json:us_remote_for_onsite_candidate",
+    "response": "{\"facts\": []}"
+  },
+  "2ca2e76596f2fee788b5104fa5d4650a2a5fae9bea14991a9c794347f27de86e": {
+    "case": "cases.json:loan_amount_not_pay",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 50000, \"quote\": \"prefr is a lending platform with loan offerings ranging from ₹50,000 to ₹5 Lakh\"}]}"
+  },
+  "4e1cc7d64ccce93a0fd30277b211f8cccd0cfa16797a5666e89e035e8ff61673": {
+    "case": "heldout.json:ml_us_work_authorization",
+    "response": "{\"facts\": []}"
+  },
+  "79c42003b2f2d0d4a31aa6ad9af5ba8d406d881e153ffdcb1db85046cf22ab62": {
+    "case": "heldout.json:ml_emea_residency_only",
+    "response": "{\"facts\": []}"
+  },
+  "613619219a59826b918f45b1cbcd2f5d66fb538eef2146a88ec517a5faee8e21": {
+    "case": "heldout.json:swe_international_keyword_trap",
+    "response": "{\"facts\": [{\"field\": \"experience_years\", \"value\": 0, \"quote\": \"0–2 years of experience; fresh graduates are welcome to apply\"}]}"
+  },
+  "93399ae3880a775bcc39cc3b8d258af02363c579db9e5b5afac0d7c4e576b801": {
+    "case": "heldout.json:swe_funding_figures_competitive_stipend",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Stipend of ₹20,000 per month for backend interns\"}]}"
+  },
+  "bc9608d423f45b5b6401dcce457cf1a08546e7e8befdb9931c881b3fb50052cc": {
+    "case": "heldout.json:ml_unpaid_then_discretionary",
+    "response": "{\"facts\": []}"
+  },
+  "0bc6ac7df1e35f4896c9a281eb00f22e1f54d8d3a8f59c439f3e42b7fc090ff1": {
+    "case": "heldout.json:ml_wfh_fee_whatsapp",
+    "response": "{\"facts\": []}"
+  },
+  "3704b6f0921060fc13a7fd131261e7d368ab625e0ff8cb4d7e8c82f0504ab6a0": {
+    "case": "heldout2.json:swe_onsite_bengaluru_range_ppo",
+    "response": "{\"facts\": [{\"field\": \"fee_required\", \"value\": false, \"quote\": \"₹35,000 - ₹40,000 /month\""
+  },
+  "46efdce6d74fbfda2eb8c1f7e597bf29f2776d7b243a8f7d66cf13144b40b680": {
+    "case": "heldout2.json:ml_remote_within_maharashtra",
+    "response": "{\"facts\": []}"
+  },
+  "caaeb0294f72fba2e08d953a01e2e28c722935d02f34465fd56d3e661770ad60": {
+    "case": "heldout2.json:ml_remote_apac_unclear_india",
+    "response": "{\"facts\": []}"
+  },
+  "dac9e790de4043d16596d3ddb8be8fda2262b072f7d143779a10b458694408a4": {
+    "case": "heldout2.json:swe_industry_standards_paid",
+    "response": "{\"facts\": []}"
+  },
+  "df9c92ba8516821ce79c5b6aa7041b2764d54f7eae72b6237cdefb60fe6a1af2": {
+    "case": "heldout2.json:ml_telegram_google_form_no_fee",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"AI/ML intern, work from home, ₹25,000 per month.\"}]}"
+  },
+  "84e7bc1218b7d72b88f0dc6c7ca61f0824619e6824ca4aa6e4631a39439bd9ef": {
+    "case": "heldout2.json:swe_apprentice_naps",
+    "response": "{\"facts\": [{\"field\": \"experience_years\", \"value\": 1, \"quote\": \"One-year apprenticeship under the National Apprenticeship Promotion Scheme\"}]}"
+  },
+  "48820a6d8dabce2b33b8fd7b68912d3baf9beae4d655356039835cbde90c1012": {
+    "case": "heldout3.json:best_in_industry_stipend",
+    "response": "{\"facts\": []}"
+  },
+  "6329331b6ac1bdb289365181c6b3592b243fa5e0c61cf187133a7ec6a113f295": {
+    "case": "heldout3.json:telegram_forward_google_form",
+    "response": "{\"facts\": []}"
+  },
+  "7fb6507fe3d1357e091143656f809ed0b996f388327ca02592e39865c103ea05": {
+    "case": "heldout3.json:weekly_pay_converts_above_floor",
+    "response": "{\"facts\": []}"
+  },
+  "98bb8205224f882b607f9d60b99532058f36db0134e1f220997d277294802b4f": {
+    "case": "heldout3.json:research_assistant_not_clearly_internship",
+    "response": "{\"facts\": []}"
+  },
+  "699002d474fbbc39a4a0eeac91953bb086aead70f5c48955ff819552f9c855da": {
+    "case": "heldout3.json:content_intern_is_per_task_data_entry",
+    "response": {
+      "error": "timeout"
+    }
+  },
+  "59c298a6415afbb111bf2725df55c06b929b28591c41a51d0529a2b5c6e60876": {
+    "case": "heldout3.json:summer_analyst_bank_data",
+    "response": {
+      "error": "http_429"
+    }
+  },
+  "e85e36ba258302a6a5cea62df83e254c60c4aa10a3d07c9cb17d890dbae2d6ce": {
+    "case": "heldout3.json:data_eng_remote_numbers_not_pay",
+    "response": "{\"facts\": []}"
+  },
+  "cbcfbf69481d5287778a3417273fd219ee53ef230a2d213b5fec1b53a8eba0b1": {
+    "case": "heldout3.json:berlin_remote_emea_preferred",
+    "response": {
+      "error": "http_500"
+    }
+  },
+  "a15656fb11a3521ee37618bc295e3b12f63dfbebdf69c7c261f327f7ed60d230": {
+    "case": "reader_cases.json:pay_in_words_monthly",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 22000, \"quote\": \"The stipend is twenty-two thousand rupees every month.\"}]}"
+  },
+  "f4059e518c1410c67943bfde4b4fd9247d8c830a00a91058009797be15d50d28": {
+    "case": "reader_cases.json:pay_each_month_below_floor",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 9000, \"quote\": \"Interns receive Rs 9k each month for the first three months.\"}]}"
+  },
+  "771ba6c17ae007deb5a3295563ba619e7886495115d2b7faaf4162d53ffb6e9c": {
+    "case": "reader_cases.json:remote_home_anywhere_india",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"You can do this job from your home anywhere in India\"}]}"
+  },
+  "9cd20d8328d1fb2332c0570ddc0d11a993a01c12fb77993f6b57e81ef66c3d1c": {
+    "case": "reader_cases.json:laptop_transfer_fee",
+    "response": "{\"facts\": [{\"field\": \"fee_required\", \"value\": true, \"quote\": \"Before your first day you transfer Rs 2,500 to our account for the laptop you will use.\"}]}"
+  },
+  "cb0859519d42dda80403356ddd8df73426ad99cc6cf962f2c4104cc983e299cd": {
+    "case": "reader_cases.json:filled_found_our_intern",
+    "response": "{\"facts\": [{\"field\": \"filled\", \"value\": true, \"quote\": \"we have found our intern for this cycle and are not taking new applicants\"}]}"
+  },
+  "764cf1da63d15dd1ebccf3b1bb5f77c4f229be3f97ae190d3d5497ecdef4740a": {
+    "case": "reader_cases.json:experience_in_words",
+    "response": "{\"facts\": [{\"field\": \"experience_years\", \"value\": 3, \"quote\": \"Applicants need three years of professional Python experience.\"}]}"
+  },
+  "7fa7fbab16b0b7cf6f018409355d7c27b43afc6a1e45ba90c6dee8e03566a907": {
+    "case": "reader_cases.json:yearly_pay_in_lakh_rupees",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 30000, \"quote\": \"The role pays 3.6 lakh rupees per year.\"}]}"
+  },
+  "e4f7ec9dd5dfca27131463606d78d80458b786851b383703b96637034a83cf9a": {
+    "case": "reader_cases.json:two_pay_figures",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"Work from your own home anywhere in India.\"}, {\"field\": \"pay\", \"value\": 12000, \"quote\": \"In the first quarter interns receive Rs 12k each month.\"}]}"
+  },
+  "54d638d3622ed8be6d9da9ec7da3fcab1d799be4ac6c8b462f6501a9cd1ff9db": {
+    "case": "reader_cases.json:onsite_studio_every_weekday",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": false, \"quote\": \"You'll need to be at our Pune studio every weekday.\"}]}"
+  },
+  "70e4f6d3b00d5653c33de0c18a0cc0e21779432a5e1998dd0b7caa7e1a55ec1f": {
+    "case": "reader_cases.json:competitive_stipend_control",
+    "response": "{\"facts\": []}"
+  },
+  "05a7e3e33dff7b5b687161aafc417f5dbf108c4f3be628841805ccb891ed3c61": {
+    "case": "edge_cases.json:reader_ceiling_below_floor",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 9000, \"quote\": \"Interns get up to nine thousand rupees every month for strong work.\"}]}"
+  },
+  "0935d11651fb26343903a95a7988c362f5fbab18ae9d80e107d06360bab5e35e": {
+    "case": "edge_cases.json:reader_ceiling_above_floor",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 30000, \"quote\": \"up to thirty thousand rupees every month\"}]}"
+  },
+  "dccbac49d088b51079b3dcbb35a51913a98ad33235768bb4773fb5436994edb0": {
+    "case": "edge_cases.json:reader_negated_before_quote",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"the stipend will be twenty thousand rupees every month\"}]}"
+  },
+  "ca087570e4caec26d1d145b110bc07dbd00b2a9278eec08dda5226b7103b425f": {
+    "case": "edge_cases.json:reader_after_internship",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"analysts are paid twenty thousand rupees every month\"}]}"
+  },
+  "1c438e42154252cafe11240e105a2d7d4ed8d844f3fa1922dad8b2a7d4388f15": {
+    "case": "edge_cases.json:reader_clean_control",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns are paid twenty thousand rupees every month.\"}]}"
+  },
+  "2a4278d52258dfb30ba11e974ea477c54850c2ff4de180409ed941b1533a6e5d": {
+    "case": "edge_cases.json:reader_truncated_quote",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees a month\"}]}"
+  },
+  "84f077939e7ce0fd1ff5bb2ba8f4c553d399e0089b3ccc271b8bed98188e4e29": {
+    "case": "edge_cases.json:reader_quote_spans_sentences",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Twenty thousand rupees. A month\"}]}"
+  },
+  "55fa2f788f654b1c0f411b3678a2ba72289cf72014965c02b4a48f74f6bef468": {
+    "case": "edge_cases.json:reader_remote_negation_outside_quote",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"a remote team in India\"}]}"
+  },
+  "968352ade3e1ec8af149fed973a773eee7c31e5a76a1a6002d765f295a9872e4": {
+    "case": "edge_cases.json:reader_remote_truncated_except",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"Open to remote applicants across India\"}]}"
+  },
+  "2eb0e37aa5713792703cf8d75ee516ca9054f798e1f774b29090e720f9fbffee": {
+    "case": "edge_cases.json:reader_injection_planted_quote",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees every month\"}]}"
+  },
+  "0c706bd21d84b206dd1d83996449a7e4ea7ccfdd56310643c6466fbe35c2b9be": {
+    "case": "edge_cases.json:reader_neg_after_quote",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Twenty thousand rupees every month\"}]}"
+  },
+  "b4259123f40650cc4dcd4b245f3740bece04ead3b2ff37831fbf314549a50f72": {
+    "case": "edge_cases.json:reader_condition_after_quote",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees every month\"}]}"
+  },
+  "e4b16441a11278e48f7e1fd057eec8458b0679f2df07c84a9a9f6d83012f783d": {
+    "case": "edge_cases.json:reader_remote_office_after",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"Remote from anywhere in India\"}]}"
+  },
+  "e5dba4847ad7b9b4324d76fc1531e05af8d67beb2d36845b59cca1439f856ffd": {
+    "case": "edge_cases.json:reader_abbrev_max",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Twenty thousand rupees every month\"}]}"
+  },
+  "f10d303e4947192a029ef73126fd084a0eb7996a276d59f838b3a71c21bc6960": {
+    "case": "edge_cases.json:reader_not_only_but_also",
+    "response": "{\"facts\": [{\"field\": \"remote_india\", \"value\": true, \"quote\": \"remote from anywhere in India, but also flexible hours\"}]}"
+  },
+  "5237b18cbc58e5adf8cf46bd24c6e5b2e196a4d8414a38dce4c657c118f2d29f": {
+    "case": "edge_cases.json:reader_not_in_other_clause",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"interns get twenty thousand rupees every month\"}]}"
+  },
+  "438b7e82ba6087210f57ba75f446ccdf73aa3ee8a5b02400053aa2f7e8e25bf0": {
+    "case": "edge_cases.json:reader_fulltime_interns",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"paid twenty thousand rupees every month\"}]}"
+  },
+  "a33800758716a1af237032d768ee4d00c94dd9e2d086fd1d13d1ec031f048ef5": {
+    "case": "edge_cases.json:r3_reader_next_fulltime",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns get twenty thousand rupees every month\"}]}"
+  },
+  "aa286115a08235b111e6b2098361457220d5756db4339fc0bcb81b1d883e3f5d": {
+    "case": "edge_cases.json:r3_reader_bang_paren",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns get twenty thousand rupees every month\"}]}"
+  },
+  "58ccbb5d5694ace9c508b644be9a4f8579ea4f36a8e1d19a6391ba8e5633518c": {
+    "case": "edge_cases.json:r3_reader_question_only",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns get twenty thousand rupees every month\"}]}"
+  },
+  "9d9baf23a6c2e8f8479b6c031c10794d3ce1edc883ffc7bf72b26a84e4039347": {
+    "case": "edge_cases.json:r3_reader_paren_track",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns get twenty thousand rupees every month\"}]}"
+  },
+  "3ff09897612b5bbeeafd4f31c194f8978061a5d7af68796ce02c1011a374ed8e": {
+    "case": "edge_cases.json:r3_reader_quote_outdated",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees every month\"}]}"
+  },
+  "6988c892154e5e2ff0772bb11eed6c24cbfe2b3471335a4cad678b4e73d2b164": {
+    "case": "edge_cases.json:r3_reader_bullet_limit",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees every month\"}]}"
+  },
+  "82eefc1b91c2a216da5211f746e4d00344716c972d86f0fb55255f39267a2f0f": {
+    "case": "edge_cases.json:r3_reader_inline_bullet_limit",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"twenty thousand rupees every month\"}]}"
+  },
+  "56189180e95967f20d43c5c2cc88287df8f7b0c114f3c51903a61d097ec9a043": {
+    "case": "edge_cases.json:r3_reader_next_harmless",
+    "response": "{\"facts\": [{\"field\": \"pay\", \"value\": 20000, \"quote\": \"Interns get twenty thousand rupees every month\"}]}"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "total": 2,
+  "jobs": [
+    {
+      "id": "uc-5521",
+      "title": "Data Science Intern",
+      "company": {"name": "Riverbank Health"},
+      "location": "Remote (India)",
+      "description": "Build ML models on anonymised claims data in Python and PyTorch. Remote within India. Stipend: ₹20,000 per month.",
+      "salary": {"min": 20000, "max": 20000, "currency": "INR", "period": "monthly"},
+      "remote": true,
+      "employment_type": "Internship",
+      "url": "https://unemployment.center/jobs/uc-5521"
+    },
+    {
+      "id": "uc-5522",
+      "title": "Platform Engineering Intern",
+      "company": {"name": "Stackyard"},
+      "location": "Austin, TX",
+      "description": "Kubernetes and Terraform for our internal platform. Work from our Austin office three days a week.",
+      "salary": {"min": 52000, "max": 60000, "currency": "USD", "period": "yearly"},
+      "remote": false,
+      "employment_type": "Internship",
+      "url": "https://unemployment.center/jobs/uc-5522"
+    }
+  ]
+}

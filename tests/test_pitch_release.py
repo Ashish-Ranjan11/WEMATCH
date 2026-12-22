@@ -5,7 +5,9 @@ def test_public_demo_boundaries():
     with TestClient(app) as client:
         assert client.get("/").status_code == 200
         assert client.get("/presentation").status_code == 200
-        assert client.get("/health").json() == {"status": "ok"}
+        health = client.get("/health").json()
+        assert health["status"] == "ok" and health["ok"] is True
+        assert {"db", "reader", "listings", "last_collected"} <= set(health)
         assert client.get("/comparison/catalog").status_code == 404
         assert client.post("/comparison/session").status_code == 404
         payload = client.get("/api/case-study").json()

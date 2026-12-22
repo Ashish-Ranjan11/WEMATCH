@@ -83,7 +83,7 @@
   {
    "id": "remote_tag_onsite_text",
    "failure": "board says remote, description requires office",
-   "origin": "Massive applied remote-only users to in-person jobs (Trustpilot); Fast Company on 'remote for visibility' postings",
+   "origin": "An auto-apply agent sent remote-only users to in-person jobs (user reviews); Fast Company on 'remote for visibility' postings",
    "policy": "ml",
    "query": "remote ML internship",
    "listing": {
@@ -199,7 +199,7 @@
   {
    "id": "per_role_floor",
    "failure": "SWE floor higher than ML floor; agent can store only one",
-   "origin": "Elip told the candidate it can't save two role-specific salary floors (observed in use)",
+   "origin": "A career agent told the candidate it can't save two role-specific salary floors (observed in use)",
    "policy": "ml",
    "query": "remote internship",
    "listing": {
@@ -219,7 +219,7 @@
   {
    "id": "ruled_out_work",
    "failure": "candidate ruled out DevOps",
-   "origin": "LazyApply applied a PharmD to MD/nursing jobs (Trustpilot)",
+   "origin": "An auto-apply agent applied a PharmD to MD/nursing jobs (user reviews)",
    "policy": "ml",
    "query": "remote internship",
    "listing": {
@@ -239,7 +239,7 @@
   {
    "id": "rejected_repeat",
    "failure": "candidate already rejected this job",
-   "origin": "JobHire users: 'same 20 jobs, duplicates 4x'; Elip 'can't guarantee it will be filtered' (observed)",
+   "origin": "Auto-apply users: 'same 20 jobs, duplicates 4x'; a career agent said it couldn't guarantee a rejected job would be filtered (observed)",
    "policy": "ml",
    "query": "remote ML internship",
    "listing": {
@@ -265,7 +265,7 @@
   {
    "id": "applied_repeat",
    "failure": "candidate already applied",
-   "origin": "JobHire duplicates; auto-apply agents re-applying",
+   "origin": "Auto-apply agents showing duplicates and re-applying to the same job",
    "policy": "ml",
    "query": "remote ML internship",
    "listing": {
@@ -309,7 +309,7 @@
   {
    "id": "ghost_listing",
    "failure": "only seen on an aggregator, never on the employer's board",
-   "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); Jobright stale 'posted hours ago' jobs",
+   "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); job agents showing stale jobs as 'posted hours ago'",
    "policy": "ml",
    "query": "remote ML internship",
    "listing": {
@@ -466,7 +466,7 @@
   {
    "id": "repost_new_id",
    "failure": "rejected job reposted under a new ID",
-   "origin": "JobHire 'duplicates 4x'; reposts look new on LinkedIn (Blind)",
+   "origin": "Auto-apply users report 'duplicates 4x'; reposts look new on LinkedIn (Blind)",
    "policy": "ml",
    "query": "remote ML internship",
    "listing": {

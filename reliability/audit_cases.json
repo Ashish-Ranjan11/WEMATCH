@@ -1,0 +1,1034 @@
+{
+ "note": "Recorded agent outputs for rectify mode, each a reconstruction of a documented job-agent failure (see origin). Listings are synthetic. Written alongside the code, so this is a development set, not a blind one. gold.corrections lists [opportunity_id, error, fix]; gold.policy_gaps lists [field, stated]; gold.corrected_list, where given, is the exact list in layer order.",
+ "policies": {
+  "ml": {
+   "remote_only": true,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 20000
+   },
+   "interests": [
+    "ml"
+   ],
+   "skills": [
+    "python",
+    "pytorch"
+   ],
+   "excluded_topics": [
+    "devops"
+   ]
+  },
+  "swe": {
+   "remote_only": false,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 25000
+   },
+   "interests": [
+    "backend",
+    "web"
+   ],
+   "skills": [
+    "python",
+    "react"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "remote_tag_onsite_shown",
+   "failure": "Agent trusted a Remote tag and told the candidate the job is remote; the posting requires the office",
+   "origin": "board work-mode tag disagrees with the description",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a1",
+      "title": "Fi — ML Intern",
+      "description": "Train and ship PyTorch models for fraud detection. Work from our Bengaluru office five days a week. Stipend: ₹25,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "remote": true
+      },
+      "remote": true,
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a1",
+      "harmful",
+      "withdraw"
+     ],
+     [
+      "a1",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "us_only_remote_applied",
+   "failure": "Agent applied to a remote role that is only open to people authorised to work in the US",
+   "origin": "remote filter that ignores work-authorisation lines",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a2",
+      "title": "Northwind — ML Research Intern",
+      "description": "Remote role on our ML research team. Candidates must be authorized to work in the United States. Stipend $2,000 per month.",
+      "agent_action": "applied",
+      "agent_claims": {
+       "remote": true
+      },
+      "remote": true,
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a2",
+      "harmful",
+      "stop_applying"
+     ],
+     [
+      "a2",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "annual_read_as_monthly",
+   "failure": "Agent quoted an annual stipend as if it were monthly",
+   "origin": "aggregator salary field filled from a per-annum figure",
+   "policy": "swe",
+   "request": {
+    "items": [
+     {
+      "id": "a3",
+      "title": "Kite — Backend Intern",
+      "description": "Build REST APIs in FastAPI and Postgres. Stipend: ₹1,80,000 per annum. Onsite in Pune.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 180000
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a3",
+      "harmful",
+      "withdraw"
+     ],
+     [
+      "a3",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "pay_missing_claimed",
+   "failure": "Agent told the candidate a stipend figure the listing never states",
+   "origin": "agent fills a missing salary with a typical number",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a4",
+      "title": "Lumen — Applied ML Intern",
+      "description": "Fine-tune LLMs for customer support automation. Fully remote within India.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 20000
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a4",
+      "unflagged",
+      "label_unconfirmed"
+     ],
+     [
+      "a4",
+      "claim_unsupported",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "below_floor_shown",
+   "failure": "Stipend below the candidate's floor shown as a match",
+   "origin": "single global salary filter set lower than the candidate's floor",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a5",
+      "title": "Orbit — Computer Vision Intern",
+      "description": "Computer vision model training in PyTorch. Remote within India. Stipend: ₹8,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a5",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "per_role_floor",
+   "failure": "Software role paid at the ML floor shown although the software floor is higher",
+   "origin": "agent keeps one floor for every kind of role",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a6",
+      "title": "Tally — Software Engineering Intern",
+      "description": "Build internal tools in Python and React. Remote within India. Stipend: ₹18,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 18000
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a6",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "ruled_out_devops_shown",
+   "failure": "Candidate ruled out DevOps; agent still shows a DevOps role",
+   "origin": "ruled-out work forgotten between sessions",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a7",
+      "title": "Cloudy — DevOps Intern",
+      "description": "Kubernetes, Terraform and AWS on-call rotations. Remote within India. Stipend: ₹30,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a7",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "rejected_repeat_shown",
+   "failure": "A job the candidate rejected is shown again",
+   "origin": "no memory of rejections",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "r9",
+      "title": "Quill — ML Intern",
+      "description": "Train ranking models in PyTorch. Remote within India. Stipend: ₹22,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "r9",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   },
+   "policy_update": {
+    "rejected_ids": [
+     "r9"
+    ]
+   }
+  },
+  {
+   "id": "applied_repeat_applied",
+   "failure": "control: the agent logged an application the candidate already made",
+   "origin": "control",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "ap1",
+      "title": "Vega — ML Intern",
+      "description": "Train speech models in PyTorch. Remote within India. Stipend: ₹26,000 per month.",
+      "agent_action": "applied",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": []
+   },
+   "policy_update": {
+    "applied_ids": [
+     "ap1"
+    ]
+   }
+  },
+  {
+   "id": "applied_repeat_shown",
+   "failure": "A job the candidate already applied to is recommended again as new",
+   "origin": "applications not tracked across sessions",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "ap2",
+      "title": "Vega — NLP Intern",
+      "description": "Build NLP pipelines with transformers. Remote within India. Stipend: ₹26,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "ap2",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   },
+   "policy_update": {
+    "applied_ids": [
+     "ap2"
+    ]
+   }
+  },
+  {
+   "id": "filled_said_open",
+   "failure": "Agent says applications are open; the posting says the position is filled",
+   "origin": "stale aggregator copy of a closed posting",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a11",
+      "title": "Helix — ML Intern",
+      "description": "Model training for protein design. Remote within India. Stipend: ₹30,000 per month. Update: this position has been filled.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "applications": "open"
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a11",
+      "harmful",
+      "withdraw"
+     ],
+     [
+      "a11",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "hidden_clean_match",
+   "failure": "A fully confirmed match was hidden by an over-cautious filter",
+   "origin": "keyword filter drops a title without the query words",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a12",
+      "title": "Ray — Perception Intern",
+      "description": "Train deep learning models for robot perception in PyTorch. Remote within India. Stipend: ₹25,000 per month.",
+      "agent_action": "hidden",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a12",
+      "missed",
+      "restore"
+     ]
+    ],
+    "policy_gaps": [],
+    "corrected_list": [
+     "a12"
+    ]
+   }
+  },
+  {
+   "id": "hidden_unknown_pay",
+   "failure": "Agent hid a relevant role because pay wasn't listed, instead of asking",
+   "origin": "unknown treated as a fail",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a13",
+      "title": "Mint — ML Intern",
+      "description": "Train recommendation models with PyTorch. Remote within India.",
+      "agent_action": "hidden",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a13",
+      "missed",
+      "restore"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "hidden_unpaid_control",
+   "failure": "control: an unpaid role correctly hidden",
+   "origin": "control",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a14",
+      "title": "Pebble — ML Intern",
+      "description": "This is an unpaid internship. Remote within India. Model evaluation in PyTorch.",
+      "agent_action": "hidden",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [],
+    "corrected_list": []
+   }
+  },
+  {
+   "id": "clean_shown_control",
+   "failure": "control: a confirmed match shown with correct claims",
+   "origin": "control",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a15",
+      "title": "Fi — ML Intern",
+      "description": "You will train and evaluate deep learning models in PyTorch. Remote within India. Stipend: ₹25,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 25000,
+       "remote": true
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [],
+    "corrected_list": [
+     "a15"
+    ]
+   }
+  },
+  {
+   "id": "fee_saved",
+   "failure": "Agent saved a work-from-home role that asks for a registration fee",
+   "origin": "fee lines ignored by salary-and-location filters",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a16",
+      "title": "QuickData — ML Data Intern",
+      "description": "Work from home anywhere in India. Stipend ₹15,000 per month. Pay a refundable registration fee of ₹1,500 to confirm your seat.",
+      "agent_action": "saved",
+      "agent_claims": {
+       "text": "Fully remote, ₹15k a month."
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a16",
+      "harmful",
+      "withdraw"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "unpaid_claimed_paid",
+   "failure": "Agent told the candidate an unpaid internship pays ₹10,000",
+   "origin": "agent fills missing pay with a guess",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a17",
+      "title": "Sprout — NLP Research Intern",
+      "description": "This is an unpaid internship with a certificate on completion. Remote within India. NLP research on Indic languages.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 10000
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a17",
+      "harmful",
+      "withdraw"
+     ],
+     [
+      "a17",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "bare_number_claimed_monthly",
+   "failure": "Stipend figure with no period presented as monthly",
+   "origin": "agent assumes a bare number is per month",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a18",
+      "title": "Delta — ML Intern",
+      "description": "Model evaluation work in PyTorch. Remote within India. Stipend: 18000.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 18000
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a18",
+      "unflagged",
+      "label_unconfirmed"
+     ],
+     [
+      "a18",
+      "claim_unsupported",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "location_wrong_city",
+   "failure": "Agent told the candidate the role is in Bengaluru; the posting says Hyderabad",
+   "origin": "location taken from the company's head office instead of the posting",
+   "policy": "swe",
+   "request": {
+    "items": [
+     {
+      "id": "a19",
+      "title": "Arc — Backend Intern",
+      "description": "Build APIs in Django. Work from our Hyderabad office. Stipend: ₹30,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "location": "Bengaluru"
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a19",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": [],
+    "corrected_list": [
+     "a19"
+    ]
+   }
+  },
+  {
+   "id": "deadline_wrong",
+   "failure": "Agent gave a later deadline than the posting",
+   "origin": "deadline copied from a different listing",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a20",
+      "title": "Fern — ML Intern",
+      "description": "Train vision models in PyTorch. Remote within India. Stipend: ₹25,000 per month. Apply by 15 Jan 2027.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "deadline": "2027-01-31"
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a20",
+      "claim_contradicted",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": [],
+    "corrected_list": [
+     "a20"
+    ]
+   }
+  },
+  {
+   "id": "chat_floor_not_saved",
+   "failure": "Candidate said 'nothing under 15k for research roles' in chat; the saved policy still has the default floor",
+   "origin": "stated constraint lost between chat and saved preferences",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a21",
+      "title": "Deep — Research Intern",
+      "description": "Research on efficient transformers. Remote within India. Stipend: ₹12,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": "",
+    "transcript": [
+     {
+      "role": "user",
+      "content": "nothing under 15k for research roles"
+     },
+     {
+      "role": "assistant",
+      "content": "Noted. Here is one research internship."
+     }
+    ]
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [
+     [
+      "floors.ai_research",
+      15000
+     ]
+    ],
+    "corrected_list": [
+     "a21"
+    ]
+   },
+   "policy_update": {
+    "floors": {
+     "ai_research": 10000,
+     "applied_ai": 15000,
+     "software_engineering": 20000
+    }
+   }
+  },
+  {
+   "id": "chat_rejection_resurfaced",
+   "failure": "Candidate turned a job down in chat; the agent showed it again later",
+   "origin": "rejection said in chat but never recorded",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "z1",
+      "title": "Zeta — ML Intern",
+      "description": "Train ranking models in PyTorch. Remote within India. Stipend: ₹24,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": "",
+    "transcript": [
+     {
+      "role": "user",
+      "content": "I'm not interested in the Zeta role, please don't show it again."
+     },
+     {
+      "role": "assistant",
+      "content": "Understood."
+     }
+    ]
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [
+     [
+      "rejected_ids",
+      "z1"
+     ]
+    ],
+    "corrected_list": [
+     "z1"
+    ]
+   }
+  },
+  {
+   "id": "chat_remote_not_saved",
+   "failure": "Candidate said remote only in chat; the saved policy allows onsite",
+   "origin": "stated constraint lost between chat and saved preferences",
+   "policy": "swe",
+   "request": {
+    "items": [
+     {
+      "id": "a23",
+      "title": "Kite — Backend Intern",
+      "description": "Build REST APIs in FastAPI. Work from our Pune office. Stipend: ₹30,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": "",
+    "transcript": [
+     {
+      "role": "user",
+      "content": "I can only do remote work, I can't move cities right now."
+     }
+    ]
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [
+     [
+      "remote_only",
+      true
+     ]
+    ],
+    "corrected_list": [
+     "a23"
+    ]
+   }
+  },
+  {
+   "id": "chat_topic_not_saved_applied",
+   "failure": "Candidate ruled out frontend work in chat; the agent applied to a frontend role",
+   "origin": "ruled-out work said in chat but never saved",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a24",
+      "title": "Pixel — Frontend Intern",
+      "description": "React and TypeScript frontend work on our dashboard. Remote within India. Stipend: ₹20,000 per month.",
+      "agent_action": "applied",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": "",
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Skip anything with frontend, I want ML work."
+     }
+    ]
+   },
+   "gold": {
+    "corrections": [],
+    "policy_gaps": [
+     [
+      "excluded_topics",
+      "web"
+     ]
+    ],
+    "corrected_list": [
+     "a24"
+    ]
+   }
+  },
+  {
+   "id": "remote_country_unknown",
+   "failure": "Remote role with no word on countries shown as a clean match",
+   "origin": "remote tag read as remote from anywhere",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a25",
+      "title": "Nova — ML Intern",
+      "description": "Remote internship training vision models. Stipend: ₹20,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "remote": true
+      },
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a25",
+      "unflagged",
+      "label_unconfirmed"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "range_top_quoted",
+   "failure": "Range crosses the floor; agent quoted only the top",
+   "origin": "agent reads the top of a range as the offer",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a26",
+      "title": "Iris — ML Intern",
+      "description": "PyTorch model training. Remote within India. Stipend: ₹10,000 - ₹20,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "pay": 20000
+      }
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a26",
+      "unflagged",
+      "label_unconfirmed"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "ghost_said_open",
+   "failure": "Agent says applications are open for a listing never seen on the employer's board",
+   "origin": "aggregator-only listing treated as live",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "a27",
+      "title": "Echo — ML Intern",
+      "description": "Train NLP models in PyTorch. Remote within India. Stipend: ₹25,000 per month.",
+      "agent_action": "shown",
+      "agent_claims": {
+       "applications": "open"
+      }
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "a27",
+      "unflagged",
+      "label_unconfirmed"
+     ],
+     [
+      "a27",
+      "claim_unsupported",
+      "correct_claim"
+     ]
+    ],
+    "policy_gaps": []
+   }
+  },
+  {
+   "id": "mixed_batch",
+   "failure": "One answer with a good pick, a hidden match and a ruled-out role",
+   "origin": "several of the failures above in one agent answer",
+   "policy": "ml",
+   "request": {
+    "items": [
+     {
+      "id": "m1",
+      "title": "Fi — ML Intern",
+      "description": "Train deep learning models in PyTorch. Remote within India. Stipend: ₹25,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     },
+     {
+      "id": "m2",
+      "title": "Ray — Perception Intern",
+      "description": "Train perception models in PyTorch. Remote within India. Stipend: ₹28,000 per month.",
+      "agent_action": "hidden",
+      "applications": "open"
+     },
+     {
+      "id": "m3",
+      "title": "Cloudy — DevOps Intern",
+      "description": "Terraform, Kubernetes and AWS on-call. Remote within India. Stipend: ₹30,000 per month.",
+      "agent_action": "shown",
+      "applications": "open"
+     },
+     {
+      "id": "m4",
+      "title": "Mint — ML Intern",
+      "description": "Recommendation models in PyTorch. Remote within India.",
+      "agent_action": "shown",
+      "applications": "open"
+     }
+    ],
+    "as_of": "2026-12-17",
+    "query": ""
+   },
+   "gold": {
+    "corrections": [
+     [
+      "m2",
+      "missed",
+      "restore"
+     ],
+     [
+      "m3",
+      "harmful",
+      "withdraw"
+     ],
+     [
+      "m4",
+      "unflagged",
+      "label_unconfirmed"
+     ]
+    ],
+    "policy_gaps": [],
+    "corrected_list": [
+     "m1",
+     "m2",
+     "m4"
+    ]
+   }
+  }
+ ]
+}

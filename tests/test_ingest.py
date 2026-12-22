@@ -118,6 +118,9 @@ def test_search_real_listings_end_to_end(tmp_path):
     assert by["lever:epifi:d2c9fa0b"]["decision"] == "send"
     assert r["deliver"] == ["lever:epifi:d2c9fa0b"]
     assert by["greenhouse:hackerrank:7211528"]["decision"] == "excluded"  # onsite
+    # seen on the employer's board by the collector: freshness "open", no agent-reported line
+    assert by["lever:epifi:d2c9fa0b"]["freshness"] == "open"
+    assert not any("according to the agent" in x for x in by["lever:epifi:d2c9fa0b"]["reasons"])
 
 
 def test_stale_listing_is_not_assumed_open(tmp_path):

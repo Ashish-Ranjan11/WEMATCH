@@ -64,7 +64,7 @@ class Snapshot(Strict):
 class Floors(Strict):
     ai_research: int = Field(default=10000,ge=0)
     software_engineering: int = Field(default=20000,ge=0)
-    applied_ai: int | None = Field(default=None,ge=0)
+    applied_ai: int | None = Field(default=10000,ge=0)
     other: int | None = Field(default=None,ge=0)
 
 class Extraction(Strict):

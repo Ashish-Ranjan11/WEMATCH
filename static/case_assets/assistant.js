@@ -8,10 +8,15 @@
         return node;
     };
 
+    const OUTCOME = {
+        send: "pass", verify: "check first",
+        excluded: "blocked", suppress: "blocked"
+    };
+
     const suggestions = [
         "Remote ML internship, at least 15k, I know Python and PyTorch",
         "Backend or data roles, ₹20k minimum",
-        "Explain excluded opportunities",
+        "Explain the blocked listings",
         "How does listing verification work?"
     ];
 
@@ -20,9 +25,10 @@
     launcher.type = "button";
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "wm-assistant");
+    launcher.setAttribute("aria-label", "Ask Wematch");
     launcher.append(
         create("span", "wm-orbit"),
-        create("span", "", "Ask Wematch")
+        create("span", "wm-launcher-text", "Ask Wematch")
     );
 
     const panel = create("aside");
@@ -33,7 +39,7 @@
     panel.innerHTML = `
         <header class="wm-header">
             <div>
-                <div class="wm-eyebrow">Recommendation intelligence</div>
+                <div class="wm-eyebrow">Chat demo</div>
                 <h2>Wematch.</h2>
             </div>
             <button class="wm-close"
@@ -71,6 +77,17 @@
 
     document.body.append(launcher, panel);
 
+    // On phones the floating button would sit on top of content, so the
+    // header gets a small "Ask" button instead (CSS hides the floating one).
+    const headerSlot = document.querySelector(".nav, .top-right");
+    if (headerSlot) {
+        const headerButton = create("button", "wm-header-ask", "Ask");
+        headerButton.type = "button";
+        headerButton.setAttribute("aria-label", "Ask Wematch");
+        headerButton.addEventListener("click", () => launcher.click());
+        headerSlot.prepend(headerButton);
+    }
+
     const messages = panel.querySelector(".wm-messages");
     const suggested = panel.querySelector(".wm-suggestions");
     const form = panel.querySelector("form");
@@ -107,13 +124,22 @@
         return node;
     }
 
+    // A reply is read from its first line, so the log keeps the top of the
+    // newest reply in view instead of jumping to the bottom. On a phone the
+    // cards would otherwise scroll their job titles out of sight.
+    function revealTop(node) {
+        const box = messages.getBoundingClientRect();
+        const top = node.getBoundingClientRect().top;
+        messages.scrollTop += top - box.top - 8;
+    }
+
     async function stream(node, text) {
         if (reducedMotion) { node.textContent = text; return; }
         const words = text.split(/(\s+)/);
         const step = Math.max(1, Math.ceil(words.length / 90));
         for (let i = 0; i < words.length; i += step) {
             node.textContent += words.slice(i, i + step).join("");
-            messages.scrollTop = messages.scrollHeight;
+            revealTop(node.parentNode);
             await sleep(14);
         }
     }
@@ -239,7 +265,7 @@
         const details = create("details", "wm-trace");
 
         details.append(create(
-            "summary", "", "View engineering reasoning"
+            "summary", "", "How this answer was worked out"
         ));
 
         details.append(create(
@@ -312,7 +338,7 @@
 
             pre.style.whiteSpace = "pre-wrap";
             pre.style.overflowWrap = "anywhere";
-            pre.style.fontSize = "10px";
+            pre.style.fontSize = "12px";
 
             raw.append(pre);
             card.append(raw);
@@ -542,13 +568,15 @@
             if (status) {
                 const statusText = typeof status === "string"
                     ? status : JSON.stringify(status);
+                // same outcome names as the home page demo
+                const named = value => OUTCOME[value] || value;
 
                 const statusNode = create(
                     "div",
                     "wm-status",
                     row.before
-                        ? row.before + " → " + statusText
-                        : statusText
+                        ? named(row.before) + " → " + named(statusText)
+                        : named(statusText)
                 );
 
                 statusNode.dataset.status = statusText;
@@ -580,7 +608,7 @@
             const evidence = create("details", "wm-evidence");
 
             evidence.append(create(
-                "summary", "", "Inspect evidence"
+                "summary", "", "Evidence"
             ));
 
             if (row.note) {
@@ -614,7 +642,7 @@
 
             raw.style.whiteSpace = "pre-wrap";
             raw.style.overflowWrap = "anywhere";
-            raw.style.fontSize = "10px";
+            raw.style.fontSize = "12px";
 
             evidence.append(raw);
             card.append(evidence);
@@ -641,6 +669,7 @@
 
         const pending = typing();
         const started = performance.now();
+        let answer = null;
 
         try {
             const response = await fetch(
@@ -658,7 +687,9 @@
             );
 
             if (!response.ok) {
-                throw new Error("Request failed");
+                const failure = new Error("Request failed");
+                failure.status = response.status;
+                throw failure;
             }
 
             const data = await response.json();
@@ -672,7 +703,7 @@
 
             renderProfile(data.profile);
 
-            const answer = addMessage("");
+            answer = addMessage("");
             if (data.understood && data.understood.length) {
                 const row = create("div", "wm-understood");
                 row.append(create("span", "wm-understood-label", "Understood"));
@@ -685,7 +716,9 @@
             inlineCards(answer, data.cards);
 
             renderTrace(answer, {
-                engine: "Intent: " + data.interpreter,
+                engine: data.interpreter === "deterministic"
+                ? "Your message was read by rules, no model."
+                : "Your message was read with " + data.interpreter + ".",
                 reasoning: data.reasoning
             });
 
@@ -696,14 +729,20 @@
             pending.remove();
 
             addMessage(
-                "That request didn't go through (the demo server may " +
-                "still be waking up). Try sending it again."
+                error.status === 429
+                    ? "Too many requests right now, try again in a few seconds."
+                    : error.status
+                        ? "Something went wrong on the server (HTTP " +
+                          error.status + "). Try sending it again."
+                        : "That request didn't go through (the demo server " +
+                          "may still be waking up). Try sending it again."
             );
         } finally {
             busy = false;
             sendButton.disabled = false;
             showSuggestions(activeSuggestions);
-            messages.scrollTop = messages.scrollHeight;
+            if (answer) revealTop(answer);
+            else messages.scrollTop = messages.scrollHeight;
         }
     }
 
@@ -723,7 +762,7 @@
         "Tell me what you're looking for in plain words: role, " +
         "minimum stipend, remote or onsite, your skills. I'll remember " +
         "it as we talk and explain every decision. Follow up with things " +
-        "like \"no devops\" or \"why is the first one verify?\""
+        "like \"no devops\" or \"why does the first one need a check?\""
     );
 
     showSuggestions(suggestions);
@@ -738,30 +777,30 @@
     engineering.id = "wm-engineering";
 
     engineering.innerHTML = `
-        <div class="wm-eyebrow">Engineering investigation</div>
-        <h2>From observation to implementation.</h2>
+        <div class="wm-eyebrow">What went wrong, and the fix</div>
+        <h2>What the agent did, and what WEMATCH does instead.</h2>
 
         <div class="wm-comparison">
             <article>
-                <div class="wm-eyebrow">Observed / Host agent</div>
-                <h3>The engineering gap</h3>
+                <div class="wm-eyebrow">The career agent</div>
+                <h3>What it did</h3>
                 <p id="wm-observation"></p>
             </article>
 
             <article class="wm-implementation">
-                <div class="wm-eyebrow">Implemented / WEMATCH</div>
-                <h3>Our approach</h3>
+                <div class="wm-eyebrow">WEMATCH</div>
+                <h3>What I built instead</h3>
                 <p id="wm-intervention"></p>
             </article>
         </div>
 
         <details class="wm-trace">
-            <summary>Inspect implementation and reasoning</summary>
+            <summary>Which code ran, and its limits</summary>
             <p id="wm-engine" class="wm-disclaimer"></p>
             <p id="wm-scope" class="wm-disclaimer"></p>
             <p class="wm-disclaimer">
-                Independent implementation based on observed
-                product conversations, not private host-agent architecture.
+                I built this from my own conversations with the agent.
+                I haven't seen its code.
             </p>
         </details>
 

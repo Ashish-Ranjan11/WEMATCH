@@ -19,7 +19,11 @@ def test_salary_range():
     s=Salary(state='amount',currency='INR',period='month',low=10000,high=50000); f=Facts(role='software_engineering',salary=s,remote_india=True,applications='open'); assert decision(f,P,'2026-12-16')['decision']=='verify'
     assert decision(f,Floors(software_engineering=5000),'2026-12-16')['decision']=='pass'
 def test_role_ambiguity():
-    s=Snapshot.model_validate(F['observed'][0]); assert decision(s.facts,P,'2026-12-16')['floor'] is None;assert decision(s.facts,P,'2026-12-16')['decision']=='verify'
+    s=Snapshot.model_validate(F['observed'][0])
+    # applied AI has a ₹10,000 default like research; applications are still unknown
+    assert decision(s.facts,P,'2026-12-16')['floor']==10000;assert decision(s.facts,P,'2026-12-16')['decision']=='verify'
+    assert decision(s.facts,Floors(applied_ai=None),'2026-12-16')['floor'] is None
+    assert decision(s.facts,Floors(applied_ai=None),'2026-12-16')['decision']=='verify'
 def test_deadline_not_open():
     f=Facts(role='ai_research',salary=Salary(state='amount',currency='INR',period='month',low=10000,high=15000),remote_india=True,deadline='2027-01-01');assert decision(f,P,'2026-12-16')['decision']=='verify';assert decision(f,P,'2027-01-02')['decision']=='excluded'
 def test_api(tmp_path,monkeypatch):
