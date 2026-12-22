@@ -24,7 +24,9 @@ TOPICS = {
     "backend": ("backend", "back-end", "api", "apis", "server",
                 "fastapi", "django", "flask"),
     "devops": ("devops", "dev ops", "aws", "cloud", "infrastructure",
-               "infra", "ec2", "kubernetes", "k8s", "sre", "iam", "vpc"),
+               "infra", "ec2", "kubernetes", "k8s", "sre", "iam", "vpc",
+               "site reliability", "terraform", "on-call", "eks", "jenkins", "prometheus",
+               "ci/cd", "helm"),
 }
 
 TOPIC_LABELS = {
@@ -85,7 +87,8 @@ def topics_in(text):
 def job_topics(row):
     # "no demonstrated ML-specific duties" shouldn't count as ML
     duties = re.sub(r"\bno\b[^;.]*", " ", row.get("duties", "").lower())
-    role = row["title"].split(" — ")[-1].lower()  # skip company name, "vaiu.ai" matched "ai"
+    company, sep, role = row["title"].partition(" — ")
+    role = (role if sep else row["title"]).lower()  # skip company name, "vaiu.ai" matched "ai"
     text = duties + " " + role
     found = set(topics_in(text))
     if row.get("track") == "ai_research":

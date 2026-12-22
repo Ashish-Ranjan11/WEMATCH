@@ -26,7 +26,7 @@ def test_sample_batch_ranks_fit_and_keeps_host_rank():
 
 def test_send_when_every_fact_is_confirmed():
     pick = {"id": "a", "title": "Acme — ML Intern", "description": "Model training in PyTorch",
-            "track": "ai_research", "pay": {"low": 30000, "high": 40000},
+            "location": "Remote (India)", "track": "ai_research", "pay": {"low": 30000, "high": 40000},
             "remote": True, "applications": "open"}
     r = run([pick], remote_only=True, interests=["ml"])
     assert r["deliver"] == ["a"] and r["next_actions"] == []
@@ -99,3 +99,30 @@ def test_draft_handles_plain_titles():
     assert draft.startswith("Hi, I'm interested in the ML Intern, Acme role.")
     r = run([{"id": "q", "title": "Acme — ML Intern", "remote": None}], remote_only=True)
     assert r["next_actions"][0]["steps"][0]["draft"].startswith("Hi Acme team, I'm interested in the ML Intern role.")
+
+
+def test_remote_tag_alone_is_not_india_permission():
+    pick = {"id": "r", "title": "Acme — ML Intern", "description": "Model training in PyTorch. Fully remote.",
+            "track": "ai_research", "pay": {"low": 30000, "high": 30000}, "remote": True,
+            "applications": "open"}
+    d = run([pick], remote_only=True)["decisions"][0]
+    assert d["decision"] == "verify" and any("remote" in u.lower() for u in d["unknowns"])
+
+
+def test_listing_text_beats_agent_fields():
+    pick = {"id": "t", "title": "Acme — ML Intern", "location": "Remote (India)",
+            "description": "Remote within India. Stipend: INR 1,20,000 per annum.",
+            "pay": {"low": 40000, "high": 40000}, "remote": True, "applications": "open"}
+    d = run([pick], remote_only=True, floors={"ai_research": 15000, "applied_ai": 15000})["decisions"][0]
+    assert d["decision"] == "excluded"
+    assert any("disagrees with the listing" in r for r in d["reasons"])
+
+
+def test_text_red_flags_reach_the_api():
+    base = {"title": "Acme — ML Intern", "location": "Remote (India)", "remote": True,
+            "pay": {"low": 30000, "high": 30000}, "applications": "open"}
+    fee = run([{**base, "id": "f", "description": "Remote within India. Pay a refundable security deposit of ₹2,000."}],
+              remote_only=True)["decisions"][0]
+    filled = run([{**base, "id": "g", "description": "UPDATE: this position has been filled."}],
+                 remote_only=True)["decisions"][0]
+    assert fee["decision"] == "excluded" and filled["decision"] == "excluded"

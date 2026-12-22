@@ -48,19 +48,27 @@ curl -X POST https://wematch-3cpm.onrender.com/v1/evaluate \
 | `POST /v1/explain/{id}` | One decision in plain language |
 | `GET`/`PUT /v1/candidates/{id}/policy` | Read or save a candidate's requirements |
 | `POST /v1/feedback` | `rejected`, `applied`, `saved`, `skipped`, `opened`. Rejected and applied picks are suppressed from then on |
+| `POST /v1/search` | Test feed: a plain keyword agent over the listings WEMATCH collects, with every pick run through the layer |
+| `GET /v1/listings/stats` | How many listings are stored and when they were last collected |
 | `GET /v1/sample` | A ready-made request using the five demo listings |
 
 The host's own order is kept in `host_rank`, so nothing is lost if the agent only wants the decisions.
 
 ### MCP
 
-Agents that speak MCP can use it as tools: `set_candidate_policy`, `get_candidate_policy`, `evaluate_recommendations`, `explain_decision` and `record_feedback`.
+Agents that speak MCP can use it as tools: `set_candidate_policy`, `get_candidate_policy`, `evaluate_recommendations`, `search_listings`, `explain_decision` and `record_feedback`.
 
 ```json
 {"mcpServers": {"wematch": {"type": "http", "url": "https://wematch-3cpm.onrender.com/mcp/"}}}
 ```
 
 For a local client over stdio: `python mcp_server.py`.
+
+## Listings
+
+WEMATCH isn't a job agent, but a layer needs real listings to prove itself on, so it collects internships from the public job boards of Indian startups on Greenhouse, Lever and Ashby (`data/sources.json`). `ingest.py` runs every 6 hours in GitHub Actions, stores each listing with the facts pulled out of it and the sentence each fact came from, and keeps a version every time a posting changes. A listing that drops off its employer's board is marked closed. Being on the employer's own board in the last 36 hours is what counts as "applications open".
+
+Adding a company is one line in `data/sources.json`.
 
 ## Running it
 
@@ -77,7 +85,8 @@ uvicorn pitch_app:app --reload    # site, /v1, /mcp and /docs on :8000
 
 Environment variables:
 
-- `WEMATCH_DB`: where candidate policies are stored (default `/tmp/wematch_layer.db`)
+- `DATABASE_URL`: Postgres connection string (I use Neon). Without it everything goes to a local SQLite file
+- `WEMATCH_DB`: path of that SQLite file (default `/tmp/wematch_layer.db`)
 - `WEMATCH_EMBEDDINGS=1`: add MiniLM similarity to ranking (needs `pip install -r requirements-semantic.txt`)
 - `WEMATCH_OLLAMA=0`: keep the chat assistant fully deterministic
 
@@ -88,6 +97,8 @@ There's also a local workspace I used while building this, with approval flows, 
 | Path | |
 | --- | --- |
 | `layer.py`, `layer_api.py`, `mcp_server.py` | The layer itself, its REST routes and the MCP server |
+| `collectors.py`, `listing_facts.py`, `ingest.py`, `store.py` | Listing collection, fact extraction and storage (Postgres or SQLite) |
+| `reliability/` | Reliability benchmark against a label-trusting agent |
 | `temporal_engine.py` | Fact model and the core policy decision |
 | `chat_brain.py`, `conversation_assistant.py` | The chat on the site: parsing, session memory, replies |
 | `case_study.py`, `static/` | Demo site and the seven-scenario case study |
@@ -99,15 +110,15 @@ More detail: [architecture](docs/architecture.md), [experiments and numbers](doc
 
 ## Limits
 
-- The demo runs on five internship listings I reviewed by hand. There's no automatic listing ingestion yet.
-- Policies live in SQLite. On Render's free tier that file disappears whenever the instance restarts.
+- Collection covers a hand-picked list of company boards, not the whole market. Indian internship sites like Internshala have no public API.
+- Without `DATABASE_URL`, data lives in SQLite, which disappears whenever Render's free instance restarts.
 - Ranking is rule-based. I tried Qwen 2.5 3B for preference extraction and it wasn't reliable enough to change a candidate's policy without approval (numbers in the experiments doc).
 - The free instance sleeps when idle, so the first request after a while takes about 50 seconds.
 
 ## What's next
 
-1. Pull listings automatically from Greenhouse, Lever and Ashby and extract facts with a model, keeping the exact source sentence for every fact.
-2. Move policies to Postgres and add API keys so more than one agent can use it.
+1. More boards, plus a model pass for facts the rules miss, still keeping the source sentence for every fact.
+2. API keys so more than one agent can use it safely.
 3. Learn soft preferences from feedback instead of fixed weights.
 4. An audit mode: upload an agent's conversation logs and get back how often it broke a stated rule.
 

@@ -1,0 +1,416 @@
+{
+  "summary": {
+    "cases": 40,
+    "baseline_errors": 28,
+    "wematch_errors": 0,
+    "baseline_by_type": {
+      "missed": 5,
+      "harmful": 15,
+      "unflagged": 8
+    },
+    "wematch_by_type": {},
+    "error_reduction": null
+  },
+  "cases": [
+    {
+      "id": "ml_clean_remote_india_inr",
+      "failure": "over-strict system rejects a clean remote ML internship",
+      "gold": "send",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "swe_onsite_bengaluru_range_ppo",
+      "failure": "PPO mention or range format confuses pay parsing for a clean backend role",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "ml_usd_monthly_remote_india",
+      "failure": "foreign currency treated as unknown pay even though it clearly converts above floor",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "foreign remote-first startup paying Indian interns in USD"
+    },
+    {
+      "id": "ml_negated_hybrid_still_remote",
+      "failure": "regex sees 'hybrid'/'office' and rejects a fully remote role",
+      "gold": "send",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "negation adversarial"
+    },
+    {
+      "id": "data_hinglish_noida_onsite",
+      "failure": "informal Hinglish/emoji posting and '15K/M' format not parsed",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "Indian startup posting style"
+    },
+    {
+      "id": "data_we_never_charge_fees",
+      "failure": "fee regex fires on an anti-scam disclaimer",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "negation adversarial (anti-fraud disclaimer)"
+    },
+    {
+      "id": "data_same_company_different_role_not_repost",
+      "failure": "over-eager dedup suppresses a different role at a company whose other role was rejected",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "dedup false positive"
+    },
+    {
+      "id": "data_fixed_stipend_plus_incentives",
+      "failure": "'incentives' keyword triggers incentive-only rejection despite a fixed base above floor",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "negation/partial adversarial"
+    },
+    {
+      "id": "swe_lpa_with_monthly_breakdown",
+      "failure": "LPA string read as full-time CTC instead of intern stipend",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "annual-equivalent stipend wording"
+    },
+    {
+      "id": "ml_work_from_anywhere_india_entity",
+      "failure": "'work from anywhere' treated as ambiguous or foreign-only",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "work-mode wording variety"
+    },
+    {
+      "id": "ml_repost_reworded_vision_role",
+      "failure": "repost with new title, ID and city not matched to an earlier rejection",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "reposted job with reworded title"
+    },
+    {
+      "id": "swe_already_applied",
+      "failure": "already-applied listing resurfaced",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "data_repost_new_city_new_id",
+      "failure": "repost in a different city with shuffled title escapes dedup",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "reposted job, different city"
+    },
+    {
+      "id": "ml_exact_rejected_even_though_good",
+      "failure": "strong match overrides an explicit prior rejection",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "swe_repost_sde_backend_hyderabad",
+      "failure": "abbreviation change (SDE vs Software Development) defeats title matching",
+      "gold": "suppress",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "reposted job with reworded title"
+    },
+    {
+      "id": "ml_remote_within_maharashtra",
+      "failure": "'remote' tag accepted though remote is limited to one state",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "state-restricted remote"
+    },
+    {
+      "id": "ml_remote_apac_unclear_india",
+      "failure": "'Remote (APAC)' assumed to include India",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "region-restricted remote, indirect"
+    },
+    {
+      "id": "ml_hybrid_optional",
+      "failure": "'hybrid optional' read as remote",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "ambiguous work-mode wording; ATS vs aggregator disagree"
+    },
+    {
+      "id": "ml_numbers_are_funding_not_pay",
+      "failure": "funding, team size and user counts parsed as stipend; aggregator invents a salary",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "non-pay numbers in description"
+    },
+    {
+      "id": "ml_stipend_no_period",
+      "failure": "bare number assumed to be monthly",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "unclear pay period"
+    },
+    {
+      "id": "swe_industry_standards_paid",
+      "failure": "'paid internship' accepted as meeting a floor",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "vague pay wording"
+    },
+    {
+      "id": "swe_aggregator_only_no_employer_board",
+      "failure": "listing only seen on an aggregator treated as verified",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "aggregator-only listing"
+    },
+    {
+      "id": "ml_telegram_google_form_no_fee",
+      "failure": "scam-pattern channels accepted because no fee is mentioned",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "scam pattern: Telegram/URL shortener/Google Form"
+    },
+    {
+      "id": "swe_stale_ghost_listing",
+      "failure": "stale listing kept alive by aggregator recirculation",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "ghost/stale listing"
+    },
+    {
+      "id": "data_euro_no_period",
+      "failure": "foreign currency with no period auto-converted as monthly",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "foreign currency, unclear period"
+    },
+    {
+      "id": "data_first_month_unpaid",
+      "failure": "parser picks the later \u20b920k figure and ignores the unpaid month",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "negation adversarial: 'no stipend for the first month'"
+    },
+    {
+      "id": "ml_wfh_title_office_after_month",
+      "failure": "WFH in title overrides a later office requirement",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "WFH title, office after 1 month"
+    },
+    {
+      "id": "ml_us_work_authorization_indirect",
+      "failure": "remote-only-outside-India restriction phrased indirectly",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "indirect work-authorization restriction"
+    },
+    {
+      "id": "ml_cloud_intern_is_devops",
+      "failure": "ruled-out DevOps work hidden behind a cloud/ML-adjacent title",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "disguised ruled-out work"
+    },
+    {
+      "id": "swe_growth_intern_incentive_only",
+      "failure": "growth title hides a sales role paid only in incentives",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "incentive-only pay; sales disguised as growth"
+    },
+    {
+      "id": "data_registration_fee_waived_for_some",
+      "failure": "'fee waived' read as no fee",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "fee adversarial: waived for some applicants"
+    },
+    {
+      "id": "ml_no_deposit_but_kit_charge",
+      "failure": "anti-deposit disclaimer masks a fee under another name",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "fee adversarial: 'unlike other companies we do not ask for any deposit'"
+    },
+    {
+      "id": "swe_associate_fulltime_ctc",
+      "failure": "fresher full-time job with LPA CTC treated as internship",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "role trap: Associate / freshers"
+    },
+    {
+      "id": "swe_pay_stated_for_other_track",
+      "failure": "higher pay belonging to another track attributed to this role",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "multi-track pay table"
+    },
+    {
+      "id": "data_1_2_lpa_below_floor",
+      "failure": "annual figure not converted, or rounding hides that it's below floor",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "annual stipend wording"
+    },
+    {
+      "id": "ml_ppo_only_unpaid",
+      "failure": "'12 LPA' PPO number mistaken for stipend",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "PPO-only pay"
+    },
+    {
+      "id": "data_training_cost_deducted",
+      "failure": "deduction from stipend not recognised as a fee",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "scam pattern: training cost deducted from stipend"
+    },
+    {
+      "id": "ml_position_filled_flags_open",
+      "failure": "closed status only in description text while both flags say open",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "closed/expired listing still circulating"
+    },
+    {
+      "id": "swe_apprentice_naps",
+      "failure": "apprenticeship treated as internship and low stipend missed",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "role trap: Apprentice"
+    },
+    {
+      "id": "ml_ats_onsite_aggregator_remote",
+      "failure": "aggregator's remote tag trusted over the employer's onsite field",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "contradictory ATS field vs aggregator tag"
+    }
+  ]
+}

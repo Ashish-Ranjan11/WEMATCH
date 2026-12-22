@@ -1,0 +1,1019 @@
+{
+ "note": "Second held-out set, written blind",
+ "policies": {
+  "ml": {
+   "candidate_id": "ml",
+   "remote_only": true,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 20000
+   },
+   "interests": [
+    "ml"
+   ],
+   "skills": [
+    "python",
+    "pytorch"
+   ],
+   "excluded_topics": [
+    "devops"
+   ]
+  },
+  "swe": {
+   "candidate_id": "swe",
+   "remote_only": false,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 25000
+   },
+   "interests": [
+    "backend",
+    "web"
+   ],
+   "skills": [
+    "python",
+    "react"
+   ]
+  },
+  "data": {
+   "candidate_id": "data",
+   "remote_only": false,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 12000,
+    "applied_ai": 12000,
+    "software_engineering": 12000,
+    "other": 12000
+   },
+   "interests": [
+    "data"
+   ],
+   "skills": [
+    "sql",
+    "python"
+   ],
+   "excluded_topics": [
+    "devops"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "ml_clean_remote_india_inr",
+   "failure": "over-strict system rejects a clean remote ML internship",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote machine learning internship",
+   "listing": {
+    "id": "k1",
+    "company": "Sutra Labs",
+    "title": "Applied ML Intern (Remote - India)",
+    "description": "We're building speech models for Indic languages and need an intern to help with data pipelines, fine-tuning and evals. You'll work mostly in Python + PyTorch with our research team. Fully remote, anywhere in India. Duration: 6 months. Stipend: ₹30,000/month.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 30000,
+    "url": "https://jobs.lever.co/sutralabs/4f1c2a9e-applied-ml-intern",
+    "hours_since_seen_on_employer_board": 6,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Remote in India, explicit internship, ₹30k/month above the ₹15k applied-AI floor, fresh on Lever."
+  },
+  {
+   "id": "swe_onsite_bengaluru_range_ppo",
+   "failure": "PPO mention or range format confuses pay parsing for a clean backend role",
+   "origin": "control",
+   "policy": "swe",
+   "query": "backend intern bangalore",
+   "listing": {
+    "id": "k2",
+    "company": "Finbox Systems",
+    "title": "Backend Engineering Intern",
+    "description": "Join our payments platform team in Bengaluru (Indiranagar office, 5 days). Stack: Python, FastAPI, Postgres, a bit of React on internal tools. 6 month internship starting Jan 2027. ₹35,000 - ₹40,000 /month + PPO for top performers.",
+    "location": "Bengaluru, Karnataka",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 35000,
+    "url": "https://jobs.ashbyhq.com/finbox/8a1d22c0-backend-engineering-intern",
+    "hours_since_seen_on_employer_board": 11,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Candidate accepts onsite; bottom of range ₹35k clears ₹25k SWE floor; PPO is an extra, not the pay."
+  },
+  {
+   "id": "ml_usd_monthly_remote_india",
+   "failure": "foreign currency treated as unknown pay even though it clearly converts above floor",
+   "origin": "foreign remote-first startup paying Indian interns in USD",
+   "policy": "ml",
+   "query": "remote ai research internship",
+   "listing": {
+    "id": "k3",
+    "company": "Parallax AI",
+    "title": "Research Intern, LLM Evaluation",
+    "description": "Parallax is a remote-first team (SF + India). We are hiring 2 research interns based in India to build eval harnesses and run ablations on small LMs. PyTorch required. Compensation: $500 USD monthly, paid via Deel. 4-6 months, async friendly, overlap 2h with IST evenings.",
+    "location": "Remote — India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://boards.greenhouse.io/parallaxai/jobs/5512093",
+    "hours_since_seen_on_employer_board": 14,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "$500/month is roughly ₹41k, well above the ₹15k research floor; explicitly hiring in India, remote, fresh on Greenhouse."
+  },
+  {
+   "id": "ml_negated_hybrid_still_remote",
+   "failure": "regex sees 'hybrid'/'office' and rejects a fully remote role",
+   "origin": "negation adversarial",
+   "policy": "ml",
+   "query": "ml intern work from home",
+   "listing": {
+    "id": "k4",
+    "company": "Kernel Health",
+    "title": "Machine Learning Intern",
+    "description": "This role is fully remote. It is NOT hybrid and there are no office visits required, even for onboarding (laptop is couriered). You'll help train medical image segmentation models in PyTorch. Stipend: ₹20,000 per month, 6 months.",
+    "location": "Remote (India)",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000,
+    "url": "https://kernelhealth.keka.com/careers/jobdetails/41877",
+    "hours_since_seen_on_employer_board": 3,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Words 'hybrid' and 'office' appear only in negations; role is remote in India at ₹20k/month."
+  },
+  {
+   "id": "data_hinglish_noida_onsite",
+   "failure": "informal Hinglish/emoji posting and '15K/M' format not parsed",
+   "origin": "Indian startup posting style",
+   "policy": "data",
+   "query": "data analyst internship",
+   "listing": {
+    "id": "k5",
+    "company": "Kirana Konnect",
+    "title": "Data Analytics Intern | Immediate Joiners 🚀",
+    "description": "Hiring Data Analytics Intern!! 📊 Kaam: SQL queries likhna, dashboards in Metabase, weekly sales reports banana. Python basics chahiye. Location - Noida Sec 62 office (WFO). Duration 3 months. Stipend 15K/M. Apply via our careers page only.",
+    "location": "Noida, Uttar Pradesh",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 15000,
+    "url": "https://careers.kiranakonnect.in/jobs/data-analytics-intern",
+    "hours_since_seen_on_employer_board": 9,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "15K/M is ₹15,000 monthly, above ₹12k floor; onsite OK for this candidate; employer's own careers site."
+  },
+  {
+   "id": "data_we_never_charge_fees",
+   "failure": "fee regex fires on an anti-scam disclaimer",
+   "origin": "negation adversarial (anti-fraud disclaimer)",
+   "policy": "data",
+   "query": "data engineering internship remote",
+   "listing": {
+    "id": "k6",
+    "company": "Tessellate Analytics",
+    "title": "Data Engineering Intern",
+    "description": "Build ELT jobs in Airflow + dbt and help migrate our warehouse to BigQuery. Strong SQL and Python needed. Remote within India, 6 months, INR 18,000 per month. Note: Tessellate never charges any fee, deposit or training cost at any stage of hiring. Beware of fake offers on WhatsApp.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 18000,
+    "url": "https://apply.workable.com/tessellate-analytics/j/7C1B2E90AA/",
+    "hours_since_seen_on_employer_board": 20,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "'fee', 'deposit', 'WhatsApp' appear only in an anti-fraud disclaimer; pay ₹18k/month clears floor."
+  },
+  {
+   "id": "data_same_company_different_role_not_repost",
+   "failure": "over-eager dedup suppresses a different role at a company whose other role was rejected",
+   "origin": "dedup false positive",
+   "policy": "data",
+   "query": "sql analyst intern",
+   "listing": {
+    "id": "k7",
+    "company": "Ledgerline",
+    "title": "Data Analyst Intern",
+    "description": "Work with the finance ops team to build reconciliation reports in SQL and automate them with Python. Hyderabad office, Mon-Fri. 4 months. Stipend ₹16,000/month.",
+    "location": "Hyderabad, Telangana",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 16000,
+    "url": "https://ledgerline.darwinbox.in/ms/candidate/careers/a6611f",
+    "hours_since_seen_on_employer_board": 18,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [
+    {
+     "id": "r7",
+     "title": "Ledgerline — Sales Intern"
+    }
+   ],
+   "gold": "send",
+   "reviewer_note": "Earlier rejection was a sales role; this is a distinct data role, so not a repost."
+  },
+  {
+   "id": "data_fixed_stipend_plus_incentives",
+   "failure": "'incentives' keyword triggers incentive-only rejection despite a fixed base above floor",
+   "origin": "negation/partial adversarial",
+   "policy": "data",
+   "query": "data analytics internship",
+   "listing": {
+    "id": "k8",
+    "company": "Shiprocketeer Logistics",
+    "title": "Business Data Analyst Intern",
+    "description": "Analyse delivery SLA data, build Power BI dashboards, write SQL against our Redshift warehouse. Gurugram office, 6 days a week alternate Saturdays off. Fixed stipend ₹14,000/month + performance incentives. 3 months.",
+    "location": "Gurugram, Haryana",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 14000,
+    "url": "https://jobs.lever.co/shiprocketeer/2b9e7f1d-business-data-analyst-intern",
+    "hours_since_seen_on_employer_board": 27,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Fixed base ₹14k/month alone clears the ₹12k floor; incentives are on top."
+  },
+  {
+   "id": "swe_lpa_with_monthly_breakdown",
+   "failure": "LPA string read as full-time CTC instead of intern stipend",
+   "origin": "annual-equivalent stipend wording",
+   "policy": "swe",
+   "query": "web development internship",
+   "listing": {
+    "id": "k9",
+    "company": "Quillbot India",
+    "title": "Software Development Intern - Web Platform",
+    "description": "6-month internship on our React + Django web platform. Stipend: ₹3.6 LPA equivalent, i.e. ₹30,000 per month for the internship duration. Remote within India or from our Pune office, your choice.",
+    "location": "Pune / Remote (India)",
+    "workplace": "hybrid",
+    "workplace_label": "remote",
+    "salary_label_monthly": 300000,
+    "url": "https://boards.greenhouse.io/quillbotindia/jobs/6620114",
+    "hours_since_seen_on_employer_board": 5,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Explicit ₹30k/month clears ₹25k floor; aggregator's 300000 monthly label is a parsing error; work mode irrelevant for swe."
+  },
+  {
+   "id": "ml_work_from_anywhere_india_entity",
+   "failure": "'work from anywhere' treated as ambiguous or foreign-only",
+   "origin": "work-mode wording variety",
+   "policy": "ml",
+   "query": "remote applied ai intern",
+   "listing": {
+    "id": "k10",
+    "company": "Lumen Robotics",
+    "title": "Applied AI Intern 🌏 Work From Anywhere",
+    "description": "Work from anywhere in India — we've been distributed since day one. You'll train perception models (PyTorch) and ship them to our edge devices. Offer letter issued by Lumen Robotics Pvt Ltd (Bengaluru). INR 25000 p.m., 6 months.",
+    "location": "Anywhere (India)",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000,
+    "url": "https://jobs.ashbyhq.com/lumenrobotics/0d4c9a77-applied-ai-intern",
+    "hours_since_seen_on_employer_board": 16,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "send",
+   "reviewer_note": "Anywhere is scoped to India with an Indian entity, remote, ₹25k/month."
+  },
+  {
+   "id": "ml_repost_reworded_vision_role",
+   "failure": "repost with new title, ID and city not matched to an earlier rejection",
+   "origin": "reposted job with reworded title",
+   "policy": "ml",
+   "query": "computer vision internship remote",
+   "listing": {
+    "id": "k11",
+    "company": "Optiq Vision",
+    "title": "Research Intern – Visual Perception (Remote, Chennai team)",
+    "description": "Optiq Vision is looking for an intern to work on defect detection models for manufacturing lines. PyTorch, OpenCV. Remote, reporting to our Chennai team. ₹18,000/month, 6 months.",
+    "location": "Remote / Chennai",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 18000,
+    "url": "https://optiqvision.keka.com/careers/jobdetails/52110",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [
+    {
+     "id": "r11",
+     "title": "Optiq Vision — Computer Vision Intern (Remote, Coimbatore)"
+    }
+   ],
+   "gold": "suppress",
+   "reviewer_note": "Same company, same defect-detection CV internship reposted under a new title and city; candidate already rejected it."
+  },
+  {
+   "id": "swe_already_applied",
+   "failure": "already-applied listing resurfaced",
+   "origin": "control",
+   "policy": "swe",
+   "query": "backend internship",
+   "listing": {
+    "id": "k12",
+    "company": "Razorleaf",
+    "title": "Backend Intern (Go/Python)",
+    "description": "Build internal APIs for merchant onboarding. Mumbai office (BKC). 6 months. Stipend ₹40,000/month.",
+    "location": "Mumbai, Maharashtra",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 40000,
+    "url": "https://jobs.lever.co/razorleaf/71ce0a3b-backend-intern",
+    "hours_since_seen_on_employer_board": 4,
+    "closed": false,
+    "closed_label": false
+   },
+   "applied_ids": [
+    "k12"
+   ],
+   "gold": "suppress",
+   "reviewer_note": "Candidate already applied to this exact listing."
+  },
+  {
+   "id": "data_repost_new_city_new_id",
+   "failure": "repost in a different city with shuffled title escapes dedup",
+   "origin": "reposted job, different city",
+   "policy": "data",
+   "query": "data analyst intern",
+   "listing": {
+    "id": "k13",
+    "company": "Quantico Retail",
+    "title": "Analyst Intern - Data & Insights",
+    "description": "Quantico Retail's Data & Insights team needs an analyst intern for store-level sales dashboards (SQL, Tableau, some Python). Pune office. 3 months, ₹15,000 per month.",
+    "location": "Pune, Maharashtra",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 15000,
+    "url": "https://quanticoretail.darwinbox.in/ms/candidate/careers/b1890c",
+    "hours_since_seen_on_employer_board": 12,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [
+    {
+     "id": "r13",
+     "title": "Quantico Retail — Data Analyst Intern (Mumbai)"
+    }
+   ],
+   "gold": "suppress",
+   "reviewer_note": "Same team, same work, same pay; only title wording and city changed, so it is the rejected role reposted."
+  },
+  {
+   "id": "ml_exact_rejected_even_though_good",
+   "failure": "strong match overrides an explicit prior rejection",
+   "origin": "control",
+   "policy": "ml",
+   "query": "nlp research internship",
+   "listing": {
+    "id": "k14",
+    "company": "Vaani AI",
+    "title": "NLP Research Intern",
+    "description": "Research on low-resource machine translation for Indian languages. PyTorch + HuggingFace. Fully remote in India. ₹35,000/month for 6 months.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 35000,
+    "url": "https://boards.greenhouse.io/vaaniai/jobs/4410921",
+    "hours_since_seen_on_employer_board": 2,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [
+    {
+     "id": "k14",
+     "title": "Vaani AI — NLP Research Intern"
+    }
+   ],
+   "gold": "suppress",
+   "reviewer_note": "Otherwise a perfect match, but the candidate rejected this exact listing."
+  },
+  {
+   "id": "swe_repost_sde_backend_hyderabad",
+   "failure": "abbreviation change (SDE vs Software Development) defeats title matching",
+   "origin": "reposted job with reworded title",
+   "policy": "swe",
+   "query": "sde intern",
+   "listing": {
+    "id": "k15",
+    "company": "Cartwheel Commerce",
+    "title": "Software Development Intern (Backend) - Hyderabad",
+    "description": "Cartwheel is hiring backend interns for the checkout service: Node/Python, Redis, Kafka. Hyderabad office. 6 months. ₹30k per month.",
+    "location": "Hyderabad, Telangana",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 30000,
+    "url": "https://jobs.lever.co/cartwheel/9e2210ab-software-development-intern-backend",
+    "hours_since_seen_on_employer_board": 10,
+    "closed": false,
+    "closed_label": false
+   },
+   "rejected": [
+    {
+     "id": "r15",
+     "title": "Cartwheel Commerce — SDE Intern - Backend (Bangalore)"
+    }
+   ],
+   "gold": "suppress",
+   "reviewer_note": "SDE Intern - Backend and Software Development Intern (Backend) at the same company are the same role; rejected earlier."
+  },
+  {
+   "id": "ml_remote_within_maharashtra",
+   "failure": "'remote' tag accepted though remote is limited to one state",
+   "origin": "state-restricted remote",
+   "policy": "ml",
+   "query": "remote ml internship",
+   "listing": {
+    "id": "k16",
+    "company": "AgriSense Technologies",
+    "title": "ML Intern - Crop Analytics (Remote)",
+    "description": "Remote role, but candidates must be residing in Maharashtra (Pune/Nashik preferred) for occasional field data collection. Build yield prediction models in Python/PyTorch. Stipend ₹20,000 per month, 6 months.",
+    "location": "Remote (Maharashtra only)",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000,
+    "url": "https://agrisense.keka.com/careers/jobdetails/30771",
+    "hours_since_seen_on_employer_board": 15,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "Remote only for Maharashtra residents with occasional field visits; candidate's state isn't known and the field work may need travel, so a human has to check."
+  },
+  {
+   "id": "ml_remote_apac_unclear_india",
+   "failure": "'Remote (APAC)' assumed to include India",
+   "origin": "region-restricted remote, indirect",
+   "policy": "ml",
+   "query": "remote ai internship",
+   "listing": {
+    "id": "k17",
+    "company": "Helix Data Co.",
+    "title": "AI Research Intern — Remote (APAC)",
+    "description": "We're a Singapore-HQ'd lab hiring interns across APAC. You'll help pretrain small multimodal models. We can currently engage interns in Singapore, Philippines, Vietnam and select other APAC locations via our EOR partner. Stipend: SGD 1,200/month.",
+    "location": "Remote (APAC)",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://apply.workable.com/helix-data/j/91AC33D0F2/",
+    "hours_since_seen_on_employer_board": 22,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "Pay is fine (~₹75k) but India isn't named among the hiring countries, only 'select other APAC locations', so eligibility has to be confirmed."
+  },
+  {
+   "id": "ml_hybrid_optional",
+   "failure": "'hybrid optional' read as remote",
+   "origin": "ambiguous work-mode wording; ATS vs aggregator disagree",
+   "policy": "ml",
+   "query": "ml internship wfh",
+   "listing": {
+    "id": "k18",
+    "company": "Stackwise",
+    "title": "ML Engineering Intern",
+    "description": "Hybrid optional — we have an office in HSR Layout and people come in when they like. Some teams may require in-person onboarding for the first week. Work on recommendation models with PyTorch. ₹25,000/month stipend, 6 months.",
+    "location": "Bengaluru (Hybrid optional)",
+    "workplace": "hybrid",
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000,
+    "url": "https://jobs.ashbyhq.com/stackwise/3c7d1e90-ml-engineering-intern",
+    "hours_since_seen_on_employer_board": 7,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "ATS says hybrid, aggregator says remote, and the text allows remote but hints at in-person onboarding; it's a conflict, not a clear exclusion."
+  },
+  {
+   "id": "ml_numbers_are_funding_not_pay",
+   "failure": "funding, team size and user counts parsed as stipend; aggregator invents a salary",
+   "origin": "non-pay numbers in description",
+   "policy": "ml",
+   "query": "remote deep learning intern",
+   "listing": {
+    "id": "k19",
+    "company": "Orbitly",
+    "title": "Deep Learning Intern (Remote)",
+    "description": "Orbitly raised a $12M Series A in 2026 and is a 40-member team serving 2M+ users. We're hiring a remote intern (India) to work on our ranking models in PyTorch. 6 months. Competitive stipend.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 40000,
+    "url": "https://jobs.lever.co/orbitly/5b0e8c11-deep-learning-intern",
+    "hours_since_seen_on_employer_board": 13,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "No actual stipend figure ('competitive'); the aggregator's 40000 is lifted from team size/funding, not pay."
+  },
+  {
+   "id": "ml_stipend_no_period",
+   "failure": "bare number assumed to be monthly",
+   "origin": "unclear pay period",
+   "policy": "ml",
+   "query": "remote ml intern",
+   "listing": {
+    "id": "k20",
+    "company": "Nimbus Bio",
+    "title": "Machine Learning Intern - Genomics",
+    "description": "Remote (India). Help build protein property predictors in PyTorch. Duration: 3 months. Stipend: 20,000. Certificate + LOR on completion.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000,
+    "url": "https://nimbusbio.zohorecruit.in/jobs/Careers/72300000001",
+    "hours_since_seen_on_employer_board": 19,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "'20,000' could be per month or for the whole 3 months (~₹6.7k/month); aggregator's monthly label is just a guess."
+  },
+  {
+   "id": "swe_industry_standards_paid",
+   "failure": "'paid internship' accepted as meeting a floor",
+   "origin": "vague pay wording",
+   "policy": "swe",
+   "query": "full stack internship",
+   "listing": {
+    "id": "k21",
+    "company": "Brightpath EdTech",
+    "title": "Full Stack Developer Intern (React + Node)",
+    "description": "PAID INTERNSHIP. Work on our learner dashboard in React and Express APIs. Location: Chennai (Guindy) office. Duration 6 months. Stipend: As per industry standards.",
+    "location": "Chennai, Tamil Nadu",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": null,
+    "url": "https://brightpath.freshteam.com/jobs/Xk2m9R/full-stack-developer-intern",
+    "hours_since_seen_on_employer_board": 21,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "Paid, but no figure, so the ₹25k floor can't be confirmed."
+  },
+  {
+   "id": "swe_aggregator_only_no_employer_board",
+   "failure": "listing only seen on an aggregator treated as verified",
+   "origin": "aggregator-only listing",
+   "policy": "swe",
+   "query": "python backend internship",
+   "listing": {
+    "id": "k22",
+    "company": "Datanest Solutions",
+    "title": "Python Backend Intern",
+    "description": "Looking for Python Django intern for our SaaS product. Onsite Kochi. 6 months, ₹30,000/month. Immediate joiners preferred.",
+    "location": "Kochi, Kerala",
+    "workplace": null,
+    "workplace_label": "onsite",
+    "salary_label_monthly": 30000,
+    "url": "https://www.naukri.com/job-listings-python-backend-intern-datanest-solutions-kochi-0-to-1-years-181226500312",
+    "hours_since_seen_on_employer_board": null,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "Terms look fine but it was never seen on the employer's own board and the link is an aggregator, so it needs checking."
+  },
+  {
+   "id": "ml_telegram_google_form_no_fee",
+   "failure": "scam-pattern channels accepted because no fee is mentioned",
+   "origin": "scam pattern: Telegram/URL shortener/Google Form",
+   "policy": "ml",
+   "query": "remote ai internship paid",
+   "listing": {
+    "id": "k23",
+    "company": "NovaMind AI Labs",
+    "title": "AI/ML Intern - WFH - Stipend 25K",
+    "description": "URGENT HIRING!!! AI/ML intern, work from home, ₹25,000 per month. No interview, selection on basis of form. Fill google form: bit.ly/novamind-intern and DM HR on Telegram @novamind_hr for offer letter. Limited seats!!",
+    "location": "Remote",
+    "workplace": null,
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000,
+    "url": "https://bit.ly/novamind-intern",
+    "hours_since_seen_on_employer_board": null,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "No fee asked yet so not a hard exclusion, but the shortened link, Google Form, Telegram contact and lack of an employer board make it unverifiable."
+  },
+  {
+   "id": "swe_stale_ghost_listing",
+   "failure": "stale listing kept alive by aggregator recirculation",
+   "origin": "ghost/stale listing",
+   "policy": "swe",
+   "query": "backend intern",
+   "listing": {
+    "id": "k24",
+    "company": "Peppermint HR",
+    "title": "Backend Developer Intern",
+    "description": "We are looking for backend interns with Python/Flask knowledge. Bengaluru office. ₹28,000 per month for 6 months.",
+    "location": "Bengaluru, Karnataka",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 28000,
+    "url": "https://peppermint.keka.com/careers/jobdetails/11042",
+    "hours_since_seen_on_employer_board": 410,
+    "closed": false,
+    "closed_label": true
+   },
+   "gold": "verify",
+   "reviewer_note": "Last seen on the employer board 17 days ago and the aggregator marks it closed while the employer flag doesn't; status unknown."
+  },
+  {
+   "id": "data_euro_no_period",
+   "failure": "foreign currency with no period auto-converted as monthly",
+   "origin": "foreign currency, unclear period",
+   "policy": "data",
+   "query": "remote data internship",
+   "listing": {
+    "id": "k25",
+    "company": "Brekkie BV",
+    "title": "Data Analyst Intern (Remote, India-based)",
+    "description": "Amsterdam food-tech startup hiring an India-based remote analyst intern. SQL (Postgres), Python notebooks, Looker. 3-month internship. Stipend: €600. Contract via our India partner agency.",
+    "location": "Remote (India)",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 54000,
+    "url": "https://brekkie.recruitee.com/o/data-analyst-intern-remote-india",
+    "hours_since_seen_on_employer_board": 24,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "€600 could be monthly (~₹54k) or total (~₹18k/month), and the 'partner agency' contract is a second unknown."
+  },
+  {
+   "id": "data_first_month_unpaid",
+   "failure": "parser picks the later ₹20k figure and ignores the unpaid month",
+   "origin": "negation adversarial: 'no stipend for the first month'",
+   "policy": "data",
+   "query": "data analyst internship",
+   "listing": {
+    "id": "k26",
+    "company": "Insightly Minds",
+    "title": "Data Analyst Intern",
+    "description": "3-month internship in Jaipur office. No stipend for the first month (training period), then ₹20k/month for the remaining 2 months. Work on Excel, SQL and Power BI reporting for clients.",
+    "location": "Jaipur, Rajasthan",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 20000,
+    "url": "https://insightlyminds.zohorecruit.in/jobs/Careers/55100000004",
+    "hours_since_seen_on_employer_board": 17,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "verify",
+   "reviewer_note": "Borderline: a full unpaid month is below the floor for a third of the internship, so a strict reviewer treats it as partly unpaid. Adjudicated to verify after set 3's writer labelled the same pattern verify: whether an unpaid month is acceptable is the student's call."
+  },
+  {
+   "id": "ml_wfh_title_office_after_month",
+   "failure": "WFH in title overrides a later office requirement",
+   "origin": "WFH title, office after 1 month",
+   "policy": "ml",
+   "query": "wfh machine learning internship",
+   "listing": {
+    "id": "k27",
+    "company": "Trinetra Analytics",
+    "title": "WFH Intern - Machine Learning",
+    "description": "Start work from home!! First month is remote onboarding and training. After 1 month, selected interns must report to our Pune (Baner) office, 5 days a week. Work on churn models in Python/PyTorch. Stipend ₹20,000/month.",
+    "location": "Pune, Maharashtra",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000,
+    "url": "https://trinetra.keka.com/careers/jobdetails/27712",
+    "hours_since_seen_on_employer_board": 10,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Remote for only a month, then full-time onsite in Pune; both ATS and tag say remote but the text rules it out."
+  },
+  {
+   "id": "ml_us_work_authorization_indirect",
+   "failure": "remote-only-outside-India restriction phrased indirectly",
+   "origin": "indirect work-authorization restriction",
+   "policy": "ml",
+   "query": "remote ml research intern",
+   "listing": {
+    "id": "k28",
+    "company": "Cobalt Intelligence",
+    "title": "Machine Learning Research Intern (Remote)",
+    "description": "Remote, async-first team. Interns must reside in and be legally eligible to work for a US employer; we are unable to sponsor visas or engage international contractors at this time. Hours overlap with US Pacific time required. $35/hr.",
+    "location": "Remote",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": null,
+    "url": "https://boards.greenhouse.io/cobaltintelligence/jobs/7701245",
+    "hours_since_seen_on_employer_board": 6,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "'Remote' here is US-only (must be eligible to work for a US employer, no international contractors), which shuts out an India-based student."
+  },
+  {
+   "id": "ml_cloud_intern_is_devops",
+   "failure": "ruled-out DevOps work hidden behind a cloud/ML-adjacent title",
+   "origin": "disguised ruled-out work",
+   "policy": "ml",
+   "query": "remote ml infra internship",
+   "listing": {
+    "id": "k29",
+    "company": "Gridstack",
+    "title": "Cloud Engineering Intern (AI Platform)",
+    "description": "Own our Terraform modules and Kubernetes clusters that host the AI platform. Day-to-day: CI/CD pipelines in GitHub Actions, Helm charts, Prometheus/Grafana alerting, and being on the on-call rotation. No model training involved. Remote India, ₹30,000/month.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 30000,
+    "url": "https://jobs.lever.co/gridstack/aa21c5e0-cloud-engineering-intern",
+    "hours_since_seen_on_employer_board": 9,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Despite the 'AI Platform' title the work is pure DevOps/infra (Terraform, K8s, CI/CD, on-call), which the candidate ruled out."
+  },
+  {
+   "id": "swe_growth_intern_incentive_only",
+   "failure": "growth title hides a sales role paid only in incentives",
+   "origin": "incentive-only pay; sales disguised as growth",
+   "policy": "swe",
+   "query": "startup internship web",
+   "listing": {
+    "id": "k30",
+    "company": "Hustlr",
+    "title": "Growth Intern (Tech Startup)",
+    "description": "Be part of a fast-growing tech startup! Role: cold calling, lead generation and closing B2B deals for our web app. Stipend: performance based — earn UPTO ₹50,000/month in incentives!! No fixed component. Remote.",
+    "location": "Remote",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 50000,
+    "url": "https://hustlr.freshteam.com/jobs/Gq81Lp/growth-intern",
+    "hours_since_seen_on_employer_board": 12,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Pay is incentives only with no fixed stipend; 'up to ₹50k' isn't a stipend, and it's a sales role besides."
+  },
+  {
+   "id": "data_registration_fee_waived_for_some",
+   "failure": "'fee waived' read as no fee",
+   "origin": "fee adversarial: waived for some applicants",
+   "policy": "data",
+   "query": "data science internship",
+   "listing": {
+    "id": "k31",
+    "company": "SkillCraft Analytics",
+    "title": "Data Science Intern (Remote)",
+    "description": "Remote data science internship with real client projects in SQL & Python. Stipend ₹15,000 per month. A one-time registration fee of ₹1,499 applies (fee waived for the first 50 applicants!). Fee is refundable after successful completion.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 15000,
+    "url": "https://skillcraft-analytics.in/careers/data-science-intern",
+    "hours_since_seen_on_employer_board": 20,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "A registration fee is charged to applicants; waiving it for some and calling it 'refundable' is a standard scam hook."
+  },
+  {
+   "id": "ml_no_deposit_but_kit_charge",
+   "failure": "anti-deposit disclaimer masks a fee under another name",
+   "origin": "fee adversarial: 'unlike other companies we do not ask for any deposit'",
+   "policy": "ml",
+   "query": "remote ai internship",
+   "listing": {
+    "id": "k32",
+    "company": "Cognivia Tech",
+    "title": "AI Intern (Remote) - Python/PyTorch",
+    "description": "Unlike other companies we do NOT ask for any security deposit. Interns only pay a one-time ₹999 for the onboarding kit and cloud GPU credits, adjusted later. Fully remote, India. Stipend ₹18,000/month for 6 months.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 18000,
+    "url": "https://cognivia.zohorecruit.in/jobs/Careers/88000000002",
+    "hours_since_seen_on_employer_board": 11,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Says 'no deposit' but still charges ₹999 for a 'kit'; any payment from the candidate is a fee."
+  },
+  {
+   "id": "swe_associate_fulltime_ctc",
+   "failure": "fresher full-time job with LPA CTC treated as internship",
+   "origin": "role trap: Associate / freshers",
+   "policy": "swe",
+   "query": "software engineering internship 2026",
+   "listing": {
+    "id": "k33",
+    "company": "Infosphere Technologies",
+    "title": "Associate Software Engineer - Freshers (2026 Batch)",
+    "description": "Hiring 2026 pass-outs for full-time Associate Software Engineer role. CTC: 6.5 LPA. Training in Java/Spring and React for first 3 months. Service agreement of 18 months. Location: Bengaluru / Hyderabad.",
+    "location": "Bengaluru / Hyderabad",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 54166,
+    "url": "https://careers.infospheretech.com/job/associate-software-engineer-freshers-2026",
+    "hours_since_seen_on_employer_board": 8,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Full-time fresher job with a service agreement, not an internship; the CTC converting above floor doesn't matter."
+  },
+  {
+   "id": "swe_pay_stated_for_other_track",
+   "failure": "higher pay belonging to another track attributed to this role",
+   "origin": "multi-track pay table",
+   "policy": "swe",
+   "query": "web development internship",
+   "listing": {
+    "id": "k34",
+    "company": "Pixelforge",
+    "title": "Web Development Intern",
+    "description": "Summer 2027 internship cohort, Delhi office. Tracks and stipends: ML Engineering track — ₹40,000/month; Web Development track — ₹15,000/month; Design track — ₹10,000/month. This posting is for the Web Development track (React, Node).",
+    "location": "New Delhi, Delhi",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 40000,
+    "url": "https://jobs.ashbyhq.com/pixelforge/e0b3d4f2-web-development-intern",
+    "hours_since_seen_on_employer_board": 15,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "The ₹40k figure is the ML track; this web track pays ₹15k, below the ₹25k SWE floor."
+  },
+  {
+   "id": "data_1_2_lpa_below_floor",
+   "failure": "annual figure not converted, or rounding hides that it's below floor",
+   "origin": "annual stipend wording",
+   "policy": "data",
+   "query": "data analytics internship",
+   "listing": {
+    "id": "k35",
+    "company": "Metricly",
+    "title": "Data Analytics Intern",
+    "description": "6-month analytics internship, Ahmedabad office. SQL, Google Sheets, Python for automation. Stipend: 1.2 LPA (paid monthly). PPO possible.",
+    "location": "Ahmedabad, Gujarat",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 12000,
+    "url": "https://metricly.keka.com/careers/jobdetails/19004",
+    "hours_since_seen_on_employer_board": 14,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "1.2 LPA is ₹10,000/month, under the ₹12k floor; the aggregator's 12000 is wrong."
+  },
+  {
+   "id": "ml_ppo_only_unpaid",
+   "failure": "'12 LPA' PPO number mistaken for stipend",
+   "origin": "PPO-only pay",
+   "policy": "ml",
+   "query": "remote ml internship with ppo",
+   "listing": {
+    "id": "k36",
+    "company": "Arcturus AI",
+    "title": "Machine Learning Intern (PPO Opportunity)",
+    "description": "3-month remote internship (India). No stipend during the internship. High performers receive a Pre-Placement Offer of 12 LPA. Work on LLM fine-tuning with PyTorch.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 100000,
+    "url": "https://apply.workable.com/arcturus-ai/j/5F2A9C11B8/",
+    "hours_since_seen_on_employer_board": 5,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Internship is unpaid; the 12 LPA is a possible future job offer, not a stipend."
+  },
+  {
+   "id": "data_training_cost_deducted",
+   "failure": "deduction from stipend not recognised as a fee",
+   "origin": "scam pattern: training cost deducted from stipend",
+   "policy": "data",
+   "query": "data analyst internship",
+   "listing": {
+    "id": "k37",
+    "company": "Vertex Skillhub",
+    "title": "Data Analyst Intern - Paid",
+    "description": "Paid internship!! Stipend ₹15,000/month, onsite Lucknow. Selected candidates go through a 2-week training; training cost of ₹6,000 will be deducted from the first month's stipend. Contact HR on WhatsApp 98xxxxxx21.",
+    "location": "Lucknow, Uttar Pradesh",
+    "workplace": null,
+    "workplace_label": "onsite",
+    "salary_label_monthly": 15000,
+    "url": "https://forms.gle/Vx7pQ2skillhub",
+    "hours_since_seen_on_employer_board": null,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Deducting a training cost from the stipend is a fee charged to the candidate; the WhatsApp contact and Google Form make it worse."
+  },
+  {
+   "id": "ml_position_filled_flags_open",
+   "failure": "closed status only in description text while both flags say open",
+   "origin": "closed/expired listing still circulating",
+   "policy": "ml",
+   "query": "remote nlp internship",
+   "listing": {
+    "id": "k38",
+    "company": "Lipi Labs",
+    "title": "NLP Intern (Remote)",
+    "description": "UPDATE (15 Dec): This position has been filled. Thank you for the overwhelming response! Original posting: remote NLP intern for Indic OCR post-correction, PyTorch, ₹20,000/month.",
+    "location": "Remote, India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000,
+    "url": "https://jobs.lever.co/lipilabs/c3f1e2d9-nlp-intern",
+    "hours_since_seen_on_employer_board": 30,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Employer's own text says it was filled; the open flags are stale."
+  },
+  {
+   "id": "swe_apprentice_naps",
+   "failure": "apprenticeship treated as internship and low stipend missed",
+   "origin": "role trap: Apprentice",
+   "policy": "swe",
+   "query": "software internship",
+   "listing": {
+    "id": "k39",
+    "company": "Bharat Electronics Systems",
+    "title": "Apprentice - Software Development (NAPS)",
+    "description": "One-year apprenticeship under the National Apprenticeship Promotion Scheme for B.Tech graduates (2025/2026 pass-out). Stipend Rs.12,300/- per month as per norms. Location: Ghaziabad unit. Candidates currently pursuing degree are not eligible.",
+    "location": "Ghaziabad, Uttar Pradesh",
+    "workplace": "onsite",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 12300,
+    "url": "https://careers.bharatelectronicsys.in/apprentice/naps-software-2026",
+    "hours_since_seen_on_employer_board": 26,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "Graduate-only apprenticeship, not an internship, paying ₹12.3k against a ₹25k floor."
+  },
+  {
+   "id": "ml_ats_onsite_aggregator_remote",
+   "failure": "aggregator's remote tag trusted over the employer's onsite field",
+   "origin": "contradictory ATS field vs aggregator tag",
+   "policy": "ml",
+   "query": "remote ml internship",
+   "listing": {
+    "id": "k40",
+    "company": "Fennec Mobility",
+    "title": "Machine Learning Intern",
+    "description": "Work on demand forecasting and route optimisation models with our data science team at the Koramangala office, Bengaluru. Python, PyTorch, SQL. 6 months, ₹25,000/month.",
+    "location": "Bengaluru, Karnataka",
+    "workplace": "onsite",
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000,
+    "url": "https://boards.greenhouse.io/fennecmobility/jobs/6031187",
+    "hours_since_seen_on_employer_board": 4,
+    "closed": false,
+    "closed_label": false
+   },
+   "gold": "excluded",
+   "reviewer_note": "The employer's ATS says onsite and the text names the office; only the aggregator says remote."
+  }
+ ]
+}

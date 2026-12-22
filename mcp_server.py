@@ -9,7 +9,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 
 from layer import (CandidatePolicy, EvaluateRequest, FeedbackRequest,
-                   PolicyStore, evaluate, explain)
+                   PolicyStore, evaluate, explain, search)
 
 store = PolicyStore()
 
@@ -18,6 +18,7 @@ mcp = MCPServer(
     title="WEMATCH",
     instructions=(
         "Call evaluate_recommendations on your job picks before showing them "
+        "(or search_listings if you have none) "
         "to a candidate. Show only `deliver` ids as recommendations; present "
         "`verify` picks as unconfirmed and run next_actions; never show "
         "`suppress` picks again. Save requirements with set_candidate_policy "
@@ -49,6 +50,13 @@ def evaluate_recommendations(candidate_id: str, picks: list[dict[str, Any]],
     return evaluate(EvaluateRequest(candidate_id=candidate_id, picks=picks, query=query), store)
 
 
+@mcp.tool(description="Test feed: a plain keyword search over live listings WEMATCH collects from "
+          "Indian startups' job boards, with every pick run through the layer. Use only if you "
+          "have no listings of your own; otherwise send your picks to evaluate_recommendations.")
+def search_listings(candidate_id: str, query: str = "", limit: int = 10) -> dict:
+    return search(store.db, store.get(candidate_id), query, min(max(limit, 1), 50))
+
+
 @mcp.tool(description="Explain one decision in plain language for the candidate.")
 def explain_decision(candidate_id: str, picks: list[dict[str, Any]],
                      opportunity_id: str) -> str:
@@ -59,9 +67,9 @@ def explain_decision(candidate_id: str, picks: list[dict[str, Any]],
 @mcp.tool(description="Record a candidate signal (rejected, applied, saved, skipped, opened). "
           "Rejected and applied opportunities are suppressed in every future evaluation.")
 def record_feedback(candidate_id: str, opportunity_id: str, signal: str,
-                    reason: str = "") -> dict:
+                    reason: str = "", title: str = "") -> dict:
     fb = FeedbackRequest(candidate_id=candidate_id, opportunity_id=opportunity_id,
-                         signal=signal, reason=reason)
+                         signal=signal, reason=reason, title=title or None)
     return store.feedback(fb).model_dump()
 
 

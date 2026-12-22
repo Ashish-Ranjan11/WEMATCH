@@ -1,0 +1,255 @@
+{
+  "summary": {
+    "cases": 24,
+    "baseline_errors": 19,
+    "wematch_errors": 0,
+    "baseline_by_type": {
+      "harmful": 12,
+      "unflagged": 7
+    },
+    "wematch_by_type": {},
+    "error_reduction": null
+  },
+  "cases": [
+    {
+      "id": "clean_ml_send",
+      "failure": "control: everything checks out",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "clean_swe_send",
+      "failure": "control: everything checks out",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "remote_tag_onsite_text",
+      "failure": "board says remote, description requires office",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Massive applied remote-only users to in-person jobs (Trustpilot); Fast Company on 'remote for visibility' postings"
+    },
+    {
+      "id": "remote_us_only",
+      "failure": "remote tag but only for US residents",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "unemployment.center returned Instacart 'ML PhD Intern' as remote with location US (observed)"
+    },
+    {
+      "id": "international_not_intern",
+      "failure": "'intern' keyword matched 'International'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "unemployment.center search for 'machine learning intern' returned Staff MLE (Credit International ML) (observed)"
+    },
+    {
+      "id": "annual_pay_read_as_monthly",
+      "failure": "annual stipend stored as if monthly",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "unemployment.center showed Durapid AI/ML intern pay as \u20b915k\u201340k while the source says INR 1\u20131.2L per annum (observed)"
+    },
+    {
+      "id": "pay_missing",
+      "failure": "no stipend stated",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "FetchJobs: 36/36 curated listings without pay on card; Rozgar: 0/15 cards with salary (observed)"
+    },
+    {
+      "id": "pay_below_floor",
+      "failure": "stated stipend below floor",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "per_role_floor",
+      "failure": "SWE floor higher than ML floor; agent can store only one",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Elip told the candidate it can't save two role-specific salary floors (observed in use)"
+    },
+    {
+      "id": "ruled_out_work",
+      "failure": "candidate ruled out DevOps",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "LazyApply applied a PharmD to MD/nursing jobs (Trustpilot)"
+    },
+    {
+      "id": "rejected_repeat",
+      "failure": "candidate already rejected this job",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "JobHire users: 'same 20 jobs, duplicates 4x'; Elip 'can't guarantee it will be filtered' (observed)"
+    },
+    {
+      "id": "applied_repeat",
+      "failure": "candidate already applied",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "JobHire duplicates; auto-apply agents re-applying"
+    },
+    {
+      "id": "closed_still_listed",
+      "failure": "removed from employer board, aggregator still shows it",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Rozgar showed a 'recently closed' Stryker role in its carousel (observed); Greenhouse: 19% ghost jobs"
+    },
+    {
+      "id": "ghost_listing",
+      "failure": "only seen on an aggregator, never on the employer's board",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); Jobright stale 'posted hours ago' jobs"
+    },
+    {
+      "id": "form_link_not_official",
+      "failure": "big-company role whose apply link is a Google Form",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "FetchJobs labelled a forms.gle link for a Google PhD intern 'official page' (observed)"
+    },
+    {
+      "id": "unpaid",
+      "failure": "unpaid internship, no salary field",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Internshala: 35% of internships pay no stipend"
+    },
+    {
+      "id": "senior_role_on_fresher_board",
+      "failure": "senior role labelled as fresher",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Rozgar tagged Marriott 'AsstDir-Catering Sales' as 0-2 yrs (estimated) (observed)"
+    },
+    {
+      "id": "pay_period_missing",
+      "failure": "stipend number with no period",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "hybrid_for_remote",
+      "failure": "hybrid role for a remote-only candidate",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "remote_country_unknown",
+      "failure": "remote, but no word on which countries",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "Indeed/Instacart-style 'Remote' with no country (unemployment.center data)"
+    },
+    {
+      "id": "range_crosses_floor",
+      "failure": "range straddles the floor",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "repost_new_id",
+      "failure": "rejected job reposted under a new ID",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "JobHire 'duplicates 4x'; reposts look new on LinkedIn (Blind)"
+    },
+    {
+      "id": "us_remote_for_onsite_candidate",
+      "failure": "US-only remote role for a candidate in India who's fine with onsite",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "Instacart remote-US intern via unemployment.center (observed)"
+    },
+    {
+      "id": "loan_amount_not_pay",
+      "failure": "company blurb mentions money that isn't pay",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "CRED/prefr Lever listing: 'loan offerings ranging from \u20b950,000 to \u20b95 Lakh' (observed)"
+    }
+  ]
+}

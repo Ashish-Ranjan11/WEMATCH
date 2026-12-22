@@ -1,11 +1,20 @@
 """/v1 routes for the layer."""
 from fastapi import APIRouter, HTTPException
 
+from pydantic import BaseModel, Field
+
 from layer import (CandidatePolicy, EvaluateRequest, FeedbackRequest,
-                   PolicyStore, evaluate, explain, sample_request)
+                   PolicyStore, evaluate, explain, sample_request, search as search_listings)
 
 router = APIRouter(prefix="/v1", tags=["intelligence layer"])
 store = PolicyStore()
+
+
+class SearchRequest(BaseModel):
+    policy: CandidatePolicy | None = None
+    candidate_id: str | None = None
+    query: str = Field(default="", max_length=500)
+    limit: int = Field(default=20, ge=1, le=100)
 
 
 @router.post("/evaluate")
@@ -42,3 +51,17 @@ def feedback(fb: FeedbackRequest):
 def sample():
     """Example /v1/evaluate body."""
     return sample_request()
+
+
+@router.post("/search")
+def search(req: SearchRequest):
+    """Reference agent for testing: a plain keyword search over the live listings
+    WEMATCH collects, with every pick then run through the layer. For agents
+    that don't have listings of their own; the layer itself is /v1/evaluate."""
+    policy = req.policy or (store.get(req.candidate_id) if req.candidate_id else CandidatePolicy())
+    return search_listings(store.db, policy, req.query, req.limit)
+
+
+@router.get("/listings/stats")
+def listing_stats():
+    return store.db.stats()

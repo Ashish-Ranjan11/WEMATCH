@@ -1,5 +1,9 @@
 """Public app: site, /v1, /docs and /mcp."""
 import contextlib
+import os
+import threading
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -21,8 +25,31 @@ class MCPMount:
 mcp_mount = MCPMount()
 
 
+def keep_listings_fresh(every=timedelta(hours=6)):
+    """Collect listings while the instance is awake.
+
+    The GitHub Actions job is the main collector once DATABASE_URL points at
+    Postgres. Without it (or on a fresh free instance with an empty SQLite
+    file) the site would have nothing to search, so it collects for itself.
+    """
+    from ingest import run
+    from store import Store
+    store = Store()
+    while True:
+        last = store.stats().get("last_collected")
+        stale = not last or datetime.now(timezone.utc) - datetime.fromisoformat(last) > every
+        if stale:
+            try:
+                run(store=store)
+            except Exception as exc:  # never take the site down over a job board
+                print("collection failed:", exc)
+        time.sleep(30 * 60)
+
+
 @contextlib.asynccontextmanager
 async def lifespan(_app):
+    if os.environ.get("WEMATCH_COLLECT", "1") == "1":
+        threading.Thread(target=keep_listings_fresh, daemon=True, name="collector").start()
     mcp_mount.app = mcp.streamable_http_app(
         streamable_http_path="/", stateless_http=True, json_response=True,
         host="0.0.0.0")

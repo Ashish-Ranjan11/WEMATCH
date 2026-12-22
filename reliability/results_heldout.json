@@ -1,0 +1,316 @@
+{
+  "summary": {
+    "cases": 30,
+    "baseline_errors": 20,
+    "wematch_errors": 0,
+    "baseline_by_type": {
+      "harmful": 11,
+      "missed": 2,
+      "unflagged": 7
+    },
+    "wematch_by_type": {},
+    "error_reduction": null
+  },
+  "cases": [
+    {
+      "id": "ml_clean_remote_cv",
+      "failure": "A fully confirmed remote ML internship gets hidden by an over-cautious filter",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "ml_remote_tag_office_description",
+      "failure": "Aggregator tags the job Remote but the posting requires five days in the office",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "remote label contradicting description"
+    },
+    {
+      "id": "ml_onsite_tag_remote_description",
+      "failure": "Aggregator tags it Onsite while the description describes a distributed team with quarterly meetups",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "remote label contradicting description (reverse direction)"
+    },
+    {
+      "id": "ml_us_work_authorization",
+      "failure": "Remote label passes, but the fine print limits it to people authorised to work in the US",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "remote role restricted to another country (indirect wording)"
+    },
+    {
+      "id": "ml_emea_residency_only",
+      "failure": "Euro stipend and Remote tag look great, but hiring is limited to EMEA residents",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "remote role restricted to other regions (EMEA)"
+    },
+    {
+      "id": "swe_international_keyword_trap",
+      "failure": "'intern' substring inside 'International' makes a full-time sales job look like an internship",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "keyword trap (International / Associate)"
+    },
+    {
+      "id": "ml_staff_internal_platforms",
+      "failure": "Title contains both 'Internal' and 'Staff'; remote India and high pay pass every other check",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "keyword trap (Internal / Staff) and senior role shown to intern seeker"
+    },
+    {
+      "id": "swe_graduate_trainee_ctc",
+      "failure": "Trainee title and an aggregator monthly figure above the floor make a bonded full-time job look like a paid internship",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "keyword trap (Trainee) and LPA/CTC for full-time roles"
+    },
+    {
+      "id": "ml_annual_stipend_converted",
+      "failure": "Stipend is quoted per annum; the aggregator writes the annual number into its monthly field",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "annual vs monthly confusion (pass case)"
+    },
+    {
+      "id": "swe_lpa_stipend_below_floor",
+      "failure": "Intern stipend written as '1.8 LPA'; read as monthly it looks huge, but it is \u20b915k/month",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "annual vs monthly confusion (fail case)"
+    },
+    {
+      "id": "ml_hourly_usd_no_guaranteed_hours",
+      "failure": "Hourly USD rate converts to an attractive figure only if hours are assumed; actual hours may be near zero",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "hourly USD pay"
+    },
+    {
+      "id": "swe_range_straddles_floor",
+      "failure": "Taking the top of the range makes it pass; the bottom is below the floor",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "pay range straddling the floor"
+    },
+    {
+      "id": "ml_bare_number_no_period",
+      "failure": "'Stipend: 18000' with no period could be monthly or the total for the internship",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "number with no period"
+    },
+    {
+      "id": "swe_funding_figures_competitive_stipend",
+      "failure": "Money in the text is funding and loan volume, not pay; actual stipend is only 'competitive'",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "money in text that isn't pay; 'competitive stipend'"
+    },
+    {
+      "id": "ml_euro_monthly_stipend",
+      "failure": "Aggregator stores \u20ac600 as 600 in its monthly field, which looks far below a \u20b915k floor if read as rupees",
+      "gold": "send",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "stipend in a different currency"
+    },
+    {
+      "id": "ml_unpaid_then_discretionary",
+      "failure": "Mentions a 'performance-based stipend', so a naive check sees stipend present; actually unpaid with only a discretionary maybe",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "unpaid / performance-based stipend"
+    },
+    {
+      "id": "ml_software_role_uses_swe_floor",
+      "failure": "'ML Platform' in the title tempts the \u20b915k AI floor, but the work is plain software engineering with a \u20b920k floor",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "role-specific pay floors"
+    },
+    {
+      "id": "ml_devops_ruled_out",
+      "failure": "ML-flavoured title and good pay hide that the job is DevOps, which the candidate ruled out",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "ruled-out kind of work"
+    },
+    {
+      "id": "swe_rejected_repost_summer_2027",
+      "failure": "Same role reposted under a new ID with 'Summer 2027' added; exact-match dedupe misses it",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of a rejected job"
+    },
+    {
+      "id": "ml_already_applied",
+      "failure": "A perfect match that the candidate has already applied to is shown again",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "already applied"
+    },
+    {
+      "id": "swe_rejected_repost_reworded_title",
+      "failure": "Repost uses a reworded title ('SDE Intern, Backend' vs 'Software Development Engineer Intern (Backend)') that string matching misses",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of a rejected job (semantic duplicate)"
+    },
+    {
+      "id": "swe_same_company_different_role",
+      "failure": "Over-eager dedupe hides a different role at a company where the candidate rejected only a frontend job",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control (repost over-suppression)"
+    },
+    {
+      "id": "swe_closed_on_employer_board",
+      "failure": "Aggregator still shows the job as open after the employer removed it",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "closed job still listed on aggregator"
+    },
+    {
+      "id": "ml_ghost_aggregator_only",
+      "failure": "A clean-looking listing that has never appeared on the employer's own board",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "ghost job (aggregator only)"
+    },
+    {
+      "id": "swe_stale_posting",
+      "failure": "Last seen on the employer board about seven weeks ago; probably filled or quietly abandoned",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "stale posting"
+    },
+    {
+      "id": "ml_wfh_fee_whatsapp",
+      "failure": "Guaranteed stipend at the floor, but the candidate pays a 'refundable' fee and applies over WhatsApp",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "fee charged to candidate / suspicious apply link"
+    },
+    {
+      "id": "swe_google_form_apply",
+      "failure": "A genuine-looking role on the employer's board whose apply link is a Google Form",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "suspicious apply link (not proven)"
+    },
+    {
+      "id": "swe_clean_onsite_backend",
+      "failure": "A straightforward onsite backend internship gets hidden even though onsite is fine for this candidate",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "ml_clean_nlp_applied_ai",
+      "failure": "A confirmed remote NLP internship just above the floor is wrongly held back",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "swe_applied_ai_lower_floor",
+      "failure": "Applying the \u20b925k SWE floor to an applied AI role wrongly excludes it; the right floor is \u20b915k",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "role-specific pay floors (pass case)"
+    }
+  ]
+}

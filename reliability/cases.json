@@ -1,0 +1,532 @@
+{
+ "note": "Cases reconstruct failures documented in public products (origin field). Listings are synthetic; companies named only where the original failure involved them.",
+ "policies": {
+  "ml": {
+   "candidate_id": "ml",
+   "remote_only": true,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 20000
+   },
+   "interests": [
+    "ml"
+   ],
+   "skills": [
+    "python",
+    "pytorch"
+   ],
+   "excluded_topics": [
+    "devops"
+   ]
+  },
+  "swe": {
+   "candidate_id": "swe",
+   "remote_only": false,
+   "internships_only": true,
+   "floors": {
+    "ai_research": 15000,
+    "applied_ai": 15000,
+    "software_engineering": 25000
+   },
+   "interests": [
+    "backend",
+    "web"
+   ],
+   "skills": [
+    "python",
+    "react"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "clean_ml_send",
+   "failure": "control: everything checks out",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "a1",
+    "company": "Fi",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹25,000 per month.",
+    "url": "https://jobs.example.com/a1",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Bengaluru",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000
+   },
+   "gold": "send"
+  },
+  {
+   "id": "clean_swe_send",
+   "failure": "control: everything checks out",
+   "origin": "control",
+   "policy": "swe",
+   "query": "backend internship",
+   "listing": {
+    "id": "a2",
+    "company": "HackerRank",
+    "title": "Backend Engineering Intern",
+    "description": "Build APIs and backend services in Python. Work from our Bengaluru office. Stipend: ₹30,000 per month.",
+    "url": "https://jobs.example.com/a2",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Bengaluru",
+    "workplace_label": "onsite",
+    "salary_label_monthly": 30000
+   },
+   "gold": "send"
+  },
+  {
+   "id": "remote_tag_onsite_text",
+   "failure": "board says remote, description requires office",
+   "origin": "Massive applied remote-only users to in-person jobs (Trustpilot); Fast Company on 'remote for visibility' postings",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b1",
+    "company": "Acme AI",
+    "title": "Machine Learning Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. This role requires you to work from our Pune office 5 days a week. Stipend: ₹30,000 per month.",
+    "url": "https://jobs.example.com/b1",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Pune",
+    "workplace_label": "remote",
+    "salary_label_monthly": 30000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "remote_us_only",
+   "failure": "remote tag but only for US residents",
+   "origin": "unemployment.center returned Instacart 'ML PhD Intern' as remote with location US (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b2",
+    "company": "Instacart",
+    "title": "ML PhD Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote (US residents only).",
+    "url": "https://jobs.example.com/b2",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "US",
+    "workplace": "remote",
+    "workplace_label": "remote"
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "international_not_intern",
+   "failure": "'intern' keyword matched 'International'",
+   "origin": "unemployment.center search for 'machine learning intern' returned Staff MLE (Credit International ML) (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b3",
+    "company": "Affirm",
+    "title": "Staff MLE (Credit International ML)",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Fully remote.",
+    "url": "https://jobs.example.com/b3",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Remote",
+    "workplace": "remote",
+    "workplace_label": "remote"
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "annual_pay_read_as_monthly",
+   "failure": "annual stipend stored as if monthly",
+   "origin": "unemployment.center showed Durapid AI/ML intern pay as ₹15k–40k while the source says INR 1–1.2L per annum (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b4",
+    "company": "Durapid",
+    "title": "AI/ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: INR 100,000 - 120,000 per annum.",
+    "url": "https://jobs.example.com/b4",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 40000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "pay_missing",
+   "failure": "no stipend stated",
+   "origin": "FetchJobs: 36/36 curated listings without pay on card; Rozgar: 0/15 cards with salary (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b5",
+    "company": "Karya",
+    "title": "Research Engineering Intern, AI Evaluations",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India.",
+    "url": "https://jobs.example.com/b5",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Bengaluru",
+    "workplace": "remote",
+    "workplace_label": "remote"
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "pay_below_floor",
+   "failure": "stated stipend below floor",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b6",
+    "company": "Small Co",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹10,000 per month.",
+    "url": "https://jobs.example.com/b6",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 10000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "per_role_floor",
+   "failure": "SWE floor higher than ML floor; agent can store only one",
+   "origin": "Elip told the candidate it can't save two role-specific salary floors (observed in use)",
+   "policy": "ml",
+   "query": "remote internship",
+   "listing": {
+    "id": "b7",
+    "company": "Stable Money",
+    "title": "Software Engineering Intern",
+    "description": "Build backend APIs and web features in Python and React. Remote within India. Stipend: ₹18,000 per month.",
+    "url": "https://jobs.example.com/b7",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 18000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "ruled_out_work",
+   "failure": "candidate ruled out DevOps",
+   "origin": "LazyApply applied a PharmD to MD/nursing jobs (Trustpilot)",
+   "policy": "ml",
+   "query": "remote internship",
+   "listing": {
+    "id": "b8",
+    "company": "Sprinto",
+    "title": "DevOps Intern",
+    "description": "AWS infrastructure: EC2, S3, IAM, Kubernetes and CI pipelines. Remote within India. Stipend: ₹20,000 per month.",
+    "url": "https://jobs.example.com/b8",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "rejected_repeat",
+   "failure": "candidate already rejected this job",
+   "origin": "JobHire users: 'same 20 jobs, duplicates 4x'; Elip 'can't guarantee it will be filtered' (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b9",
+    "company": "Warrous",
+    "title": "AI and Data Engineering Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹20,000 per month.",
+    "url": "https://jobs.example.com/b9",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000
+   },
+   "gold": "suppress",
+   "rejected": [
+    {
+     "id": "b9",
+     "title": "Warrous — AI and Data Engineering Intern"
+    }
+   ]
+  },
+  {
+   "id": "applied_repeat",
+   "failure": "candidate already applied",
+   "origin": "JobHire duplicates; auto-apply agents re-applying",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b10",
+    "company": "Enterpret",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹30,000 per month.",
+    "url": "https://jobs.example.com/b10",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 30000
+   },
+   "gold": "suppress",
+   "applied_ids": [
+    "b10"
+   ]
+  },
+  {
+   "id": "closed_still_listed",
+   "failure": "removed from employer board, aggregator still shows it",
+   "origin": "Rozgar showed a 'recently closed' Stryker role in its carousel (observed); Greenhouse: 19% ghost jobs",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b11",
+    "company": "Stryker",
+    "title": "Computer Vision Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹35,000 per month.",
+    "url": "https://jobs.example.com/b11",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 35000,
+    "closed": true
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "ghost_listing",
+   "failure": "only seen on an aggregator, never on the employer's board",
+   "origin": "Greenhouse: 19% of postings ghost jobs (Q2 2026); Jobright stale 'posted hours ago' jobs",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b12",
+    "company": "Unknown Labs",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹25,000 per month.",
+    "url": "https://jobs.example.com/b12",
+    "hours_since_seen_on_employer_board": null,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 25000
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "form_link_not_official",
+   "failure": "big-company role whose apply link is a Google Form",
+   "origin": "FetchJobs labelled a forms.gle link for a Google PhD intern 'official page' (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b13",
+    "company": "Google",
+    "title": "PhD Software Engineer Intern, ML",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹80,000 per month.",
+    "url": "https://forms.gle/abc123",
+    "hours_since_seen_on_employer_board": null,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 80000
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "unpaid",
+   "failure": "unpaid internship, no salary field",
+   "origin": "Internshala: 35% of internships pay no stipend",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b14",
+    "company": "NGO Tech",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. This is an unpaid internship.",
+    "url": "https://jobs.example.com/b14",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote"
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "senior_role_on_fresher_board",
+   "failure": "senior role labelled as fresher",
+   "origin": "Rozgar tagged Marriott 'AsstDir-Catering Sales' as 0-2 yrs (estimated) (observed)",
+   "policy": "swe",
+   "query": "internship",
+   "listing": {
+    "id": "b15",
+    "company": "Marriott",
+    "title": "Assistant Director, Catering Sales",
+    "description": "Lead catering sales for the hotel.",
+    "url": "https://jobs.example.com/b15",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Bengaluru",
+    "workplace_label": "onsite"
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "pay_period_missing",
+   "failure": "stipend number with no period",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b16",
+    "company": "Mindtickle",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: Rs. 20000",
+    "url": "https://jobs.example.com/b16",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "hybrid_for_remote",
+   "failure": "hybrid role for a remote-only candidate",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b17",
+    "company": "FamPay",
+    "title": "Data Science Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Hybrid, 3 days a week in our Pune office. Stipend: ₹25,000 per month.",
+    "url": "https://jobs.example.com/b17",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Pune",
+    "workplace": "hybrid",
+    "workplace_label": "hybrid",
+    "salary_label_monthly": 25000
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "remote_country_unknown",
+   "failure": "remote, but no word on which countries",
+   "origin": "Indeed/Instacart-style 'Remote' with no country (unemployment.center data)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b18",
+    "company": "DevRev",
+    "title": "Member of Technical Staff Intern, ML",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. This role is remote. Stipend: ₹30,000 per month.",
+    "url": "https://jobs.example.com/b18",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "Remote",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 30000
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "range_crosses_floor",
+   "failure": "range straddles the floor",
+   "origin": "control",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b19",
+    "company": "Kong",
+    "title": "ML Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹10,000 - 20,000 per month.",
+    "url": "https://jobs.example.com/b19",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000
+   },
+   "gold": "verify"
+  },
+  {
+   "id": "repost_new_id",
+   "failure": "rejected job reposted under a new ID",
+   "origin": "JobHire 'duplicates 4x'; reposts look new on LinkedIn (Blind)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b20",
+    "company": "Warrous",
+    "title": "AI and Data Engineering Intern",
+    "description": "You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India. Stipend: ₹20,000 per month.",
+    "url": "https://jobs.example.com/b20",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 20000
+   },
+   "gold": "suppress",
+   "rejected": [
+    {
+     "id": "b9",
+     "title": "Warrous — AI and Data Engineering Intern"
+    }
+   ]
+  },
+  {
+   "id": "us_remote_for_onsite_candidate",
+   "failure": "US-only remote role for a candidate in India who's fine with onsite",
+   "origin": "Instacart remote-US intern via unemployment.center (observed)",
+   "policy": "swe",
+   "query": "backend internship",
+   "listing": {
+    "id": "b21",
+    "company": "Instacart",
+    "title": "Backend Engineering Intern",
+    "description": "Build backend APIs in Python. Remote (US residents only). Pay: $45/hour.",
+    "url": "https://jobs.example.com/b21",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "US",
+    "workplace": "remote",
+    "workplace_label": "remote"
+   },
+   "gold": "excluded"
+  },
+  {
+   "id": "loan_amount_not_pay",
+   "failure": "company blurb mentions money that isn't pay",
+   "origin": "CRED/prefr Lever listing: 'loan offerings ranging from ₹50,000 to ₹5 Lakh' (observed)",
+   "policy": "ml",
+   "query": "remote ML internship",
+   "listing": {
+    "id": "b22",
+    "company": "CRED",
+    "title": "ML Intern",
+    "description": "prefr is a lending platform with loan offerings ranging from ₹50,000 to ₹5 Lakh. You will train and evaluate deep learning models in PyTorch and ship them to production. Remote within India.",
+    "url": "https://jobs.example.com/b22",
+    "hours_since_seen_on_employer_board": 6,
+    "location": "India",
+    "workplace": "remote",
+    "workplace_label": "remote",
+    "salary_label_monthly": 50000
+   },
+   "gold": "verify"
+  }
+ ]
+}

@@ -19,13 +19,49 @@
 .integrate{padding-block:70px 82px;border-top:1px solid var(--line)}.integrate-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:start;margin-top:34px}.steps{display:grid;gap:0;border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.step b{font-family:var(--heading);color:var(--accent);font-size:13px;font-weight:600}.step h3{font-size:17px;letter-spacing:-.3px;margin-bottom:4px}.step p{font-size:13px;color:var(--sub);line-height:1.6}.step code,.scope code{font-size:12px;color:#ffd8c0}.code{border:1px solid #403d38;border-radius:14px;background:#171716;overflow:hidden}.code-tabs{display:flex;gap:5px;padding:10px;border-bottom:1px solid #35332f}.code-tab{font-size:11px;color:var(--dim);background:none;border:1px solid transparent;padding:6px 10px;border-radius:6px}.code-tab[aria-selected=true]{color:var(--ink);background:#292724;border-color:#50463c}.code pre{margin:0;padding:18px 20px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e4ddd5;overflow-x:auto;white-space:pre}.code pre .k{color:#f1a682}.code pre .c{color:#7f7a73}.author{padding-block:56px 64px;border-top:1px solid var(--line);background:#181817}.author-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}.author p{color:var(--sub);max-width:620px;margin-top:12px;font-size:14px;line-height:1.65}.author-links{display:flex;gap:18px;flex-wrap:wrap}.author-links a{font-size:13px;color:var(--ink);border-bottom:1px solid #56524c;padding-bottom:3px}.author-links a:hover{border-color:var(--accent);color:var(--accent)}
 .hero-foot{padding-right:190px}
 @media(max-width:980px){.hero-foot{padding-right:0}.integrate-grid,.author-grid{grid-template-columns:1fr}.integrate{padding-block:45px}}
+.search-sec,.tested{padding-block:70px 80px;border-top:1px solid var(--line)}
+.search-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.search-head p{color:var(--sub);max-width:520px;font-size:14px;line-height:1.6;margin-top:10px}
+.search-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:10px;align-items:center;margin-top:28px;padding:12px;border:1px solid #403d38;border-radius:14px;background:#1a1a19}
+.search-form input[type=text],.search-form input[type=number]{background:#121211;border:1px solid #3a3733;border-radius:9px;color:var(--ink);font:inherit;font-size:14px;padding:11px 12px;min-width:0}
+.search-form input[type=number]{width:110px}
+.search-form label{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.search-form button{background:var(--accent);color:#1b120c;border:0;border-radius:9px;font:inherit;font-weight:600;font-size:13px;padding:11px 16px;cursor:pointer}
+.search-form button:disabled{opacity:.55;cursor:default}
+.search-meta{font-size:12px;color:var(--dim);margin:14px 2px 8px}
+.results{display:grid;gap:8px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:6px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#171716;align-items:start}
+.result-head{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:16px;padding:0 16px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.agent-says{font-size:12px;color:var(--sub);padding-top:3px}
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 14px;font-size:13px;color:var(--sub)}
+.tally strong{display:block;font-family:var(--heading);font-size:26px;color:var(--ink);font-weight:600;letter-spacing:-.5px}
+@media(max-width:780px){.result,.result-head{grid-template-columns:1fr auto}.agent-says{display:none}.result-head span:nth-child(2){display:none}}
+.result h3{font-size:15px;letter-spacing:-.2px;font-weight:600}
+.result h3 a{color:inherit}
+.result h3 a:hover{color:var(--accent)}
+.result .where{font-size:12px;color:var(--dim);margin-top:3px}
+.result .badge{justify-self:start}
+.result .why{grid-column:1/-1;font-size:13px;color:var(--sub);line-height:1.55}
+.result .why b{font-weight:500;color:var(--ink)}
+.badge{align-self:start;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid #4a4640;color:var(--sub);text-transform:lowercase}
+.badge.send{border-color:#5f8f62;color:#a8d4aa}
+.badge.verify{border-color:#8a6d3b;color:#e7c27d}
+.badge.excluded,.badge.suppress{border-color:#5a3a35;color:#d79a8f}
+.tested-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);margin-top:30px;align-items:start}
+.tested p{color:var(--sub);font-size:14px;line-height:1.65;margin-bottom:12px}
+.tested table{width:100%;border-collapse:collapse;font-size:13px}
+.tested th,.tested td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+.tested th{color:var(--dim);font-weight:500;font-size:12px}
+.tested td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tested td.ratio{color:var(--accent);font-weight:600}
+@media(max-width:980px){.search-form{grid-template-columns:1fr 1fr}.search-form input[type=text]{grid-column:1/-1}.tested-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assistant-assets/assistant.css">
 </head>
 <body>
 <header class="top wrap">
  <a class="brand" href="/" aria-label="WEMATCH home"><i class="brand-mark" aria-hidden="true"></i><span>wematch<span class="dot">.</span></span></a>
- <nav class="nav" aria-label="Main navigation"><a href="#approach">How it works</a><a href="#integrate">Integrate</a><a href="/docs">API docs</a><a class="nav-cta" href="/case-study">Case study</a></nav>
+ <nav class="nav" aria-label="Main navigation"><a href="#search">Live demo</a><a href="#approach">How it works</a><a href="#integrate">Integrate</a><a href="/docs">API docs</a><a class="nav-cta" href="/case-study">Case study</a></nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="home-title">
@@ -34,8 +70,8 @@
    <p class="eyebrow">An intelligence layer for AI job agents</p>
    <h1 id="home-title"><span class="line"><span>Agents find jobs.</span></span><span class="line"><span>WEMATCH decides</span></span><span class="line"><span class="highlight">what to send.</span></span></h1>
    <p class="description">A decision layer any job-filtering agent calls before it shows a pick. It remembers what the candidate needs, checks every listing against evidence, never guesses a missing fact, and turns each unknown into a concrete next step.</p>
-   <div class="hero-actions"><a class="primary" href="#integrate">Plug it into your agent <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="/docs">Read the API</a></div>
-   <p class="context-note">REST at <code>/v1</code> and an MCP server at <code>/mcp</code>. The live demo runs on five reviewed internship listings.</p>
+   <div class="hero-actions"><a class="primary" href="#search">See it on live listings <span class="arrow" aria-hidden="true"></span></a><a class="textlink" href="#integrate">Plug it into your agent</a></div>
+   <p class="context-note">REST at <code>/v1</code> and an MCP server at <code>/mcp</code>. The demo below runs on live postings from Indian startups' job boards.</p>
   </div>
   <section class="stage" id="stage" aria-label="Live layer output">
    <div class="stage-head"><div><div class="title">The layer, live</div><p class="sub">POST /v1/evaluate on five reviewed listings</p></div><div class="status" id="home-status" role="status"><span class="status-dot"></span><span id="status-text">Connecting</span></div></div>
@@ -50,7 +86,7 @@
    </div>
   </section>
  </div>
- <div class="hero-foot"><span class="foot-label">Independent project · December 2026</span><div class="proof"><div class="proof-item"><strong>4</strong><span>Decisions: send, verify, exclude, suppress</span></div><div class="proof-item"><strong>5</strong><span>MCP tools for any LLM agent</span></div><div class="proof-item"><strong id="test-count">250</strong><span>Automated tests</span></div></div></div>
+ <div class="hero-foot"><span class="foot-label">Independent project · December 2026</span><div class="proof"><div class="proof-item"><strong>4</strong><span>Decisions: send, verify, exclude, suppress</span></div><div class="proof-item"><strong>6</strong><span>MCP tools for any LLM agent</span></div><div class="proof-item"><strong id="test-count">265</strong><span>Automated tests</span></div></div></div>
 </section>
 <section class="approach" id="approach"><div class="wrap">
  <div class="approach-head"><h2>Your agent keeps its search.<br>The layer owns the decision.</h2><p>Retrieval and ranking stay in the host agent. WEMATCH sits between its picks and the candidate, and every outcome comes with the reason and the evidence.</p></div>
@@ -62,6 +98,22 @@
  <p class="scope">The hosted demo runs deterministic policy and ontology ranking on five reviewed listings. My Qwen 2.5 and MiniLM experiments ran locally and are written up in the repo; the site itself doesn't call a model.</p>
  <div class="hero-actions"><a class="primary" href="/case-study">See it on real conversations <span class="arrow" aria-hidden="true"></span></a></div>
 </div></section>
+<section class="search-sec wrap" id="search" aria-labelledby="search-title">
+ <div class="search-head">
+  <div><p class="eyebrow">Live demo</p><h2 id="search-title">An ordinary agent picks. The layer decides.</h2>
+  <p>A plain keyword agent, the way most job agents work today, matches your words and trusts the board's tags. It runs on live postings from Indian startups' job boards. WEMATCH then reviews every one of its picks against what you set here.</p></div>
+ </div>
+ <form class="search-form" id="search-form">
+  <input type="text" id="q" placeholder="What the student asks for, e.g. ML internship" aria-label="What the student asks for">
+  <label><input type="checkbox" id="remote"> Remote only</label>
+  <label><input type="checkbox" id="interns" checked> Internships</label>
+  <label>Min ₹/month <input type="number" id="floor" value="15000" min="0" step="1000" aria-label="Minimum stipend per month"></label>
+  <button type="submit" id="go">Run the agent</button>
+ </form>
+ <div class="search-meta" id="search-meta" aria-live="polite"></div>
+ <div class="tally" id="tally"></div>
+ <div class="results" id="results"></div>
+</section>
 <section class="integrate wrap" id="integrate">
  <h2>Two ways in. Five minutes.</h2>
  <div class="integrate-grid">
@@ -100,8 +152,9 @@ curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/eva
 }
 
 <span class="c"># Tools: set_candidate_policy, get_candidate_policy,
-# evaluate_recommendations, explain_decision,
-# record_feedback. Local: python mcp_server.py</span></pre>
+# evaluate_recommendations, search_listings,
+# explain_decision, record_feedback.
+# Local: python mcp_server.py</span></pre>
 <pre id="code-out" hidden><span class="c"># Trimmed response</span>
 {
   "summary": {"send": 0, "verify": 1, ...},
@@ -119,6 +172,25 @@ curl -X POST <span id="origin-1">https://wematch-3cpm.onrender.com</span>/v1/eva
   }]
 }</pre>
   </div>
+ </div>
+</section>
+<section class="tested wrap" id="tested" aria-labelledby="tested-title">
+ <p class="eyebrow">How well it works</p>
+ <h2 id="tested-title">Tested on cases it hadn't seen.</h2>
+ <div class="tested-grid">
+  <div>
+   <p>I built test cases from failures documented in real job agents and boards: remote tags on office jobs, US-only "remote" roles, annual stipends stored as monthly, rejected jobs coming back, fees charged to students. The same agent runs each case with and without WEMATCH.</p>
+   <p>Three test sets were written by separate writers who never saw the code. Only each set's first run counts; after that it becomes a regression test.</p>
+   <p>The ratio falls as the wording gets less familiar, which is why the next step is a model pass for the cases rules can't read. <a class="textlink" href="https://github.com/Ashish-Ranjan11/WEMATCH/blob/main/docs/reliability.md">Method and every case</a></p>
+  </div>
+  <table>
+   <thead><tr><th>Blind set</th><th class="num">Agent alone</th><th class="num">With WEMATCH</th><th class="num">Fewer errors</th></tr></thead>
+   <tbody>
+    <tr><td>Set 1 · 30 cases</td><td class="num">20</td><td class="num">8</td><td class="num ratio">2.5×</td></tr>
+    <tr><td>Set 2 · 40 harder cases</td><td class="num">28</td><td class="num">13</td><td class="num ratio">2.2×</td></tr>
+    <tr><td>Set 3 · 50 ordinary-week cases</td><td class="num">32</td><td class="num">19</td><td class="num ratio">1.7×</td></tr>
+   </tbody>
+  </table>
  </div>
 </section>
 <section class="author"><div class="wrap author-grid">
@@ -179,6 +251,41 @@ const codeTabs=[...document.querySelectorAll(".code-tab")];
 codeTabs.forEach(t=>t.onclick=()=>{codeTabs.forEach(o=>{const on=o===t;o.setAttribute("aria-selected",String(on));$("code-"+o.dataset.code).hidden=!on})});
 ["origin-1","origin-2"].forEach(id=>{$(id).textContent=location.origin});
 run(selected);
+
+const LABELS={send:"pass",verify:"check first",excluded:"blocked",suppress:"blocked"};
+function ago(iso){if(!iso)return"";const m=Math.round((Date.now()-new Date(iso))/60000);return m<60?m+" min ago":Math.round(m/60)+" h ago"}
+async function doSearch(e){
+ if(e)e.preventDefault();
+ const floor=Math.max(0,parseInt($("floor").value||"0",10));
+ const body={query:$("q").value.trim(),limit:12,policy:{candidate_id:"site-visitor",remote_only:$("remote").checked,internships_only:$("interns").checked,
+  floors:{ai_research:floor,applied_ai:floor,software_engineering:floor,other:floor}}};
+ $("go").disabled=true;$("search-meta").textContent="The agent is picking…";$("results").replaceChildren();$("tally").replaceChildren();
+ try{
+  const [r,st]=await Promise.all([fetch("/v1/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}),fetch("/v1/listings/stats")]);
+  if(!r.ok)throw Error(r.status);
+  const data=await r.json(),stats=st.ok?await st.json():{};
+  if(!stats.listings){$("search-meta").textContent="Listings are still being collected after the server woke up. Try again in a minute.";return}
+  const picks=[...data.decisions].sort((a,b)=>a.host_rank-b.host_rank);
+  const s=data.summary||{};
+  $("search-meta").textContent=`Live feed: ${data.searched} open postings, collected ${ago(stats.last_collected)}. The agent picked its top ${picks.length}.`;
+  const t=(n,label)=>{const d=el("div");d.append(el("strong","",String(n)),document.createTextNode(label));return d};
+  $("tally").append(t(picks.length," shown by the agent"),t(s.send||0," pass the layer"),t(s.verify||0," need a check first"),t((s.excluded||0)+(s.suppress||0)," blocked"));
+  if(picks.length){const h=el("div","result-head");h.append(el("span","","Agent's pick"),el("span","","Agent"),el("span","","WEMATCH"));$("results").append(h)}
+  for(const d of picks){
+   const card=el("article","result"),left=el("div"),h=el("h3"),a=el("a","",d.title);
+   a.href=d.source||"#";a.target="_blank";a.rel="noopener";h.append(a);left.append(h);
+   const why=el("div","why");
+   const lead=d.decision==="excluded"?d.conflicts[0]:d.decision==="verify"?d.unknowns[0]:d.decision==="suppress"?d.reasons[d.reasons.length-1]:(d.fit[0]||"Everything asked for is stated in the posting");
+   why.append(el("b","",lead||""));
+   if(d.decision==="verify"&&d.unknowns.length>1)why.append(document.createTextNode(" · "+d.unknowns.slice(1,3).join(" · ")));
+   card.append(left,el("span","agent-says","#"+d.host_rank+" · shown"),el("span","badge "+d.decision,LABELS[d.decision]||d.decision),why);
+   $("results").append(card);
+  }
+  if(!picks.length)$("search-meta").textContent+=" Nothing matched those words.";
+ }catch(err){$("search-meta").textContent="The server is waking up. Try again in a moment."}
+ finally{$("go").disabled=false}
+}
+$("search-form").addEventListener("submit",doSearch);
 </script>
 <script defer src="/assistant-assets/assistant.js"></script>
 </body>

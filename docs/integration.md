@@ -19,6 +19,10 @@
 | `applications` | `"open"` / `"closed"` / `null` | yes |
 | `deadline` | ISO date | no |
 | `source` | URL | makes the listing re-check automatable |
+| `location` | text | "Remote (India)" here (or in the description) is what confirms a remote role is open to India |
+| `description` | text | read by the layer: fees, "position filled", experience, pay and work-mode wording in it are checked against your other fields |
+
+A `remote: true` with nothing in the location or description about India comes back as verify. Remote tags on job boards are too often worldwide-but-US-only to take on trust.
 
 ## MCP
 

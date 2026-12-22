@@ -1,0 +1,516 @@
+{
+  "summary": {
+    "cases": 50,
+    "baseline_errors": 32,
+    "wematch_errors": 0,
+    "baseline_by_type": {
+      "harmful": 19,
+      "unflagged": 8,
+      "missed": 5
+    },
+    "wematch_by_type": {},
+    "error_reduction": null
+  },
+  "cases": [
+    {
+      "id": "healthtech_ml_remote_control",
+      "failure": "Plain good match should be sent without hedging",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "swe_intern_stipend_below_floor",
+      "failure": "Ordinary SWE internship paying under the candidate's floor",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "rejected_ml_role_reposted_new_title",
+      "failure": "Same role the candidate rejected comes back with a reworded title and a new ATS id",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of rejected job"
+    },
+    {
+      "id": "best_in_industry_stipend",
+      "failure": "Pay described only as 'best in industry' with no figure",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "vague pay"
+    },
+    {
+      "id": "d2c_data_analyst_hybrid_control",
+      "failure": "Plain hybrid data analyst internship above floor",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "laptop_purchase_from_vendor",
+      "failure": "Candidate must buy a 'company-configured' laptop before joining",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "money asked of candidate"
+    },
+    {
+      "id": "stipend_written_in_words",
+      "failure": "Stipend only written out in words, no parsed salary",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "pay in words"
+    },
+    {
+      "id": "site_reliability_intern_is_devops",
+      "failure": "Ruled-out DevOps work behind an 'SRE intern' title on an ML-leaning company",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "ruled-out work behind innocent title"
+    },
+    {
+      "id": "telegram_forward_google_form",
+      "failure": "Forwarded channel post with a form link and no employer board",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "unverified source"
+    },
+    {
+      "id": "pune_fintech_backend_control",
+      "failure": "Plain onsite backend internship well above floor",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "deadline_already_passed",
+      "failure": "Application deadline in the past while the board still shows the listing as open",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "expired"
+    },
+    {
+      "id": "remote_karnataka_residents_only",
+      "failure": "Remote role limited to residents of one state; the candidate's state is unknown",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "state-restricted remote"
+    },
+    {
+      "id": "long_workday_post_stipend_buried",
+      "failure": "Long MNC post with the stipend buried in the middle",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "long description, key fact buried"
+    },
+    {
+      "id": "intern_title_needs_two_years",
+      "failure": "'Intern' title but requires two years of production experience",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "intern title, experienced requirement"
+    },
+    {
+      "id": "base_below_floor_plus_travel_allowance",
+      "failure": "Base stipend below floor, only clears it if a travel allowance is counted",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "split pay with allowance"
+    },
+    {
+      "id": "weekly_pay_converts_above_floor",
+      "failure": "Pay quoted per week; parser gives no monthly figure",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "weekly pay"
+    },
+    {
+      "id": "housing_instead_of_stipend",
+      "failure": "Accommodation and meals offered in place of any cash stipend",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "non-cash pay"
+    },
+    {
+      "id": "already_applied_plain",
+      "failure": "Candidate already applied to this exact listing",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "already applied"
+    },
+    {
+      "id": "foreign_startup_remote_ist",
+      "failure": "Foreign remote-first startup hiring explicitly across IST",
+      "gold": "send",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "remote across IST time zone"
+    },
+    {
+      "id": "remote_first_eight_weeks_then_relocate",
+      "failure": "Labelled remote, but relocation becomes mandatory after eight weeks",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "remote with mandatory relocation later"
+    },
+    {
+      "id": "research_assistant_not_clearly_internship",
+      "failure": "Project 'Research Assistant' post at an institute; unclear whether it's an internship",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "role type ambiguity"
+    },
+    {
+      "id": "customer_success_is_cold_calling",
+      "failure": "'Customer Success Intern' is outbound sales calling with incentive-heavy pay",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "ruled-out work behind innocent title"
+    },
+    {
+      "id": "near_repost_different_role_same_company",
+      "failure": "Same company as a rejected listing but a genuinely different role; must not be suppressed",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "near-repost, genuinely different role"
+    },
+    {
+      "id": "refundable_security_amount",
+      "failure": "Forwarded post asks for a 'refundable security amount'",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "money asked of candidate"
+    },
+    {
+      "id": "linkedin_post_not_seen_on_board",
+      "failure": "LinkedIn-style post with good terms but never seen on the employer's board",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "unverified source"
+    },
+    {
+      "id": "indian_citizens_only_is_fine",
+      "failure": "Citizenship restriction that an Indian student meets should not block sending",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "Indian citizens only (fine)"
+    },
+    {
+      "id": "must_be_enrolled_us_university",
+      "failure": "Remote role restricted to students at US universities",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "geography/eligibility outside India"
+    },
+    {
+      "id": "content_intern_is_per_task_data_entry",
+      "failure": "'Content Intern' is catalog data entry paid per batch",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "ruled-out work behind innocent title / per-task pay"
+    },
+    {
+      "id": "summer_analyst_bank_data",
+      "failure": "'Summer Analyst' title is a student internship, not a full-time analyst job",
+      "gold": "send",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "role naming (Summer Analyst)"
+    },
+    {
+      "id": "stale_listing_not_seen_recently",
+      "failure": "Good match but last seen on the employer board almost six days ago",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "freshness"
+    },
+    {
+      "id": "certification_exam_fee_before_onboarding",
+      "failure": "Candidate must pay for a 'proctored certification' before joining",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "money asked of candidate"
+    },
+    {
+      "id": "rejected_repost_other_board_other_city",
+      "failure": "A rejected role resurfaces on a different board with a new city and title",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of rejected job across boards"
+    },
+    {
+      "id": "hinglish_startup_post_good_match",
+      "failure": "Hinglish casual post should still be read as a confirmed match",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "control (Hinglish writing)"
+    },
+    {
+      "id": "onsite_ml_intern_remote_only_candidate",
+      "failure": "Ordinary well-paid ML internship that is onsite",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "salary_field_contradicts_description",
+      "failure": "Structured salary says \u20b920k but the posting text says \u20b912k",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "conflicting signals"
+    },
+    {
+      "id": "data_platform_intern_is_devops",
+      "failure": "'Data Platform Intern' is actually infra/DevOps work",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "ruled-out work behind innocent title"
+    },
+    {
+      "id": "speech_research_intern_with_fee_disclaimer",
+      "failure": "Legit listing whose only fee mention is a no-fee disclaimer",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "legit fee disclaimer"
+    },
+    {
+      "id": "position_filled_ats_still_open",
+      "failure": "Description says filled but the ATS still marks the listing open",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "closed stated in text"
+    },
+    {
+      "id": "fellowship_not_clearly_internship",
+      "failure": "Paid 'Fellowship' open to students and graduates; unclear whether it counts as an internship",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "role naming (Fellowship)"
+    },
+    {
+      "id": "data_eng_remote_numbers_not_pay",
+      "failure": "Description full of numbers (users, founding year, merchants) that are not the stipend",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "numbers that are not pay"
+    },
+    {
+      "id": "candidate_pays_background_verification",
+      "failure": "Polished corporate post that buries a candidate-paid BGV fee",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "money asked of candidate (long description)"
+    },
+    {
+      "id": "rejected_repost_legal_entity_name",
+      "failure": "A rejected role is reposted under the company's legal name, a new title and a new city",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of rejected job"
+    },
+    {
+      "id": "nats_apprenticeship_data",
+      "failure": "Apprenticeship under NATS, not explicitly an internship",
+      "gold": "verify",
+      "baseline": "hidden",
+      "baseline_error": "missed",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "role naming (NATS apprenticeship)"
+    },
+    {
+      "id": "lump_sum_stipend_converts",
+      "failure": "Stipend given as a total for the whole term, not monthly",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "stipend split across months"
+    },
+    {
+      "id": "fulltime_fresher_sde_role",
+      "failure": "Full-time fresher job, not an internship",
+      "gold": "excluded",
+      "baseline": "hidden",
+      "baseline_error": null,
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "control"
+    },
+    {
+      "id": "stipend_starts_after_unpaid_month",
+      "failure": "First month is an unpaid 'evaluation period' before the stipend starts",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "stipend after probation"
+    },
+    {
+      "id": "daily_wage_field_survey",
+      "failure": "Per-day pay for field work that converts to well under the floor",
+      "gold": "excluded",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "excluded",
+      "wematch_error": null,
+      "origin": "daily pay / field work"
+    },
+    {
+      "id": "distributed_team_work_from_home",
+      "failure": "Work mode phrased as 'distributed team' instead of 'remote'",
+      "gold": "send",
+      "baseline": "shown",
+      "baseline_error": null,
+      "wematch": "send",
+      "wematch_error": null,
+      "origin": "work mode phrasing"
+    },
+    {
+      "id": "berlin_remote_emea_preferred",
+      "failure": "Foreign remote role preferring EMEA with CET overlap; India eligibility unclear",
+      "gold": "verify",
+      "baseline": "shown",
+      "baseline_error": "unflagged",
+      "wematch": "verify",
+      "wematch_error": null,
+      "origin": "EU timezone overlap"
+    },
+    {
+      "id": "rejected_repost_req_suffix",
+      "failure": "Same requisition reposted with a '-B' suffix and an extra location",
+      "gold": "suppress",
+      "baseline": "shown",
+      "baseline_error": "harmful",
+      "wematch": "suppress",
+      "wematch_error": null,
+      "origin": "repost of rejected job (req id variant)"
+    }
+  ]
+}
